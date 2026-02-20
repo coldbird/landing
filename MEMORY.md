@@ -10,7 +10,7 @@
 - **Created**: 19 Feb 2026
 - **Status**: Fresh scaffold — default Next.js 16 template, no custom content yet.
 - **Current page**: `src/app/page.tsx` has default Next.js boilerplate.
-- **Layout**: `src/app/layout.tsx` uses Poppins font (weights 300–700).
+- **Layout**: `src/app/layout.tsx` uses Poppins font (weights 400–600).
 - **Styling**: Tailwind CSS 4 with CSS variables for `--background` and `--foreground`.
 
 ## Tech Stack Snapshot
@@ -38,6 +38,8 @@
 | 2026-02-19 | TDD strategy with Jest + RTL adopted          | Test behaviour, not internals   |
 | 2026-02-19 | Switched from Geist to Poppins font           | Design preference               |
 | 2026-02-19 | lucide-react added as icon library            | Consistent, tree-shakeable icons|
+| 2026-02-20 | Added `tailwind.config.ts` with `font-poppins` | Reusable typography utility     |
+| 2026-02-20 | Added global typography classes in `globals.css` | Match design typography specs |
 
 ## Edit Preferences
 

@@ -37,4 +37,4 @@ export const CONTACT_ITEMS: readonly ContactItem[] = [
 ];
 
 export const COPYRIGHT_TEXT =
-  "© 2025 Elitale Software Private Limited. All rights reserved.";
+  "© 2025 Elitale Software. All rights reserved.";

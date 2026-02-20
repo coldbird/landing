@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { SectionHeadingProps } from "@/types";
 
 export function SectionHeading({
@@ -20,22 +19,14 @@ export function SectionHeading({
       >
         {title}{" "}
         {highlight && (
-          <span className="relative inline-block text-brand">
-            {highlight}
-            <Image
-              src="/assets/decoration-swoosh.svg"
-              alt=""
-              width={124}
-              height={53}
-              className="absolute -bottom-2 left-0 w-full"
-              aria-hidden="true"
-            />
-          </span>
+          <span className="relative inline-block text-brand">{highlight}</span>
         )}
       </h2>
 
       {subtitle && (
-        <p className={`mx-auto mt-4 max-w-2xl text-base sm:text-lg ${subtitleColor}`}>
+        <p
+          className={`mx-auto mt-4 max-w-2xl text-base sm:text-lg ${subtitleColor}`}
+        >
           {subtitle}
         </p>
       )}

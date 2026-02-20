@@ -1,21 +1,33 @@
+import { Container } from "@/components/ui/Container";
+import { CONTACT_ITEMS, FOOTER_LINK_GROUPS, SITE_CONFIG } from "@/config/site";
 import Image from "next/image";
 import Link from "next/link";
-import { Container } from "@/components/ui/Container";
-import { SITE_CONFIG, FOOTER_LINK_GROUPS, CONTACT_ITEMS, COPYRIGHT_TEXT } from "@/config/site";
 
 export function Footer(): React.JSX.Element {
   return (
-    <footer className="border-t border-surface bg-white">
-      <Container className="py-12 md:py-16">
-        <div className="grid gap-10 md:grid-cols-3">
-          {/* Brand column */}
-          <div className="space-y-4">
+    <footer className="relative overflow-hidden bg-[#f8fafc] text-text-primary">
+      {/* Background Clouds */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <Image
+          src="/assets/cloud-bg-left.png"
+          alt=""
+          fill
+          className="object-cover object-bottom opacity-40"
+          priority
+        />
+      </div>
+
+      <Container className="relative z-10 py-14 md:py-20">
+        <div className="grid gap-12 md:grid-cols-3">
+          {/* Brand Column */}
+          <div className="space-y-5">
             <Link href="/" aria-label={SITE_CONFIG.name}>
               <Image
                 src="/assets/logo-coldbirds.svg"
                 alt={`${SITE_CONFIG.name} logo`}
-                width={120}
-                height={32}
+                width={140}
+                height={40}
+                className="bg-transparent"
               />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-text-secondary">
@@ -23,30 +35,28 @@ export function Footer(): React.JSX.Element {
             </p>
           </div>
 
-          {/* Link groups */}
-          {FOOTER_LINK_GROUPS.map((group) => (
-            <div key={group.title}>
-              <h3 className="mb-4 text-sm font-semibold tracking-wide text-text-primary uppercase">
-                {group.title}
-              </h3>
-              <ul className="space-y-3">
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-text-secondary transition-colors hover:text-brand"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          {/* Contact column */}
+          {/* Quick Links */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold tracking-wide text-text-primary uppercase">
+            <h3 className="mb-5 text-sm font-semibold uppercase tracking-wide text-text-primary">
+              Quick Links
+            </h3>
+            <ul className="space-y-3">
+              {FOOTER_LINK_GROUPS[0].links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-text-secondary transition hover:text-brand"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Column */}
+          <div>
+            <h3 className="mb-5 text-sm font-semibold uppercase tracking-wide text-text-primary">
               Contact Us
             </h3>
             <ul className="space-y-3">
@@ -55,12 +65,14 @@ export function Footer(): React.JSX.Element {
                   {item.href ? (
                     <a
                       href={item.href}
-                      className="text-sm text-text-secondary transition-colors hover:text-brand"
+                      className="text-sm text-text-secondary transition hover:text-brand"
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <span className="text-sm text-text-secondary">{item.value}</span>
+                    <span className="text-sm text-text-secondary">
+                      {item.value}
+                    </span>
                   )}
                 </li>
               ))}
@@ -69,10 +81,22 @@ export function Footer(): React.JSX.Element {
         </div>
       </Container>
 
-      {/* Copyright bar */}
-      <div className="border-t border-surface">
+      {/* Bottom Cloud Layer (Continuous Effect) */}
+      <div className="pointer-events-none absolute inset-x-0 -bottom-10 z-0 h-full">
+        <Image
+          src="/assets/cloud.png"
+          alt=""
+          fill
+          className="object-cover object-bottom opacity-40"
+        />
+      </div>
+
+      {/* Copyright Bar */}
+      <div className="border-t border-surface bg-transparent">
         <Container className="py-4">
-          <p className="text-center text-xs text-text-muted">{COPYRIGHT_TEXT}</p>
+          <p className="text-center text-xs text-black">
+            © 2025 <span className="text-brand">Elitale Software</span>. All rights reserved.
+          </p>
         </Container>
       </div>
     </footer>

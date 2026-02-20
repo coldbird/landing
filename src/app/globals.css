@@ -1,3 +1,4 @@
+@config "../../tailwind.config.ts";
 @import "tailwindcss";
 
 :root {
@@ -25,6 +26,46 @@
   --color-text-primary: #1a1a2e;
   --color-text-secondary: #6b7280;
   --color-text-muted: #9ca3af;
+}
+
+@layer components {
+  .heading-hero {
+    @apply font-poppins text-[60px] leading-[90px] font-semibold text-center;
+  }
+
+  .text-subtitle {
+    @apply font-poppins text-[24px] leading-[24px] font-normal text-center;
+  }
+
+
+  .title-global {
+    @apply font-bold text-[55px] leading-relaxed;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .subtitle-global {
+    @apply font-medium text-[24px] leading-relaxed;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .content-global {
+    @apply font-normal text-[15px] leading-relaxed;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-brand {
+    color: #307CAE;
+  }
+
+  .bg-brand {
+    background-color: #307CAE;
+  }
+
+  .shadow-center {
+    box-shadow:  0px 3px 16.3px 0px #00000009;
+  }
 }
 
 body {

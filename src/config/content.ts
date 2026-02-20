@@ -1,9 +1,9 @@
 import type {
-  StatItemData,
-  PainPointData,
   FeatureData,
-  ProviderData,
   OfferBullet,
+  PainPointData,
+  ProviderData,
+  StatItemData,
 } from "@/types";
 
 // ── Hero Section ──
@@ -33,6 +33,12 @@ export const STATS_ITEMS: readonly StatItemData[] = [
     label: "Deliverability",
     description: "AI powered infrastructure ensuring optimal inbox placement",
   },
+  {
+    value: "20+",
+    label: "Active Countries",
+    description: "Serving clients and inboxes across the globe",
+  },
+
   {
     value: "20+",
     label: "Active Countries",

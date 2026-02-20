@@ -20,7 +20,6 @@
 - [ ] Create shared components folder (`src/components/`)
 - [ ] Add brand assets (logo, images) to `public/` ✅ (assets added, need integration)
 - [ ] Set up color palette / design tokens in `globals.css`
-- [ ] Add responsive navigation / header
 - [ ] Add favicon and social preview image
 
 ### In Progress
@@ -39,6 +38,7 @@ _Nothing in progress._
 - [x] Switched fonts from Geist to Poppins (300–700 weights) (2026-02-19)
 - [x] Confirmed lucide-react installed as icon library (2026-02-19)
 - [x] Renamed all Figma-exported assets in `public/assets/` to descriptive kebab-case names (2026-02-19)
+- [x] Added styled navbar with updated CTA buttons and icon (2026-02-20)
 
 ## Session Log
 
@@ -87,6 +87,12 @@ _Nothing in progress._
   - `sale-tag-for-online-shops-svgrepo-com 1.svg` → `icon-sale-tag.svg`
   - `coldbirds-landing.png` → `design-landing-page.png` (design mockup)
 - Updated `MEMORY.md` with full asset inventory.
+
+### 2026-02-20 — Session 1
+
+- Rebuilt `Navbar.tsx` with 1500px container, 94px height, shadowed card styling, and updated CTA buttons.
+- Added global typography utility classes (`.heading-hero`, `.text-subtitle`) in `globals.css`.
+- Added Tailwind config for `font-poppins` and reduced Poppins weights to 400/600 in `layout.tsx`.
 
 ## How to Use These Files
 

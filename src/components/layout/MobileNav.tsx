@@ -38,10 +38,10 @@ export function MobileNav(): React.JSX.Element {
             ))}
 
             <div className="flex flex-col gap-3 pt-2">
-              <Button href={CTA_LINKS.chatWithSales} size="sm">
+              <Button href={CTA_LINKS.chatWithSales} variant="sales" size="sm">
                 Chat with sales
               </Button>
-              <Button href={CTA_LINKS.login} variant="secondary" size="sm">
+              <Button href={CTA_LINKS.login} variant="primary" size="sm">
                 Login
               </Button>
             </div>

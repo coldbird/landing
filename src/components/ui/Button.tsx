@@ -1,15 +1,15 @@
+import type { ButtonProps, ButtonVariant } from "@/types";
 import Link from "next/link";
-import type { ButtonProps } from "@/types";
 
-const VARIANT_CLASSES: Record<string, string> = {
+const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand text-white hover:bg-brand-dark shadow-md hover:shadow-lg",
+    "bg-brand text-white hover:bg-brand-dark shadow-md hover:shadow-lg !font-normal text-lg",
   secondary:
     "bg-brand-accent text-white hover:bg-green-600 shadow-md hover:shadow-lg",
-  outline:
-    "border-2 border-brand text-brand hover:bg-brand hover:text-white",
-  ghost:
-    "text-brand hover:text-brand-dark hover:underline",
+  outline: "border-2 border-brand text-brand hover:bg-brand hover:text-white",
+  ghost: "text-brand hover:text-brand-dark hover:underline",
+  sales:
+    "bg-[#2A812D] text-white hover:bg-[#236f26] shadow-none !font-normal text-lg",
 };
 
 const SIZE_CLASSES: Record<string, string> = {
@@ -37,7 +37,12 @@ export function Button(props: ButtonProps): React.JSX.Element {
 
     if (external) {
       return (
-        <a href={href} className={classes} target="_blank" rel="noopener noreferrer">
+        <a
+          href={href}
+          className={classes}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {children}
         </a>
       );

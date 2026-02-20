@@ -8,8 +8,8 @@ export interface NavLink {
 }
 
 // ── Buttons ──
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "sales";
+export type ButtonSize = "sm" | "md" | "lg" | "nav";
 
 interface ButtonBase {
   readonly variant?: ButtonVariant;

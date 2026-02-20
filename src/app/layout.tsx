@@ -10,7 +10,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Coldbirds — Enterprise-Grade Email Delivery Made Simple",
+  title: "Coldbirds",
   description:
     "Stop losing revenue to poor email deliverability. Coldbirds delivers reliable, scalable email infrastructure designed for cold outreach.",
 };
@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${poppins.variable} antialiased`}>
+      <body className={`${poppins.className} ${poppins.variable} antialiased`}>
         {children}
       </body>
     </html>
