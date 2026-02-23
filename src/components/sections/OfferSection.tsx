@@ -7,6 +7,7 @@ import { CTA_LINKS } from "@/config/site";
 import { OFFER_CONTENT, OFFER_BULLETS } from "@/config/content";
 import { Check, MessageSquareText, Clock, Sparkles } from "lucide-react";
 import Image from "next/image";
+import happyProfessionalImg from "@/assets/happy-professional.jpg";
 
 export function OfferSection(): React.JSX.Element {
   return (
@@ -87,11 +88,12 @@ export function OfferSection(): React.JSX.Element {
               {/* Main Image */}
               <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                 <Image
-                  src="/assets/happy-professional.jpg"
+                  src={happyProfessionalImg}
                   alt="Confident professional happy with coldBirds results"
                   width={500}
                   height={750}
                   className="object-cover"
+                  placeholder="blur"
                 />
               </div>
             </div>

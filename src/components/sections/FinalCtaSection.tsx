@@ -4,6 +4,7 @@ import { CTA_LINKS } from "@/config/site";
 import { FINAL_CTA_CONTENT } from "@/config/content";
 import { Clock, MessageSquare, TrendingUp, Users } from "lucide-react";
 import Image from "next/image";
+import emailgroupImg from "@/assets/emailgroup.svg";
 
 export function FinalCtaSection(): React.JSX.Element {
   return (
@@ -79,7 +80,7 @@ export function FinalCtaSection(): React.JSX.Element {
           {/* RIGHT ILLUSTRATION */}
           <div className="reveal-right relative flex justify-center lg:justify-end">
             <Image
-              src="/assets/emailgroup.svg"
+              src={emailgroupImg}
               alt="Email deliverability illustration"
               width={420}
               height={420}

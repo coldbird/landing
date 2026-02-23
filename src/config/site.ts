@@ -15,7 +15,7 @@ export const NAV_LINKS: readonly NavLink[] = [
 ];
 
 export const CTA_LINKS = {
-  chatWithSales: "https://calendly.com/coldbirds/demo",
+  chatWithSales: "https://cal.com/elitale/coldbirds",
   startNow: "https://app.coldbirds.com/register",
   login: "https://app.coldbirds.com/login",
   claimFree: "https://app.coldbirds.com/register?trial=20",

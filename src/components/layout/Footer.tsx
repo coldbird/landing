@@ -2,6 +2,8 @@ import { Container } from "@/components/ui/Container";
 import { CONTACT_ITEMS, FOOTER_LINK_GROUPS, SITE_CONFIG } from "@/config/site";
 import Image from "next/image";
 import Link from "next/link";
+import cloudImg from "@/assets/cloud.png";
+import logoColdbirds from "@/assets/logo-coldbirds.svg";
 
 export function Footer(): React.JSX.Element {
   return (
@@ -9,10 +11,11 @@ export function Footer(): React.JSX.Element {
       {/* Background Clouds */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <Image
-          src="/assets/cloud.png"
+          src={cloudImg}
           alt=""
           fill
           className="object-cover object-bottom opacity-40"
+          placeholder="blur"
           priority
         />
       </div>
@@ -23,7 +26,7 @@ export function Footer(): React.JSX.Element {
           <div className="space-y-5">
             <Link href="/" aria-label={SITE_CONFIG.name}>
               <Image
-                src="/assets/logo-coldbirds.svg"
+                src={logoColdbirds}
                 alt={`${SITE_CONFIG.name} logo`}
                 width={140}
                 height={40}
@@ -84,10 +87,11 @@ export function Footer(): React.JSX.Element {
       {/* Bottom Cloud Layer (Continuous Effect) */}
       <div className="pointer-events-none absolute inset-x-0 -bottom-10 z-0 h-full">
         <Image
-          src="/assets/cloud.png"
+          src={cloudImg}
           alt=""
           fill
           className="object-cover object-bottom opacity-40"
+          placeholder="blur"
         />
       </div>
 

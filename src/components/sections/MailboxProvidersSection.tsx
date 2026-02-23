@@ -4,7 +4,10 @@ import { Button } from "@/components/ui/Button";
 import { CTA_LINKS } from "@/config/site";
 import { SEQUENCER_ITEMS } from "@/config/content";
 import { ArrowRight, MessageSquareText } from "lucide-react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import googleLogo from "@/assets/providers/google.png";
+import outlookLogo from "@/assets/providers/outlook.png";
+import azureLogo from "@/assets/providers/azure.png";
 
 export function MailboxProvidersSection(): React.JSX.Element {
   return (
@@ -39,9 +42,9 @@ export function MailboxProvidersSection(): React.JSX.Element {
           {/* RIGHT SIDE — 3 Real Providers */}
           <div className="reveal-right flex justify-center lg:justify-end">
             <div className="grid grid-cols-3 gap-10">
-              <ProviderLogo src="/providers/google.png" alt="Google Workspace" label="Google Workspace" />
-              <ProviderLogo src="/providers/outlook.png" alt="Microsoft Outlook" label="Outlook" />
-              <ProviderLogo src="/providers/azure.png" alt="Microsoft Azure" label="Azure" />
+              <ProviderLogo src={googleLogo} alt="Google Workspace" label="Google Workspace" />
+              <ProviderLogo src={outlookLogo} alt="Microsoft Outlook" label="Outlook" />
+              <ProviderLogo src={azureLogo} alt="Microsoft Azure" label="Azure" />
             </div>
           </div>
         </div>
@@ -64,6 +67,7 @@ export function MailboxProvidersSection(): React.JSX.Element {
                     width={40}
                     height={40}
                     className="object-contain"
+                    placeholder="blur"
                   />
                 </div>
                 <span className="text-xs font-medium text-gray-600">
@@ -85,7 +89,7 @@ function ProviderLogo({
   alt,
   label,
 }: {
-  src: string;
+  src: StaticImageData;
   alt: string;
   label: string;
 }) {
@@ -98,6 +102,7 @@ function ProviderLogo({
           width={64}
           height={64}
           className="object-contain"
+          placeholder="blur"
         />
       </div>
       <span className="text-xs font-medium text-gray-600">{label}</span>

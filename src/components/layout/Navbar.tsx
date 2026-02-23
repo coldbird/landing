@@ -2,10 +2,9 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CTA_LINKS, NAV_LINKS, SITE_CONFIG } from "@/config/site";
-import { Globe, MessageSquareText, User } from "lucide-react";
+import { Globe, MessageSquareText, User, UserPlus2 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-
+import Link from "next/link";import logoColdbirds from "@/assets/logo-coldbirds.svg";
 export function Navbar(): React.JSX.Element {
   return (
     <header className="top-0 z-40 border-b border-surface backdrop-blur-md">
@@ -18,7 +17,7 @@ export function Navbar(): React.JSX.Element {
             aria-label={SITE_CONFIG.name}
           >
             <Image
-              src="/assets/logo-coldbirds.svg"
+              src={logoColdbirds}
               alt={`${SITE_CONFIG.name} logo`}
               width={200}
               height={40}
@@ -49,7 +48,7 @@ export function Navbar(): React.JSX.Element {
                 className="rounded-[86px] shadow-none"
               >
                 <MessageSquareText size={24} />
-                Chat with sales
+                Chat with agent
               </Button>
 
               <Button
@@ -63,13 +62,15 @@ export function Navbar(): React.JSX.Element {
               </Button>
 
               <Button
-                type="button"
-                variant="ghost"
-                className="h-14 w-14 rounded-full border border-brand/60 bg-white !p-0 text-brand shadow-none "
-                aria-label="Select language"
+                href={CTA_LINKS.startNow}
+                variant="primary"
+                size="lg"
+                className="rounded-[86px] shadow-none"
               >
-                <Globe className="w-full" size={28} />
+                <UserPlus2 size={24} />
+                Register
               </Button>
+
             </div>
           </nav>
 

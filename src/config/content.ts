@@ -6,6 +6,34 @@ import type {
   StatItemData,
 } from "@/types";
 
+// ── Static Image Imports (build-time optimised via sharp) ──
+
+// Dashboard screenshots
+import dashboardHealth from "@/assets/dashboard/runnig-health-checks.png";
+import dashboardMailboxes from "@/assets/dashboard/see-mailboxes.png";
+import dashboardWarmup from "@/assets/dashboard/warmup-strategy.png";
+import dashboardAnalytics from "@/assets/dashboard/warmup-analytics.png";
+import dashboardReply from "@/assets/dashboard/reply.png";
+import dashboardCustomer from "@/assets/dashboard/customer.png";
+import dashboardBooking from "@/assets/dashboard/booking.png";
+
+// Sequencer logos
+import seqInstantly from "@/assets/sequencers/instantly.png";
+import seqSmartlead from "@/assets/sequencers/smartlead.png";
+import seqPlusvibe from "@/assets/sequencers/plusvibe.png";
+import seqEmailbison from "@/assets/sequencers/emailbison.png";
+import seqWoodpecker from "@/assets/sequencers/woodpecker.png";
+import seqLemlist from "@/assets/sequencers/lemlist.png";
+import seqReplyio from "@/assets/sequencers/replyio.png";
+import seqMailshake from "@/assets/sequencers/mailshake.png";
+import seqQuickmail from "@/assets/sequencers/quickmail.png";
+import seqSaleshandy from "@/assets/sequencers/saleshandy.png";
+
+// Testimonial avatars
+import avatarJake from "@/assets/testimonials/jake.jpg";
+import avatarPriya from "@/assets/testimonials/priya.jpg";
+import avatarMarcus from "@/assets/testimonials/marcus.jpg";
+
 // ── Hero Section ──
 export const HERO_CONTENT = {
   titleLine1: "Right Now, Your Emails Are Going to",
@@ -113,16 +141,16 @@ export const PROVIDERS_ITEMS: readonly ProviderData[] = [
 
 // ── Sequencer Integrations ──
 export const SEQUENCER_ITEMS = [
-  { name: "Instantly", logo: "/sequencers/instantly.png" },
-  { name: "Smartlead", logo: "/sequencers/smartlead.png" },
-  { name: "PlusVibe", logo: "/sequencers/plusvibe.png" },
-  { name: "Email Bison", logo: "/sequencers/emailbison.png" },
-  { name: "Woodpecker", logo: "/sequencers/woodpecker.png" },
-  { name: "Lemlist", logo: "/sequencers/lemlist.png" },
-  { name: "Reply.io", logo: "/sequencers/replyio.png" },
-  { name: "Mailshake", logo: "/sequencers/mailshake.png" },
-  { name: "QuickMail", logo: "/sequencers/quickmail.png" },
-  { name: "Saleshandy", logo: "/sequencers/saleshandy.png" },
+  { name: "Instantly", logo: seqInstantly },
+  { name: "Smartlead", logo: seqSmartlead },
+  { name: "PlusVibe", logo: seqPlusvibe },
+  { name: "Email Bison", logo: seqEmailbison },
+  { name: "Woodpecker", logo: seqWoodpecker },
+  { name: "Lemlist", logo: seqLemlist },
+  { name: "Reply.io", logo: seqReplyio },
+  { name: "Mailshake", logo: seqMailshake },
+  { name: "QuickMail", logo: seqQuickmail },
+  { name: "Saleshandy", logo: seqSaleshandy },
 ] as const;
 
 // ── Dashboard Section ──
@@ -131,7 +159,7 @@ export const DASHBOARD_TABS = [
     id: "health",
     label: "Health Monitoring",
     shortLabel: "Health",
-    image: "/assets/dashboard/runnig-health-checks.png",
+    image: dashboardHealth,
     headline: "See degradation before your clients do.",
     description:
       "Every 6 hours, coldBirds checks inbox placement across your entire fleet. Degraded mailboxes auto-suspend before your domain reputation takes a hit. You'll never find out from a client again.",
@@ -140,7 +168,7 @@ export const DASHBOARD_TABS = [
     id: "mailboxes",
     label: "Mailbox Fleet",
     shortLabel: "Mailboxes",
-    image: "/assets/dashboard/see-mailboxes.png",
+    image: dashboardMailboxes,
     headline: "320 mailboxes. One screen. Full visibility.",
     description:
       "Every mailbox, every domain, every client — visible at a glance. Status, provider, warmup stage, health score. No more checking Postmaster domain by domain.",
@@ -149,7 +177,7 @@ export const DASHBOARD_TABS = [
     id: "warmup",
     label: "Warmup Control",
     shortLabel: "Warmup",
-    image: "/assets/dashboard/warmup-strategy.png",
+    image: dashboardWarmup,
     headline: "Per-mailbox warmup. Not one-size-fits-all.",
     description:
       "11 configurable warmup parameters per mailbox. Set aggressive ramp for your SaaS clients, conservative for healthcare. Bulk-apply or fine-tune individually.",
@@ -158,7 +186,7 @@ export const DASHBOARD_TABS = [
     id: "analytics",
     label: "Domain Analytics",
     shortLabel: "Analytics",
-    image: "/assets/dashboard/warmup-analytics.png",
+    image: dashboardAnalytics,
     headline: "Warmup heatmaps and 90-day performance data.",
     description:
       "See which domains are climbing, which are lagging, and where to intervene — all from one screen. No more guessing why a domain isn't performing.",
@@ -167,7 +195,7 @@ export const DASHBOARD_TABS = [
     id: "replies",
     label: "Reply Management",
     shortLabel: "Replies",
-    image: "/assets/dashboard/reply.png",
+    image: dashboardReply,
     headline: "Every reply. Every mailbox. One inbox.",
     description:
       "See every response across all mailboxes without logging into 50 email accounts. Respond, tag, and manage from a single unified view.",
@@ -176,7 +204,7 @@ export const DASHBOARD_TABS = [
     id: "onboarding",
     label: "Client Onboarding",
     shortLabel: "Clients",
-    image: "/assets/dashboard/customer.png",
+    image: dashboardCustomer,
     headline: "New client → first email in hours, not weeks.",
     description:
       "Add a client, specify mailbox count, and coldBirds provisions everything: domains, DNS, mailboxes, warmup, sequencer connection. Your VA handles the rest.",
@@ -185,7 +213,7 @@ export const DASHBOARD_TABS = [
     id: "booking",
     label: "Booking Calendar",
     shortLabel: "Booking",
-    image: "/assets/dashboard/booking.png",
+    image: dashboardBooking,
     headline: "Book meetings without leaving coldBirds.",
     description:
       "ICS invites, calendar management, no extra tool needed. One less subscription. One less context switch.",
@@ -322,7 +350,7 @@ export const TESTIMONIALS = [
     companyDetail: "200+ mailboxes · 12 clients · $3.2M pipeline generated",
     metric: "18% → 3%",
     metricLabel: "Spam rate drop",
-    avatar: "/testimonials/jake.jpg",
+    avatar: avatarJake,
   },
   {
     quote: "The dedicated VA alone saved us 15 hours a week. DNS, onboarding, troubleshooting — all handled. I just focus on selling now.",
@@ -331,7 +359,7 @@ export const TESTIMONIALS = [
     companyDetail: "350 mailboxes · 20+ clients · Scaled from 50 to 350 in 2 months",
     metric: "15 hrs/wk",
     metricLabel: "Time saved",
-    avatar: "/testimonials/priya.jpg",
+    avatar: avatarPriya,
   },
   {
     quote: "I used to lose 2–3 domains a month to blacklists because of shared IPs. Since switching to coldBirds, zero domain losses in 6 months.",
@@ -340,7 +368,7 @@ export const TESTIMONIALS = [
     companyDetail: "120 mailboxes · 8 SDRs · $1.8M influenced pipeline",
     metric: "0 domains",
     metricLabel: "Lost in 6 months",
-    avatar: "/testimonials/marcus.jpg",
+    avatar: avatarMarcus,
   },
 ] as const;
 

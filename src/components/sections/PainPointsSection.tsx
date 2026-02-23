@@ -5,6 +5,7 @@ import { PAIN_POINTS_HEADING, PAIN_POINTS_ITEMS } from "@/config/content";
 import type { PainPointData } from "@/types";
 import { AlertTriangle, DollarSign, Globe, TrendingDown } from "lucide-react";
 import Image from "next/image";
+import cardcloudImg from "@/assets/cardcloud.png";
 
 const ICONS = [AlertTriangle, TrendingDown, Globe] as const;
 
@@ -39,11 +40,12 @@ function PainPointCard({
   return (
     <div className="reveal group relative overflow-hidden rounded-2xl bg-brand p-8 text-white shadow-[0_12px_30px_rgba(15,23,42,0.12)] transition-transform duration-300 hover:-translate-y-1">
       <Image
-        src="/assets/cardcloud.png"
+        src={cardcloudImg}
         alt=""
         width={320}
         height={180}
         className="w-full pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-7 opacity-40 scale-110"
+        placeholder="blur"
         aria-hidden="true"
       />
 

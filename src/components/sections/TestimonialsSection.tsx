@@ -82,6 +82,7 @@ export function TestimonialsSection(): React.JSX.Element {
                       fill
                       className="object-cover"
                       sizes="44px"
+                      placeholder="blur"
                     />
                   </div>
                   <div className="flex-1">

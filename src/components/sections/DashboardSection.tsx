@@ -242,6 +242,7 @@ export function DashboardSection(): React.JSX.Element {
                     index === activeTab ? "opacity-100" : "opacity-0"
                   }`}
                   sizes="(max-width: 768px) 100vw, 1200px"
+                  placeholder="blur"
                   priority={index === 0}
                 />
               ))}
