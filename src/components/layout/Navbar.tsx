@@ -8,9 +8,9 @@ import Link from "next/link";
 
 export function Navbar(): React.JSX.Element {
   return (
-    <header className="sticky top-0 z-40 border-b border-surface bg-white/95 backdrop-blur-md">
-      <Container className="max-w-[1500px] pt-10">
-        <div className="flex h-[94px] items-center justify-between rounded-[10px] bg-white px-6 shadow-[-1px_0px_17.2px_0px_rgba(0,0,0,0.11)] dark:shadow-[-1px_0px_17.2px_0px_rgba(0,0,0,0.45)]">
+    <header className="top-0 z-40 border-b border-surface backdrop-blur-md">
+      <Container className="max-w-[1500px]">
+        <div className="flex h-[94px] items-center justify-between rounded-[10px]">
           {/* Logo */}
           <Link
             href="/"

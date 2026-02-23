@@ -87,10 +87,10 @@ export function OfferSection(): React.JSX.Element {
               {/* Main Image */}
               <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                 <Image
-                  src="/assets/dashboard-preview.jpg"
-                  alt="coldBirds dashboard preview"
+                  src="/assets/happy-professional.jpg"
+                  alt="Confident professional happy with coldBirds results"
                   width={500}
-                  height={380}
+                  height={750}
                   className="object-cover"
                 />
               </div>
