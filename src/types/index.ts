@@ -57,6 +57,7 @@ export interface StatItemData {
 export interface PainPointData {
   readonly title: string;
   readonly description: string;
+  readonly costImpact?: string;
 }
 
 export interface FeatureData {

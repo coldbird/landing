@@ -2,17 +2,21 @@
 
 import { Section } from "@/components/layout/Section";
 import { DashboardPreview } from "@/components/sections/dashboard/DashboardPreview";
+import { DomainAnalyticsPreview } from "@/components/sections/dashboard/DomainAnalyticsPreview";
+import { ReplyManagementPreview } from "@/components/sections/dashboard/ReplyManagementPreview";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { DASHBOARD_CONTENT } from "@/config/content";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
+
+const SLIDE_LABELS = ["Mailbox Overview", "Domain Analytics", "Reply Management"];
 
 export function DashboardSection(): React.JSX.Element {
   const slides = [
     <DashboardPreview key="1" />,
-    <DashboardPreview key="2" />,
-    <DashboardPreview key="3" />,
+    <DomainAnalyticsPreview key="2" />,
+    <ReplyManagementPreview key="3" />,
   ];
 
   const [current, setCurrent] = useState(0);
@@ -81,7 +85,32 @@ export function DashboardSection(): React.JSX.Element {
           </button>
         </div>
 
-      
+        {/* Slide labels / dots */}
+        <div className="mt-6 flex items-center justify-center gap-4">
+          {SLIDE_LABELS.map((label, i) => (
+            <button
+              key={label}
+              onClick={() => setCurrent(i)}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                current === i
+                  ? "bg-brand text-white"
+                  : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* Dashboard feature highlights */}
+        <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          {DASHBOARD_CONTENT.features.map((feature) => (
+            <div key={feature} className="flex items-center gap-1.5">
+              <Check size={14} className="text-green-500" />
+              <span className="text-xs text-gray-600">{feature}</span>
+            </div>
+          ))}
+        </div>
       </Container>
     </Section>
   );

@@ -1,6 +1,9 @@
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/ui/Container";
-import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { CTA_LINKS } from "@/config/site";
+import { SEQUENCER_ITEMS } from "@/config/content";
+import { ArrowRight, MessageSquareText } from "lucide-react";
 import Image from "next/image";
 
 export function MailboxProvidersSection(): React.JSX.Element {
@@ -10,51 +13,64 @@ export function MailboxProvidersSection(): React.JSX.Element {
         <div className="grid items-center gap-16 lg:grid-cols-2">
           {/* LEFT SIDE */}
           <div>
-            <h2 className="text-4xl font-semibold leading-tight text-black lg:text-5xl">
-              Choose your Mailbox <br />
-              Provider
+            <h2 className="text-3xl font-semibold leading-tight text-black sm:text-4xl lg:text-5xl">
+              We Provision Your <br />
+              <span className="text-brand">Mailboxes</span>
             </h2>
 
             <p className="mt-6 max-w-md text-sm leading-relaxed text-gray-600">
-              With our integrations and open API, you can migrate data across
-              multiple platforms. This empowers you to continue using the tools
-              you already love. This empowers you to continue using the tools
-              you already love.
+              You tell us how many mailboxes you need. We provision them from
+              Azure, Google Workspace, and Microsoft Outlook — with dedicated
+              IPs, proper isolation, and auto-configured DNS. No BYO accounts.
+              No shared infrastructure.
             </p>
 
-            <div className="mt-8 flex items-center gap-3">
-              <a
-                href="#"
-                className="text-sm font-medium text-brand hover:underline"
-              >
-                Explore Mailbox Provider
-              </a>
-
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white transition hover:scale-105">
-                <ArrowRight size={16} />
-              </div>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <Button href={CTA_LINKS.startNow} variant="primary" size="lg">
+                Start Free Trial
+              </Button>
+              <Button href={CTA_LINKS.chatWithSales} variant="sales" size="lg">
+                <MessageSquareText size={18} />
+                Talk to Sales
+              </Button>
             </div>
           </div>
 
-          {/* RIGHT SIDE */}
+          {/* RIGHT SIDE — 3 Real Providers */}
           <div className="flex justify-center lg:justify-end">
-            <div className="grid grid-cols-3 gap-8">
-              {/* Row 1 */}
-              <ProviderLogo src="/providers/google.png" alt="Google" />
-              <ProviderLogo src="/providers/outlook.png" alt="Outlook" />
-              <ProviderLogo src="/providers/azure.png" alt="Azure" />
-
-              {/* Row 2 */}
-              <ProviderLogo src="/providers/zoho.png" alt="Zoho" />
-              <ProviderLogo src="/providers/yahoo.png" alt="Yahoo" />
-              <ProviderLogo src="/providers/m365.png" alt="M365" />
-
-              {/* Row 3 */}
-              <ProviderLogo src="/providers/icloud.png" alt="iCloud" />
-              <ProviderLogo src="/providers/mail.png" alt="Mail" />
-
-              <ProviderLogo src="/providers/proton.png" alt="Google" />
+            <div className="grid grid-cols-3 gap-10">
+              <ProviderLogo src="/providers/google.png" alt="Google Workspace" label="Google Workspace" />
+              <ProviderLogo src="/providers/outlook.png" alt="Microsoft Outlook" label="Outlook" />
+              <ProviderLogo src="/providers/azure.png" alt="Microsoft Azure" label="Azure" />
             </div>
+          </div>
+        </div>
+
+        {/* Sequencer Integrations */}
+        <div className="mt-20 rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+            Connects with your sequencer in one click
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-10">
+            {SEQUENCER_ITEMS.map((seq) => (
+              <div
+                key={seq.name}
+                className="flex flex-col items-center gap-2 transition-transform duration-300 hover:scale-110"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gray-50 p-2 shadow-sm">
+                  <Image
+                    src={seq.logo}
+                    alt={`${seq.name} logo`}
+                    width={40}
+                    height={40}
+                    className="object-contain"
+                  />
+                </div>
+                <span className="text-xs font-medium text-gray-600">
+                  {seq.name}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </Container>
@@ -64,16 +80,27 @@ export function MailboxProvidersSection(): React.JSX.Element {
 
 /* Logo Component */
 
-function ProviderLogo({ src, alt }: { src: string; alt: string }) {
+function ProviderLogo({
+  src,
+  alt,
+  label,
+}: {
+  src: string;
+  alt: string;
+  label: string;
+}) {
   return (
-    <div className="flex h-20 w-20 items-center justify-center transition-transform duration-300 hover:scale-110">
-      <Image
-        src={src}
-        alt={alt}
-        width={64}
-        height={64}
-        className="object-contain"
-      />
+    <div className="flex flex-col items-center gap-3 transition-transform duration-300 hover:scale-110">
+      <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white p-3 shadow-md">
+        <Image
+          src={src}
+          alt={alt}
+          width={64}
+          height={64}
+          className="object-contain"
+        />
+      </div>
+      <span className="text-xs font-medium text-gray-600">{label}</span>
     </div>
   );
 }

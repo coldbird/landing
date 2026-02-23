@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CTA_LINKS } from "@/config/site";
-import { MessageSquare } from "lucide-react";
+import { FINAL_CTA_CONTENT } from "@/config/content";
+import { Clock, MessageSquare, TrendingUp, Users } from "lucide-react";
 
 export function FinalCtaSection(): React.JSX.Element {
   return (
@@ -11,33 +12,66 @@ export function FinalCtaSection(): React.JSX.Element {
           {/* LEFT CONTENT */}
           <div className="text-center lg:text-left">
             <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-              Ready to Fix Your <br />
-              <span className="text-white">Email Deliverability?</span>
+              {FINAL_CTA_CONTENT.title} <br />
+              <span className="text-white/90">{FINAL_CTA_CONTENT.titleHighlight}</span>
             </h2>
 
             <p className="mt-6 max-w-lg text-white/80">
-              Join as a founding member and get unbeatable early-adopter
-              pricing. Your feedback shapes our future.
+              {FINAL_CTA_CONTENT.description}
             </p>
+
+            {/* Aspiration / Compounding line */}
+            <div className="mt-5 flex items-start gap-3 rounded-xl bg-white/10 px-5 py-4">
+              <TrendingUp size={18} className="mt-0.5 shrink-0 text-green-300" />
+              <p className="text-sm font-medium leading-relaxed text-white/90">
+                {FINAL_CTA_CONTENT.aspirationLine}
+              </p>
+            </div>
+
+            {/* Reverse psychology qualifier */}
+            <p className="mt-4 text-xs italic text-white/50">
+              {FINAL_CTA_CONTENT.reverseQualifier}
+            </p>
+
+            {/* Social Proof */}
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2">
+              <Users size={16} className="text-white/80" />
+              <span className="text-sm font-medium text-white/90">
+                {FINAL_CTA_CONTENT.socialProof}
+              </span>
+            </div>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
               <Button
-                href={CTA_LINKS.chatWithSales}
+                href={CTA_LINKS.claimFree}
                 size="lg"
                 className="!bg-white text-brand hover:bg-white/90"
               >
-                <MessageSquare size={18} />
-                Chat with sales
+                Start Free Trial — 20 Mailboxes
               </Button>
 
               <Button
-                href={CTA_LINKS.startNow}
+                href={CTA_LINKS.chatWithSales}
                 variant="outline"
                 size="lg"
                 className="border-white !text-white"
               >
-                Start Now
+                <MessageSquare size={18} />
+                Book a Demo
               </Button>
+            </div>
+
+            {/* Risk reversal micro-copy */}
+            <p className="mt-4 text-xs text-white/60">
+              No credit card required. Your domains stay yours. Cancel anytime.
+            </p>
+
+            {/* Urgency */}
+            <div className="mt-3 flex items-center gap-2 sm:justify-center lg:justify-start">
+              <Clock size={14} className="text-amber-300" />
+              <p className="text-xs font-medium text-amber-200">
+                {FINAL_CTA_CONTENT.urgency}
+              </p>
             </div>
           </div>
 

@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HERO_CONTENT } from "@/config/content";
 import { CTA_LINKS } from "@/config/site";
-import { MessageSquareText } from "lucide-react";
+import { MessageSquareText, Shield, Users } from "lucide-react";
 
 export function HeroSection(): React.JSX.Element {
   return (
@@ -39,13 +39,21 @@ export function HeroSection(): React.JSX.Element {
               Start Now
             </Button>
           </div>
+
+          {/* Micro-copy */}
+          <p className="mt-3 text-xs text-gray-400">
+            {HERO_CONTENT.microCopy}
+          </p>
+
+          {/* Social Proof Strip */}
+          <div className="mx-auto mt-8 flex items-center justify-center gap-2 rounded-full border border-brand/10 bg-brand/5 px-5 py-2.5">
+            <Users size={16} className="text-brand" />
+            <span className="text-sm font-medium text-gray-700">
+              {HERO_CONTENT.proofStrip}
+            </span>
+          </div>
         </div>
       </Container>
-
-      {/*
-      <div className="absolute -bottom-10 left-0 w-full p-6 shadow-[0_-10px_25px_rgba(48,124,174,0.5)]">
-
-      </div> */}
     </section>
   );
 }

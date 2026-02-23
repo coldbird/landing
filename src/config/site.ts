@@ -1,22 +1,24 @@
 import type { SiteConfig, NavLink, FooterLinkGroup, ContactItem } from "@/types";
 
 export const SITE_CONFIG: SiteConfig = {
-  name: "Coldbirds",
-  tagline: "Enterprise-grade email delivery made simple.",
+  name: "coldBirds",
+  tagline: "Cold email infrastructure that protects your deliverability — on autopilot.",
   description:
-    "Stop losing revenue to poor email deliverability. Coldbirds delivers reliable, scalable email infrastructure designed for cold outreach.",
+    "coldBirds provisions isolated mailboxes from Azure, Google Workspace & Outlook with dedicated IPs, auto DNS, 6-hour health monitoring, and a free dedicated VA per account.",
   url: "https://coldbirds.com",
 };
 
 export const NAV_LINKS: readonly NavLink[] = [
+  { label: "Features", href: "#features" },
   { label: "Pricing", href: "#pricing" },
+  { label: "How It Works", href: "#how-it-works" },
 ];
 
 export const CTA_LINKS = {
-  chatWithSales: "#chat-with-sales",
-  startNow: "#start-now",
-  login: "#login",
-  claimFree: "#claim-free",
+  chatWithSales: "https://calendly.com/coldbirds/demo",
+  startNow: "https://app.coldbirds.com/register",
+  login: "https://app.coldbirds.com/login",
+  claimFree: "https://app.coldbirds.com/register?trial=20",
   exploreProviders: "#providers",
 } as const;
 
@@ -24,8 +26,9 @@ export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
   {
     title: "Quick Links",
     links: [
-      { label: "Pricing", href: "#pricing" },
       { label: "Features", href: "#features" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "How It Works", href: "#how-it-works" },
       { label: "Dashboard", href: "#dashboard" },
     ],
   },
