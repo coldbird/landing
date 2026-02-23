@@ -2,6 +2,7 @@
 
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { CTA_LINKS } from "@/config/site";
 import { OFFER_CONTENT, OFFER_BULLETS } from "@/config/content";
@@ -17,7 +18,7 @@ export function OfferSection(): React.JSX.Element {
           <div className="relative z-10 grid items-center gap-16 lg:grid-cols-2">
             {/* LEFT SIDE */}
             <div>
-              <h2 className="text-3xl font-bold text-black lg:text-4xl">
+              <h2 className="reveal-blur text-3xl font-bold text-black lg:text-4xl">
                 {OFFER_CONTENT.title}
               </h2>
 
@@ -30,7 +31,7 @@ export function OfferSection(): React.JSX.Element {
               </p>
 
               {/* Value Stack Badge */}
-              <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-green-50 px-4 py-2 text-sm font-semibold text-green-700">
+              <div className="reveal-bounce mt-4 inline-flex items-center gap-2 rounded-full bg-green-50 px-4 py-2 text-sm font-semibold text-green-700">
                 <Sparkles size={16} className="text-green-500" />
                 {OFFER_CONTENT.valueStack}
               </div>
@@ -59,14 +60,10 @@ export function OfferSection(): React.JSX.Element {
                   Start Free Trial
                 </Button>
 
-                <Button
-                  href={CTA_LINKS.chatWithSales}
-                  size="lg"
-                  variant="sales"
-                >
+                <SalesButton size="lg" variant="sales" source="offer">
                   <MessageSquareText size={18} />
                   Talk to Sales
-                </Button>
+                </SalesButton>
               </div>
 
               {/* Urgency line */}

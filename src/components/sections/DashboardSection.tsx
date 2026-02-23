@@ -2,6 +2,7 @@
 
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { DASHBOARD_CONTENT, DASHBOARD_TABS } from "@/config/content";
@@ -281,15 +282,15 @@ export function DashboardSection(): React.JSX.Element {
             This is the real product. Not a mockup. Want to see your use case?
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button
-              href={CTA_LINKS.chatWithSales}
+            <SalesButton
               variant="primary"
               size="lg"
               className="animate-cta-pulse"
+              source="dashboard"
             >
               <MessageSquareText size={18} />
               {DASHBOARD_CONTENT.ctaText}
-            </Button>
+            </SalesButton>
             <Button href={CTA_LINKS.claimFree} variant="outline" size="lg">
               Or Start Free Trial — 20 Mailboxes
             </Button>

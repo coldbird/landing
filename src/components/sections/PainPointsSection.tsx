@@ -38,7 +38,7 @@ function PainPointCard({
   Icon,
 }: PainPointCardProps): React.JSX.Element {
   return (
-    <div className="reveal group relative overflow-hidden rounded-2xl bg-brand p-8 text-white shadow-[0_12px_30px_rgba(15,23,42,0.12)] transition-transform duration-300 hover:-translate-y-1">
+    <div className="reveal-bounce group relative overflow-hidden rounded-2xl bg-brand p-8 text-white shadow-[0_12px_30px_rgba(15,23,42,0.12)] transition-transform duration-300 hover:-translate-y-1">
       <Image
         src={cardcloudImg}
         alt=""

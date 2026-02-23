@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { NAV_LINKS, CTA_LINKS } from "@/config/site";
 
 export function MobileNav(): React.JSX.Element {
@@ -38,9 +39,9 @@ export function MobileNav(): React.JSX.Element {
             ))}
 
             <div className="flex flex-col gap-3 pt-2">
-              <Button href={CTA_LINKS.chatWithSales} variant="sales" size="sm">
+              <SalesButton variant="sales" size="sm" source="mobile-nav">
                 Chat with sales
-              </Button>
+              </SalesButton>
               <Button href={CTA_LINKS.login} variant="primary" size="sm">
                 Login
               </Button>

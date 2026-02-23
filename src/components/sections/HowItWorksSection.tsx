@@ -1,5 +1,6 @@
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTA_LINKS } from "@/config/site";
@@ -99,10 +100,10 @@ export function HowItWorksSection(): React.JSX.Element {
             <Button href={CTA_LINKS.claimFree} variant="primary" size="lg">
               Start Free Trial
             </Button>
-            <Button href={CTA_LINKS.chatWithSales} variant="sales" size="lg">
+            <SalesButton variant="sales" size="lg" source="how-it-works">
               <MessageSquareText size={18} />
               Book a Demo
-            </Button>
+            </SalesButton>
           </div>
         </div>
       </Container>

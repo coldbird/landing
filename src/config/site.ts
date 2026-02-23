@@ -16,9 +16,9 @@ export const NAV_LINKS: readonly NavLink[] = [
 
 export const CTA_LINKS = {
   chatWithSales: "https://cal.com/elitale/coldbirds",
-  startNow: "https://app.coldbirds.com/register",
-  login: "https://app.coldbirds.com/login",
-  claimFree: "https://app.coldbirds.com/register?trial=20",
+  startNow: "https://app.coldbirds.com/auth/signup",
+  login: "https://app.coldbirds.com/auth/login",
+  claimFree: "https://app.coldbirds.com/auth/signup?trial=20",
   exploreProviders: "#providers",
 } as const;
 
@@ -40,4 +40,4 @@ export const CONTACT_ITEMS: readonly ContactItem[] = [
 ];
 
 export const COPYRIGHT_TEXT =
-  "© 2026 Elitale Software. All rights reserved.";
+  `© ${new Date().getFullYear()} Elitale Software. All rights reserved.`;

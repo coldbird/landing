@@ -1,5 +1,6 @@
 import { MobileNav } from "@/components/layout/MobileNav";
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { CTA_LINKS, NAV_LINKS, SITE_CONFIG } from "@/config/site";
 import { Globe, MessageSquareText, User, UserPlus2 } from "lucide-react";
@@ -41,15 +42,15 @@ export function Navbar(): React.JSX.Element {
             ))}
 
             <div className="flex items-center gap-4">
-              <Button
-                href={CTA_LINKS.chatWithSales}
+              <SalesButton
                 variant="sales"
                 size="lg"
                 className="rounded-[86px] shadow-none"
+                source="navbar"
               >
                 <MessageSquareText size={24} />
                 Chat with agent
-              </Button>
+              </SalesButton>
 
               <Button
                 href={CTA_LINKS.login}

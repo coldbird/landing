@@ -1,6 +1,7 @@
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { CTA_LINKS } from "@/config/site";
 import { SEQUENCER_ITEMS } from "@/config/content";
 import { ArrowRight, MessageSquareText } from "lucide-react";
@@ -16,7 +17,7 @@ export function MailboxProvidersSection(): React.JSX.Element {
         <div className="grid items-center gap-16 lg:grid-cols-2">
           {/* LEFT SIDE */}
           <div className="reveal-left">
-            <h2 className="text-3xl font-semibold leading-tight text-black sm:text-4xl lg:text-5xl">
+            <h2 className="reveal-blur text-3xl font-semibold leading-tight text-black sm:text-4xl lg:text-5xl">
               We Provision Your <br />
               <span className="text-brand">Mailboxes</span>
             </h2>
@@ -32,10 +33,10 @@ export function MailboxProvidersSection(): React.JSX.Element {
               <Button href={CTA_LINKS.startNow} variant="primary" size="lg">
                 Start Free Trial
               </Button>
-              <Button href={CTA_LINKS.chatWithSales} variant="sales" size="lg">
+              <SalesButton variant="sales" size="lg" source="mailbox-providers">
                 <MessageSquareText size={18} />
                 Talk to Sales
-              </Button>
+              </SalesButton>
             </div>
           </div>
 

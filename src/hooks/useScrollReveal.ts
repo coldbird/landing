@@ -16,7 +16,7 @@ export function useScrollReveal() {
     if (!root) return;
 
     const targets = root.querySelectorAll(
-      ".reveal, .reveal-left, .reveal-right, .reveal-scale, .img-reveal"
+      ".reveal, .reveal-left, .reveal-right, .reveal-scale, .img-reveal, .reveal-bounce, .reveal-rotate, .reveal-blur, .reveal-slide-bounce, .reveal-flip"
     );
 
     if (targets.length === 0) return;

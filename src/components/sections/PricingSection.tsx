@@ -1,5 +1,6 @@
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PRICING_CONTENT, PRICING_TIERS } from "@/config/content";
@@ -91,18 +92,25 @@ export function PricingSection(): React.JSX.Element {
 
               {/* CTA */}
               <div className="mt-8">
-                <Button
-                  href={
-                    tier.name === "Enterprise"
-                      ? CTA_LINKS.chatWithSales
-                      : CTA_LINKS.claimFree
-                  }
-                  variant={tier.highlighted ? "primary" : "outline"}
-                  size="lg"
-                  className="w-full"
-                >
-                  {tier.cta}
-                </Button>
+                {tier.name === "Enterprise" ? (
+                  <SalesButton
+                    variant={tier.highlighted ? "primary" : "outline"}
+                    size="lg"
+                    className="w-full"
+                    source="pricing-enterprise"
+                  >
+                    {tier.cta}
+                  </SalesButton>
+                ) : (
+                  <Button
+                    href={CTA_LINKS.claimFree}
+                    variant={tier.highlighted ? "primary" : "outline"}
+                    size="lg"
+                    className="w-full"
+                  >
+                    {tier.cta}
+                  </Button>
+                )}
               </div>
             </div>
           ))}

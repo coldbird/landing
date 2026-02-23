@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { HERO_CONTENT } from "@/config/content";
 import { CTA_LINKS } from "@/config/site";
@@ -11,7 +12,7 @@ export function HeroSection(): React.JSX.Element {
         {/* Content */}
         <div className="mx-auto max-w-3xl text-center">
           {/* Title */}
-          <h1 className="text-3xl leading-tight font-bold tracking-tight text-text-primary sm:text-4xl md:text-5xl lg:text-[3.5rem]">
+          <h1 className="reveal-blur text-3xl leading-tight font-bold tracking-tight text-text-primary sm:text-4xl md:text-5xl lg:text-[3.5rem]">
             {HERO_CONTENT.titleLine1}{" "}
             <span className="relative text-brand">
               {HERO_CONTENT.titleHighlight}
@@ -31,10 +32,10 @@ export function HeroSection(): React.JSX.Element {
 
           {/* CTA Buttons */}
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button href={CTA_LINKS.chatWithSales} size="lg" variant="sales" className="animate-cta-pulse">
+            <SalesButton size="lg" variant="sales" className="animate-cta-pulse" source="hero">
               <MessageSquareText size={24} />
               Chat with sales
-            </Button>
+            </SalesButton>
             <Button href={CTA_LINKS.startNow} variant="primary" size="lg">
               Start Now
             </Button>
@@ -46,7 +47,7 @@ export function HeroSection(): React.JSX.Element {
           </p>
 
           {/* Social Proof Strip */}
-          <div className="mx-auto mt-8 flex items-center justify-center gap-2 rounded-full border border-brand/10 bg-brand/5 px-5 py-2.5">
+          <div className="reveal-bounce mx-auto mt-8 flex items-center justify-center gap-2 rounded-full border border-brand/10 bg-brand/5 px-5 py-2.5">
             <Users size={16} className="text-brand" />
             <span className="text-sm font-medium text-gray-700">
               {HERO_CONTENT.proofStrip}

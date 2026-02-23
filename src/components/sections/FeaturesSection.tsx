@@ -22,7 +22,7 @@ export function FeaturesSection(): React.JSX.Element {
     <Section id="features" className="bg-[#f3f3f3] py-24">
       <Container>
         {/* Heading */}
-        <h2 className="reveal text-left text-3xl font-semibold tracking-tight text-black sm:text-4xl lg:text-5xl">
+        <h2 className="reveal-blur text-left text-3xl font-semibold tracking-tight text-black sm:text-4xl lg:text-5xl">
           What coldBirds Actually Does{" "}
           <span className="text-brand">That Nobody Else Can</span>
         </h2>
@@ -35,7 +35,7 @@ export function FeaturesSection(): React.JSX.Element {
             return (
               <div
                 key={feature.title}
-                className="reveal relative flex items-start gap-6"
+                className="reveal-slide-bounce relative flex items-start gap-6"
               >
                 {/* Feature Content */}
                 <div className="flex flex-1 flex-col items-start text-left">

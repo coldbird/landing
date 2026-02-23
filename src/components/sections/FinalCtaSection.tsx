@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { CTA_LINKS } from "@/config/site";
 import { FINAL_CTA_CONTENT } from "@/config/content";
@@ -52,15 +53,15 @@ export function FinalCtaSection(): React.JSX.Element {
                 Start Free Trial — 20 Mailboxes
               </Button>
 
-              <Button
-                href={CTA_LINKS.chatWithSales}
+              <SalesButton
                 variant="outline"
                 size="lg"
                 className="border-white !text-white"
+                source="final-cta"
               >
                 <MessageSquare size={18} />
                 Book a Demo
-              </Button>
+              </SalesButton>
             </div>
 
             {/* Risk reversal micro-copy */}
