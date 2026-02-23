@@ -126,11 +126,79 @@ export const SEQUENCER_ITEMS = [
 ] as const;
 
 // ── Dashboard Section ──
+export const DASHBOARD_TABS = [
+  {
+    id: "health",
+    label: "Health Monitoring",
+    shortLabel: "Health",
+    image: "/assets/dashboard/runnig-health-checks.png",
+    headline: "See degradation before your clients do.",
+    description:
+      "Every 6 hours, coldBirds checks inbox placement across your entire fleet. Degraded mailboxes auto-suspend before your domain reputation takes a hit. You'll never find out from a client again.",
+  },
+  {
+    id: "mailboxes",
+    label: "Mailbox Fleet",
+    shortLabel: "Mailboxes",
+    image: "/assets/dashboard/see-mailboxes.png",
+    headline: "320 mailboxes. One screen. Full visibility.",
+    description:
+      "Every mailbox, every domain, every client — visible at a glance. Status, provider, warmup stage, health score. No more checking Postmaster domain by domain.",
+  },
+  {
+    id: "warmup",
+    label: "Warmup Control",
+    shortLabel: "Warmup",
+    image: "/assets/dashboard/warmup-strategy.png",
+    headline: "Per-mailbox warmup. Not one-size-fits-all.",
+    description:
+      "11 configurable warmup parameters per mailbox. Set aggressive ramp for your SaaS clients, conservative for healthcare. Bulk-apply or fine-tune individually.",
+  },
+  {
+    id: "analytics",
+    label: "Domain Analytics",
+    shortLabel: "Analytics",
+    image: "/assets/dashboard/warmup-analytics.png",
+    headline: "Warmup heatmaps and 90-day performance data.",
+    description:
+      "See which domains are climbing, which are lagging, and where to intervene — all from one screen. No more guessing why a domain isn't performing.",
+  },
+  {
+    id: "replies",
+    label: "Reply Management",
+    shortLabel: "Replies",
+    image: "/assets/dashboard/reply.png",
+    headline: "Every reply. Every mailbox. One inbox.",
+    description:
+      "See every response across all mailboxes without logging into 50 email accounts. Respond, tag, and manage from a single unified view.",
+  },
+  {
+    id: "onboarding",
+    label: "Client Onboarding",
+    shortLabel: "Clients",
+    image: "/assets/dashboard/customer.png",
+    headline: "New client → first email in hours, not weeks.",
+    description:
+      "Add a client, specify mailbox count, and coldBirds provisions everything: domains, DNS, mailboxes, warmup, sequencer connection. Your VA handles the rest.",
+  },
+  {
+    id: "booking",
+    label: "Booking Calendar",
+    shortLabel: "Booking",
+    image: "/assets/dashboard/booking.png",
+    headline: "Book meetings without leaving coldBirds.",
+    description:
+      "ICS invites, calendar management, no extra tool needed. One less subscription. One less context switch.",
+  },
+] as const;
+
 export const DASHBOARD_CONTENT = {
   title: "One Dashboard. Zero Tool Juggling.",
   titleHighlight: "Full Lifecycle Control.",
   subtitle:
-    "From customer onboarding to domain analytics, reply management, and booking calendar — everything lives in one place. No more switching between 5 tabs.",
+    "This is the actual coldBirds dashboard. Not a mockup. Not a concept. The real product your VA manages for you every day.",
+  ctaText: "See It Live — Book a Demo",
+  ctaSubtext: "15-minute walkthrough. We'll show you YOUR use case, not a generic demo.",
   features: [
     "Customer onboarding & mailbox provisioning",
     "Domain analytics with warmup heatmaps",
@@ -320,7 +388,7 @@ export const DREAM_STATE_CONTENT = {
   subtitle:
     "85%+ inbox placement. Zero blacklisted domains. Pipeline compounding month after month. Your infrastructure running silently in the background while you focus on what you started your business to do — close deals.",
   snapshots: [
-    { value: "85%+", label: "Inbox placement rate", detail: "Across all mailboxes, sustained" },
+    { value: "95%+", label: "Inbox placement rate", detail: "Across all mailboxes, sustained" },
     { value: "0", label: "Domains lost to blacklists", detail: "Auto-suspend catches issues before damage" },
     { value: "58:1", label: "ROI on infrastructure", detail: "$550/mo in → $32K/mo pipeline out" },
   ],
@@ -334,7 +402,7 @@ export const FINAL_CTA_CONTENT = {
   titleHighlight: "Better Infrastructure.",
   description:
     "The agencies booking the most meetings aren't writing better subject lines — they're running isolated, monitored infrastructure that never lets an email hit spam unnoticed. That's what coldBirds gives you.",
-  aspirationLine: "Day 1: mailboxes live. Day 30: inbox rates climb. Day 90: pipeline compounds. Day 365: untouchable.",
+  aspirationLine: "Day 1: mailboxes provisioned, DNS configured, warmup started. Day 14: first mailboxes clear warmup threshold. Day 30: 95%+ inbox placement rates across your fleet. Day 90: zero domains lost. Day 365: the infrastructure you stopped thinking about.",
   socialProof: "50+ agencies already made the switch this quarter",
   urgency: "We accept 10 new teams per month. Don't wait until next month's cohort.",
   reverseQualifier: "If you're happy with shared IPs and unmonitored mailboxes, this isn't for you.",

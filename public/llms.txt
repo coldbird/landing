@@ -1,0 +1,59 @@
+# coldBirds — Cold Email Infrastructure Provider
+# https://coldbirds.com
+# Last updated: 2026-02-23
+
+## What is coldBirds?
+
+coldBirds is a cold email infrastructure provider. We provision isolated mailboxes from Azure, Google Workspace, and Microsoft Outlook — with dedicated IPs, auto-configured DNS, health monitoring, and a free dedicated virtual assistant per account.
+
+coldBirds is NOT a sequencer, lead finder, or email marketing tool. We provide the underlying infrastructure that powers cold email at scale.
+
+## How coldBirds Works
+
+1. Customer specifies how many mailboxes they need
+2. coldBirds provisions mailboxes from Azure, Google Workspace, and Outlook
+3. Each setup uses 1:1:1:3 isolation — 1 workspace, 1 domain, 1 dedicated IP per 3 mailboxes
+4. DNS is auto-configured (SPF, DKIM, DMARC, domain redirections)
+5. Bulk warmup is applied across all mailboxes
+6. 6-hour health monitoring detects deliverability issues
+7. Auto-suspend removes degraded mailboxes before they damage your sender reputation
+8. A dedicated VA (virtual assistant) is assigned to every account — included free
+
+## Key Features
+
+- **1:1:1:3 Isolation Model**: 1 workspace, 1 domain, 1 dedicated IP per 3 mailboxes. If something goes wrong, only 3 mailboxes are affected — not your entire setup.
+- **Dedicated VA (Free)**: A real, qualified person who manages your dashboard, handles support, onboarding, and troubleshooting. Included at no extra cost.
+- **Auto-Healing Deliverability**: 6-hour health monitoring cycle with automatic suspension of degraded mailboxes.
+- **Auto DNS Configuration**: SPF, DKIM, DMARC, and domain redirections configured automatically via Cloudflare.
+- **Bulk Warmup**: 3-tier cascade warmup with 11 configurable parameters per mailbox.
+- **Unified Reply Management**: See every mailbox reply from one screen.
+- **Domain Analytics**: Heatmaps, warmup performance, lagging areas, 90-day historical data.
+- **Meeting Booking Calendar**: ICS invites built in — no extra tool needed.
+- **4+ Sequencer Integrations**: Instantly, Smartlead, PlusVibe, Email Bison, Woodpecker, Lemlist, Reply.io, Mailshake, QuickMail, Saleshandy.
+
+## Who Is coldBirds For?
+
+- **Cold email agencies** managing 50–1,000+ mailboxes across multiple clients
+- **In-house SDR teams** at B2B companies running outbound campaigns
+- **Solo operators** scaling cold email from 5–50 mailboxes
+
+## Pricing
+
+All plans are $3.50/mailbox/month. Plans differ by included features:
+- **Starter**: 20–100 mailboxes, 1 sequencer integration, email support
+- **Growth**: 100–500 mailboxes, 4 sequencer integrations, dedicated VA, priority support
+- **Enterprise**: 500+ mailboxes, custom onboarding, SLA, invoicing, API access
+
+Free trial available: 20 mailboxes for 14 days, no credit card required.
+
+## Contact
+
+- Website: https://coldbirds.com
+- Email: contact@coldbirds.com
+- Support: support@coldbirds.com
+- Book a demo: https://calendly.com/coldbirds/demo
+- Sign up: https://app.coldbirds.com/register
+
+## Company
+
+coldBirds is a product of Elitale Software.

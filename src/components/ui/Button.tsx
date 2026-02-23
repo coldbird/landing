@@ -26,7 +26,7 @@ export function Button(props: ButtonProps): React.JSX.Element {
   const { variant = "primary", size = "md", className = "", children } = props;
 
   const classes = [
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer hover:scale-[1.03] active:scale-[0.98]",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className,

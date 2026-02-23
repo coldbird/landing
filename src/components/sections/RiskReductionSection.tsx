@@ -25,20 +25,20 @@ export function RiskReductionSection(): React.JSX.Element {
         />
 
         {/* Guarantee Banner */}
-        <div className="mx-auto mt-10 max-w-2xl rounded-2xl border-2 border-green-200 bg-green-50 p-6 text-center">
+        <div className="reveal-scale mx-auto mt-10 max-w-2xl rounded-2xl border-2 border-green-200 bg-green-50 p-6 text-center">
           <ShieldCheck size={32} className="mx-auto text-green-600" />
           <p className="mt-3 text-sm font-semibold leading-relaxed text-green-800">
             {RISK_CONTENT.guarantee}
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger-children mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {RISK_CONTENT.bullets.map((bullet, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
               <div
                 key={bullet.title}
-                className="flex gap-4 rounded-xl bg-white p-6 shadow-sm"
+                className="reveal flex gap-4 rounded-xl bg-white p-6 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10">
                   <Icon size={20} className="text-brand" />

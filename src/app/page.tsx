@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollRevealProvider } from "@/components/ScrollRevealProvider";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { FeaturesSection } from "@/components/sections/FeaturesSection";
 import { IsolationSection } from "@/components/sections/IsolationSection";
@@ -18,7 +19,8 @@ export default function Home(): React.JSX.Element {
   return (
     <>
       <Navbar />
-      <main>
+      <ScrollRevealProvider>
+        <main>
         {/* 1. Hero — pattern interrupt + specific pain */}
         <HeroSection />
 
@@ -58,6 +60,7 @@ export default function Home(): React.JSX.Element {
         {/* 13. Final CTA — aspiration close (not fear close) */}
         <FinalCtaSection />
       </main>
+      </ScrollRevealProvider>
       <Footer />
     </>
   );

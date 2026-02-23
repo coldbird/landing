@@ -16,7 +16,7 @@ export function IsolationSection(): React.JSX.Element {
 
         <div className="mx-auto mt-16 grid max-w-5xl gap-8 lg:grid-cols-2">
           {/* Bad: Shared Infrastructure */}
-          <div className="relative overflow-hidden rounded-2xl border-2 border-red-200 bg-red-50/50 p-8">
+          <div className="reveal-left relative overflow-hidden rounded-2xl border-2 border-red-200 bg-red-50/50 p-8">
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
                 <X size={20} className="text-red-600" />
@@ -60,7 +60,7 @@ export function IsolationSection(): React.JSX.Element {
           </div>
 
           {/* Good: coldBirds Isolation */}
-          <div className="relative overflow-hidden rounded-2xl border-2 border-green-200 bg-green-50/50 p-8">
+          <div className="reveal-right relative overflow-hidden rounded-2xl border-2 border-green-200 bg-green-50/50 p-8">
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100">
                 <Shield size={20} className="text-green-600" />
@@ -106,9 +106,9 @@ export function IsolationSection(): React.JSX.Element {
         </div>
 
         {/* Confirmation moment (Warren: confirm their suspicions) */}
-        <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-brand/10 bg-brand/5 p-6 text-center">
+        <div className="reveal-scale mx-auto mt-10 max-w-3xl rounded-2xl border border-brand/10 bg-brand/5 p-6 text-center">
           <p className="text-sm font-medium text-gray-800">
-            You&apos;ve always suspected shared IPs were killing your inbox rates.{" "}
+            You&apos;ve always suspected shared IPs were killing your inbox placement rates.{" "}
             <span className="font-bold text-brand">You were right.</span>
           </p>
           <p className="mt-3 text-sm text-gray-600">

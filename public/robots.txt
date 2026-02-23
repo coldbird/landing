@@ -1,0 +1,10 @@
+# https://coldbirds.com/robots.txt
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://coldbirds.com/sitemap.xml
+
+# LLMs
+# See https://coldbirds.com/llms.txt for AI-readable site info

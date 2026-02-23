@@ -20,7 +20,7 @@ export function PricingSection(): React.JSX.Element {
         />
 
         {/* ROI Reframe — price as investment, not cost */}
-        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-brand/10 bg-brand/5 p-8">
+        <div className="reveal-scale mx-auto mt-12 max-w-3xl rounded-2xl border border-brand/10 bg-brand/5 p-8">
           <h3 className="text-center text-lg font-bold text-black">
             {roiReframe.headline}
           </h3>
@@ -44,11 +44,11 @@ export function PricingSection(): React.JSX.Element {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-3">
+        <div className="stagger-children mt-16 grid gap-8 lg:grid-cols-3">
           {PRICING_TIERS.map((tier) => (
             <div
               key={tier.name}
-              className={`relative flex flex-col rounded-2xl border p-8 transition-shadow duration-300 ${
+              className={`reveal relative flex flex-col rounded-2xl border p-8 transition-shadow duration-300 ${
                 tier.highlighted
                   ? "border-brand bg-white shadow-[0_8px_40px_rgba(48,124,174,0.18)] ring-2 ring-brand"
                   : "border-gray-200 bg-white shadow-sm hover:shadow-md"
@@ -115,7 +115,7 @@ export function PricingSection(): React.JSX.Element {
         </p>
 
         {/* Competitor Comparison Table */}
-        <div className="mx-auto mt-16 max-w-3xl">
+        <div className="reveal mx-auto mt-16 max-w-3xl">
           <h3 className="text-center text-lg font-bold text-black">
             {competitorComparison.title}
           </h3>

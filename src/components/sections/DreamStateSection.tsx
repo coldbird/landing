@@ -4,18 +4,18 @@ import { DREAM_STATE_CONTENT } from "@/config/content";
 import { ArrowRight, Sparkles, TrendingUp } from "lucide-react";
 
 const TIMELINE = [
-  { day: "Day 1", text: "Mailboxes live, DNS auto-configured, warmup started", color: "text-brand" },
-  { day: "Day 7", text: "Warmup climbing, health monitoring active across every inbox", color: "text-brand" },
-  { day: "Day 30", text: "Inbox placement rates above 85% — spam is a memory", color: "text-green-600" },
-  { day: "Day 90", text: "Pipeline compounding, reply rates climbing, clients renewing", color: "text-green-600" },
-  { day: "Day 365", text: "Untouchable domain reputation. Infrastructure on autopilot.", color: "text-green-700" },
+  { day: "Day 1", text: "Mailboxes provisioned, DNS configured, warmup started", color: "text-brand" },
+  { day: "Day 14", text: "First mailboxes clear warmup threshold, health monitoring active", color: "text-brand" },
+  { day: "Day 30", text: "95%+ inbox placement rates across your fleet — spam is a memory", color: "text-green-600" },
+  { day: "Day 90", text: "Zero domains lost. Reply rates climbing, clients renewing", color: "text-green-600" },
+  { day: "Day 365", text: "The infrastructure you stopped thinking about. It just works.", color: "text-green-700" },
 ];
 
 export function DreamStateSection(): React.JSX.Element {
   return (
     <Section className="bg-gradient-to-b from-white to-brand/5 py-24">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="reveal mx-auto max-w-3xl text-center">
           {/* Sparkle badge */}
           <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-green-50 px-4 py-2">
             <Sparkles size={16} className="text-green-500" />
@@ -35,7 +35,7 @@ export function DreamStateSection(): React.JSX.Element {
         </div>
 
         {/* Compounding Timeline */}
-        <div className="mx-auto mt-16 max-w-2xl">
+        <div className="reveal mx-auto mt-16 max-w-2xl">
           {TIMELINE.map((item, index) => (
             <div key={item.day} className="relative flex gap-5 pb-8 last:pb-0">
               {/* Connector */}
@@ -70,11 +70,11 @@ export function DreamStateSection(): React.JSX.Element {
         </div>
 
         {/* Dream Snapshot */}
-        <div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-3">
+        <div className="stagger-children mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-3">
           {DREAM_STATE_CONTENT.snapshots.map((snap) => (
             <div
               key={snap.label}
-              className="rounded-2xl border border-green-200 bg-green-50/60 p-6 text-center"
+              className="reveal rounded-2xl border border-green-200 bg-green-50/60 p-6 text-center transition-transform duration-300 hover:scale-105 hover:shadow-md"
             >
               <p className="text-3xl font-bold text-green-700">{snap.value}</p>
               <p className="mt-1 text-sm font-medium text-green-800">{snap.label}</p>

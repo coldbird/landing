@@ -14,7 +14,7 @@ export function PainPointsSection(): React.JSX.Element {
       <Container>
         <SectionHeading title={PAIN_POINTS_HEADING} />
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-1 lg:grid-cols-3 lg:gap-8">
+        <div className="stagger-children mt-12 grid gap-6 sm:grid-cols-1 lg:grid-cols-3 lg:gap-8">
           {PAIN_POINTS_ITEMS.map((item, index) => (
             <PainPointCard key={item.title} {...item} Icon={ICONS[index]} />
           ))}
@@ -37,7 +37,7 @@ function PainPointCard({
   Icon,
 }: PainPointCardProps): React.JSX.Element {
   return (
-    <div className="group relative overflow-hidden rounded-2xl bg-brand p-8 text-white shadow-[0_12px_30px_rgba(15,23,42,0.12)] transition-transform duration-300 hover:-translate-y-1">
+    <div className="reveal group relative overflow-hidden rounded-2xl bg-brand p-8 text-white shadow-[0_12px_30px_rgba(15,23,42,0.12)] transition-transform duration-300 hover:-translate-y-1">
       <Image
         src="/assets/cardcloud.png"
         alt=""

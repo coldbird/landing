@@ -12,7 +12,7 @@ export function OfferSection(): React.JSX.Element {
   return (
     <Section id="offer" className="bg-[#f3f3f3] py-24">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl border border-white/40 bg-white/60 p-10 shadow-[-1px_0px_17.2px_0px_rgba(0,0,0,0.11)] backdrop-blur-xl lg:p-16">
+        <div className="reveal-scale relative overflow-hidden rounded-3xl border border-white/40 bg-white/60 p-10 shadow-[-1px_0px_17.2px_0px_rgba(0,0,0,0.11)] backdrop-blur-xl lg:p-16">
           <div className="relative z-10 grid items-center gap-16 lg:grid-cols-2">
             {/* LEFT SIDE */}
             <div>

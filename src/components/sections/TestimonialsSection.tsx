@@ -21,7 +21,7 @@ export function TestimonialsSection(): React.JSX.Element {
         />
 
         {/* Results Summary Strip */}
-        <div className="mx-auto mt-10 flex max-w-2xl items-center justify-center gap-8 rounded-2xl border border-brand/10 bg-brand/5 px-8 py-5">
+        <div className="reveal-scale mx-auto mt-10 flex max-w-2xl items-center justify-center gap-8 rounded-2xl border border-brand/10 bg-brand/5 px-8 py-5">
           <div className="text-center">
             <p className="text-2xl font-bold text-brand">{resultsSummary.avgSpamDrop}</p>
             <p className="text-xs text-gray-500">Avg spam reduction</p>
@@ -38,13 +38,13 @@ export function TestimonialsSection(): React.JSX.Element {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
+        <div className="stagger-children mt-16 grid gap-8 md:grid-cols-3">
           {TESTIMONIALS.map((t, idx) => {
             const MetricIcon = METRIC_ICONS[idx % METRIC_ICONS.length];
             return (
               <div
                 key={t.name}
-                className="relative flex flex-col rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-md"
+                className="reveal relative flex flex-col rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-md"
               >
                 {/* Metric Badge */}
                 <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-lg bg-green-50 px-3 py-2">

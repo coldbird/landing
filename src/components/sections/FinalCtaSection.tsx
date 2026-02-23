@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { CTA_LINKS } from "@/config/site";
 import { FINAL_CTA_CONTENT } from "@/config/content";
 import { Clock, MessageSquare, TrendingUp, Users } from "lucide-react";
+import Image from "next/image";
 
 export function FinalCtaSection(): React.JSX.Element {
   return (
@@ -10,7 +11,7 @@ export function FinalCtaSection(): React.JSX.Element {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-2">
           {/* LEFT CONTENT */}
-          <div className="text-center lg:text-left">
+          <div className="reveal-left text-center lg:text-left">
             <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
               {FINAL_CTA_CONTENT.title} <br />
               <span className="text-white/90">{FINAL_CTA_CONTENT.titleHighlight}</span>
@@ -76,13 +77,13 @@ export function FinalCtaSection(): React.JSX.Element {
           </div>
 
           {/* RIGHT ILLUSTRATION */}
-          <div className="relative flex justify-center lg:justify-end">
-            <img
+          <div className="reveal-right relative flex justify-center lg:justify-end">
+            <Image
               src="/assets/emailgroup.svg"
               alt="Email deliverability illustration"
               width={420}
               height={420}
-              className="h-auto w-[260px] sm:w-[320px] md:w-[380px] lg:w-[420px]"
+              className="animate-float h-auto w-[260px] sm:w-[320px] md:w-[380px] lg:w-[420px]"
             />
           </div>
         </div>

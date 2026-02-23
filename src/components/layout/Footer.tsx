@@ -9,7 +9,7 @@ export function Footer(): React.JSX.Element {
       {/* Background Clouds */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <Image
-          src="/assets/cloud-bg-left.png"
+          src="/assets/cloud.png"
           alt=""
           fill
           className="object-cover object-bottom opacity-40"
@@ -94,9 +94,29 @@ export function Footer(): React.JSX.Element {
       {/* Copyright Bar */}
       <div className="border-t border-surface bg-transparent">
         <Container className="py-4">
-          <p className="text-center text-xs text-black">
-            © 2025 <span className="text-brand">Elitale Software</span>. All rights reserved.
-          </p>
+          <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
+            <p className="text-xs text-black">
+              © 2026 <span className="text-brand">Elitale Software</span>. All rights reserved.
+            </p>
+            <div className="flex items-center gap-4">
+              <a
+                href="/llms.txt"
+                className="text-xs text-gray-400 transition hover:text-brand"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                llms.txt
+              </a>
+              <a
+                href="/sitemap.xml"
+                className="text-xs text-gray-400 transition hover:text-brand"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Sitemap
+              </a>
+            </div>
+          </div>
         </Container>
       </div>
     </footer>

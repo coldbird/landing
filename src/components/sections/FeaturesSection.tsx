@@ -22,20 +22,20 @@ export function FeaturesSection(): React.JSX.Element {
     <Section id="features" className="bg-[#f3f3f3] py-24">
       <Container>
         {/* Heading */}
-        <h2 className="text-left text-3xl font-semibold tracking-tight text-black sm:text-4xl lg:text-5xl">
+        <h2 className="reveal text-left text-3xl font-semibold tracking-tight text-black sm:text-4xl lg:text-5xl">
           What coldBirds Actually Does{" "}
           <span className="text-brand">That Nobody Else Can</span>
         </h2>
 
         {/* Features */}
-        <div className="mt-20 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="stagger-children mt-20 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {FEATURES_ITEMS.map((feature, index) => {
             const Icon = ICON_MAP[feature.iconName] || Zap;
 
             return (
               <div
                 key={feature.title}
-                className="relative flex items-start gap-6"
+                className="reveal relative flex items-start gap-6"
               >
                 {/* Feature Content */}
                 <div className="flex flex-1 flex-col items-start text-left">

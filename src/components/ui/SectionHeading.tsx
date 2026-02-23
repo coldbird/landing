@@ -13,7 +13,7 @@ export function SectionHeading({
   const subtitleColor = light ? "text-white/70" : "text-text-secondary";
 
   return (
-    <div className={`${alignment} ${className}`}>
+    <div className={`reveal ${alignment} ${className}`}>
       <h2
         className={`text-2xl leading-snug font-bold sm:text-3xl lg:text-4xl ${titleColor}`}
       >

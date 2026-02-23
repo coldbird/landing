@@ -12,7 +12,7 @@ export function MailboxProvidersSection(): React.JSX.Element {
       <Container>
         <div className="grid items-center gap-16 lg:grid-cols-2">
           {/* LEFT SIDE */}
-          <div>
+          <div className="reveal-left">
             <h2 className="text-3xl font-semibold leading-tight text-black sm:text-4xl lg:text-5xl">
               We Provision Your <br />
               <span className="text-brand">Mailboxes</span>
@@ -37,7 +37,7 @@ export function MailboxProvidersSection(): React.JSX.Element {
           </div>
 
           {/* RIGHT SIDE — 3 Real Providers */}
-          <div className="flex justify-center lg:justify-end">
+          <div className="reveal-right flex justify-center lg:justify-end">
             <div className="grid grid-cols-3 gap-10">
               <ProviderLogo src="/providers/google.png" alt="Google Workspace" label="Google Workspace" />
               <ProviderLogo src="/providers/outlook.png" alt="Microsoft Outlook" label="Outlook" />
@@ -47,7 +47,7 @@ export function MailboxProvidersSection(): React.JSX.Element {
         </div>
 
         {/* Sequencer Integrations */}
-        <div className="mt-20 rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
+        <div className="reveal mt-20 rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
             Connects with your sequencer in one click
           </p>

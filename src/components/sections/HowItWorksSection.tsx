@@ -51,11 +51,11 @@ export function HowItWorksSection(): React.JSX.Element {
           centered
         />
 
-        <div className="mx-auto mt-16 max-w-3xl">
+        <div className="stagger-children mx-auto mt-16 max-w-3xl">
           {STEPS.map((item, index) => {
             const Icon = item.icon;
             return (
-              <div key={item.step} className="relative">
+              <div key={item.step} className="reveal relative">
                 {/* Connector line */}
                 {index < STEPS.length - 1 && (
                   <div className="absolute left-6 top-16 h-full w-px bg-brand/20" />
@@ -91,7 +91,7 @@ export function HowItWorksSection(): React.JSX.Element {
         </div>
 
         {/* CTA after steps */}
-        <div className="mt-4 flex flex-col items-center gap-3">
+        <div className="reveal mt-4 flex flex-col items-center gap-3">
           <p className="text-sm font-medium text-gray-600">
             Ready to see it in action?
           </p>
