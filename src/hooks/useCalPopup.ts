@@ -48,18 +48,13 @@ export function useCalPopup(): (source?: string) => void {
       url: window.location.href,
     });
 
-    // On large screens open the modal; on mobile redirect
-    if (window.innerWidth >= 1024 && calReady.current) {
-      void (async () => {
-        const cal = await getCalApi();
-        cal("modal", {
-          calLink: CAL_LINK,
-          config: { layout: "month_view" },
-        });
-      })();
-    } else {
-      window.open(`https://cal.com/${CAL_LINK}`, "_blank", "noopener");
-    }
+    void (async () => {
+      const cal = await getCalApi();
+      cal("modal", {
+        calLink: CAL_LINK,
+        config: { layout: "month_view" },
+      });
+    })();
   }, []);
 
   return openPopup;

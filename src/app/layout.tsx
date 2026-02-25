@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import { PostHogProvider } from "@/components/PostHogProvider";
+import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -149,9 +149,9 @@ export default function RootLayout({
         />
       </head>
       <body className={`${poppins.className} ${poppins.variable} antialiased`}>
-        <PostHogProvider>
+        <Providers>
           {children}
-        </PostHogProvider>
+        </Providers>
       </body>
     </html>
   );

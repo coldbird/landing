@@ -60,7 +60,7 @@ export function FinalCtaSection(): React.JSX.Element {
                 source="final-cta"
               >
                 <MessageSquare size={18} />
-                Book a Demo
+                Book Your 1-1 Strategy Call
               </SalesButton>
             </div>
 

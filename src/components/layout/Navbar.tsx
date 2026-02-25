@@ -49,7 +49,7 @@ export function Navbar(): React.JSX.Element {
                 source="navbar"
               >
                 <MessageSquareText size={24} />
-                Chat with agent
+                Book Your 1-1 Strategy Call
               </SalesButton>
 
               <Button

@@ -40,7 +40,7 @@ export function MobileNav(): React.JSX.Element {
 
             <div className="flex flex-col gap-3 pt-2">
               <SalesButton variant="sales" size="sm" source="mobile-nav">
-                Chat with sales
+                Book Your 1-1 Strategy Call
               </SalesButton>
               <Button href={CTA_LINKS.login} variant="primary" size="sm">
                 Login

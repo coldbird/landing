@@ -34,7 +34,7 @@ export function HeroSection(): React.JSX.Element {
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <SalesButton size="lg" variant="sales" className="animate-cta-pulse" source="hero">
               <MessageSquareText size={24} />
-              Chat with sales
+              Book Your 1-1 Strategy Call
             </SalesButton>
             <Button href={CTA_LINKS.startNow} variant="primary" size="lg">
               Start Now

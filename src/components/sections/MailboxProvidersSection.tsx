@@ -35,7 +35,7 @@ export function MailboxProvidersSection(): React.JSX.Element {
               </Button>
               <SalesButton variant="sales" size="lg" source="mailbox-providers">
                 <MessageSquareText size={18} />
-                Talk to Sales
+                Book Your 1-1 Strategy Call
               </SalesButton>
             </div>
           </div>

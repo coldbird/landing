@@ -325,7 +325,7 @@ export const PRICING_TIERS = [
       "Custom integrations",
       "Phone support",
     ],
-    cta: "Talk to Sales",
+    cta: "Book Your 1-1 Strategy Call",
     highlighted: false,
   },
 ] as const;

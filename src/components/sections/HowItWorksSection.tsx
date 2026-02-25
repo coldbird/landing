@@ -102,7 +102,7 @@ export function HowItWorksSection(): React.JSX.Element {
             </Button>
             <SalesButton variant="sales" size="lg" source="how-it-works">
               <MessageSquareText size={18} />
-              Book a Demo
+              Book Your 1-1 Strategy Call
             </SalesButton>
           </div>
         </div>

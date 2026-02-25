@@ -1,9 +1,10 @@
 "use client";
 
-import { useCalPopup } from "@/hooks/useCalPopup";
+import { useStrategyCall } from "@/components/booking";
 import { useRipple } from "@/hooks/useRipple";
 import type { ButtonVariant, ButtonSize } from "@/types";
 import type { MouseEvent, ReactNode } from "react";
+import posthog from "posthog-js";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
@@ -33,8 +34,8 @@ interface SalesButtonProps {
 }
 
 /**
- * A "Chat with Sales" button that opens a Cal.com popup on desktop
- * (instead of navigating away) and tracks the click via PostHog.
+ * A "Book Your 1-1 Strategy Call" button that opens the strategy call popup
+ * and tracks the click via PostHog.
  *
  * Includes a ripple animation on click.
  */
@@ -45,7 +46,7 @@ export function SalesButton({
   className = "",
   source = "unknown",
 }: SalesButtonProps): React.JSX.Element {
-  const openCal = useCalPopup();
+  const { openFormPopupDirect } = useStrategyCall();
   const handleRipple = useRipple();
 
   const classes = [
@@ -57,7 +58,12 @@ export function SalesButton({
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     handleRipple(e);
-    openCal(source);
+    posthog.capture("strategy_call_form_opened", {
+      source,
+      device: window.innerWidth >= 1024 ? "desktop" : "mobile",
+      url: window.location.href,
+    });
+    openFormPopupDirect();
   };
 
   return (
