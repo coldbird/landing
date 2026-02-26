@@ -424,6 +424,58 @@ export const DREAM_STATE_CONTENT = {
     "You built your agency to scale outreach and book meetings — not to debug DNS records at midnight. coldBirds gives you back the freedom to do what you're great at.",
 } as const;
 
+// ── Book a Demo Page ──
+export const BOOK_DEMO_CONTENT = {
+  hero: {
+    titleLine1: "See How coldBirds Keeps Your Emails",
+    titleHighlight: "Out of Spam",
+    titleLine2: "— On Autopilot",
+    subtitle:
+      "Get a private walkthrough of the infrastructure that 50+ cold email agencies trust to protect deliverability at scale.",
+    socialProof: "Trusted by 50+ cold email agencies sending 500K+ emails/month",
+    ctaText: "Book Your 1-1 Strategy Call",
+  },
+  valueProps: {
+    title: "Your Private Demo Will Show You",
+    titleHighlight: "How We...",
+    items: [
+      {
+        title: "Isolate Infrastructure to Protect Deliverability",
+        description:
+          "1 workspace, 1 domain, 1 dedicated IP per 3 mailboxes — so if one sender burns, only 3 go down. Not your entire fleet.",
+        iconName: "shield" as const,
+      },
+      {
+        title: "Monitor Health Every 6 Hours Automatically",
+        description:
+          "Auto-suspend degraded mailboxes before domain reputation damage hits your campaigns. No manual checking. No surprises.",
+        iconName: "activity" as const,
+      },
+      {
+        title: "Set Up Everything With a Dedicated VA",
+        description:
+          "DNS, warmup, provisioning, and monitoring — fully managed. Your account goes live in under 4 hours with zero effort from your team.",
+        iconName: "users" as const,
+      },
+    ],
+    ratingText: "Rated 5 out of 5 by cold email agencies",
+  },
+  testimonials: {
+    title: "Why Cold Email Teams Love",
+    titleHighlight: "Partnering With Us",
+    subtitle:
+      "Here's what operators running cold email at scale say about coldBirds.",
+    credibilityFooter:
+      "60+ businesses trust coldBirds infrastructure",
+  },
+  finalCta: {
+    title: "Ready to See It in Action?",
+    description:
+      "Book a 15-minute private demo. We'll show you YOUR use case — not a generic walkthrough.",
+    ctaText: "Book Your 1-1 Strategy Call",
+  },
+} as const;
+
 // ── Final CTA Section ──
 export const FINAL_CTA_CONTENT = {
   title: "Your Best Quarter Starts with",

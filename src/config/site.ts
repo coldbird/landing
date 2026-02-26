@@ -9,9 +9,9 @@ export const SITE_CONFIG: SiteConfig = {
 };
 
 export const NAV_LINKS: readonly NavLink[] = [
-  { label: "Features", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "How It Works", href: "#how-it-works" },
+  { label: "Features", href: "/#features" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "How It Works", href: "/#how-it-works" },
 ];
 
 export const CTA_LINKS = {
@@ -26,10 +26,11 @@ export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
   {
     title: "Quick Links",
     links: [
-      { label: "Features", href: "#features" },
-      { label: "Pricing", href: "#pricing" },
-      { label: "How It Works", href: "#how-it-works" },
-      { label: "Dashboard", href: "#dashboard" },
+      { label: "Features", href: "/#features" },
+      { label: "Pricing", href: "/#pricing" },
+      { label: "How It Works", href: "/#how-it-works" },
+      { label: "Dashboard", href: "/#dashboard" },
+      { label: "Book a Demo", href: "/book-a-demo" },
     ],
   },
 ];
