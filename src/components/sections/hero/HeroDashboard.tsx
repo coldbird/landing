@@ -22,7 +22,7 @@ export function HeroDashboard(): React.JSX.Element {
 
     window.onYouTubeIframeAPIReady = () => {
       playerRef.current = new window.YT.Player(iframeRef.current, {
-        videoId: "B7v6HXFCX_A",
+        videoId: "5hWVCESvdns",
         playerVars: {
           autoplay: 0,
           controls: 0,

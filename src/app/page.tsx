@@ -16,7 +16,6 @@ import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import MarketingSections from "../components/sections/marketing/page";
 
 export default function Home(): React.JSX.Element {
-  const showMarketing = process.env.NEXT_PUBLIC_SHOW_MARKETING === "true";
 
   return (
     <>
@@ -27,7 +26,7 @@ export default function Home(): React.JSX.Element {
         <HeroSection />
 
         {/* 2. Stats + Pain Points (marketing sub-sections) Youtube video*/}
-        {showMarketing && <MarketingSections />} 
+        <MarketingSections />
 
         {/* 3. Isolation visual — the #1 differentiator */}
         <IsolationSection />
