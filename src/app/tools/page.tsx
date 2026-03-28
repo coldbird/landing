@@ -17,12 +17,29 @@ export const metadata: Metadata = {
       "20 cold email tools — domain health checker, DNS generator, ROI calculator, subject line analyzer, inbox placement tester, and more.",
     url: "https://coldbirds.com/tools",
     type: "website",
+    siteName: "coldBirds",
+    images: [
+      {
+        url: "https://coldbirds.com/tools/og",
+        width: 1200,
+        height: 630,
+        alt: "coldBirds — Cold Email Tools",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Cold Email Tools | coldBirds",
     description:
       "20 cold email tools — domain health checker, DNS generator, ROI calculator, subject line analyzer, inbox placement tester, and more.",
+    images: [
+      {
+        url: "https://coldbirds.com/tools/og",
+        width: 1200,
+        height: 630,
+        alt: "coldBirds — Cold Email Tools",
+      },
+    ],
   },
 };
 

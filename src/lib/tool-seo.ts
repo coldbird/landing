@@ -3,20 +3,38 @@ import type { ToolDefinition } from "@/config/tools";
 
 export function generateToolMetadata(tool: ToolDefinition): Metadata {
   const url = `https://coldbirds.com/tools/${tool.slug}`;
+  const ogImageUrl = `https://coldbirds.com/tools/og?slug=${tool.slug}`;
   return {
-    title: `${tool.name} — Free Tool`,
+    title: `${tool.name} — Tool`,
     description: tool.description,
     alternates: { canonical: `/tools/${tool.slug}` },
     openGraph: {
-      title: `${tool.shortName} | Free Cold Email Tool | coldBirds`,
+      title: `${tool.shortName} | Cold Email Tool | coldBirds`,
       description: tool.shortDescription,
       url,
       type: "website",
+      siteName: "coldBirds",
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${tool.shortName} — coldBirds`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${tool.shortName} | Free Cold Email Tool | coldBirds`,
+      title: `${tool.shortName} | Cold Email Tool | coldBirds`,
       description: tool.shortDescription,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${tool.shortName} — coldBirds`,
+        },
+      ],
     },
     keywords: [...tool.seoKeywords],
   };
