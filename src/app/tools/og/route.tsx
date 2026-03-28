@@ -1,6 +1,8 @@
 import { ImageResponse } from "@vercel/og";
 import { type NextRequest } from "next/server";
 import { TOOLS, TOOL_CATEGORIES } from "@/config/tools";
+import Image from 'next/image'
+import coldBirdsLogo from '@/assets/logo-coldbirds.png'
 
 export const runtime = "edge";
 
@@ -32,6 +34,12 @@ export function GET(request: NextRequest): ImageResponse {
             padding: "60px",
           }}
         >
+          <Image
+            src={coldBirdsLogo}
+            alt="coldBirds"
+            height="48"
+            style={{ height: "56px", marginBottom: "24px" }}
+          />
           <span style={{ fontSize: "56px", fontWeight: 700, color: "white", textAlign: "center" }}>
             Cold Email Tools
           </span>
@@ -71,25 +79,13 @@ export function GET(request: NextRequest): ImageResponse {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "48px",
-                height: "48px",
-                borderRadius: "12px",
-                background: "#307cae",
-                color: "white",
-                fontSize: "22px",
-                fontWeight: 700,
-              }}
-            >
-              cB
-            </div>
-            <span style={{ fontSize: "26px", fontWeight: 700, color: "white" }}>coldBirds</span>
-          </div>
+          
+          <Image
+            src={coldBirdsLogo}
+            alt="coldBirds"
+            height="48"
+            style={{ height: "48px" }}
+          />
           <div
             style={{
               display: "flex",
