@@ -54,9 +54,9 @@ Free trial available: 20 mailboxes for 14 days, no credit card required.
 - Book a demo: https://coldbirds.com/book-a-demo
 - Sign up: https://app.coldbirds.com/auth/signup
 
-## Free Tools
+## Tools
 
-coldBirds provides 20 free tools for cold email professionals:
+coldBirds provides 20 tools for cold email professionals:
 
 - **Email Sending Limits Guide** (https://coldbirds.com/tools/email-sending-limits): Reference table of daily/monthly sending limits for Gmail, Google Workspace, Microsoft 365, Outlook, Zoho, Yahoo, Amazon SES, and SendGrid across all plans.
 - **Subject Line Analyzer** (https://coldbirds.com/tools/subject-line-analyzer): Analyze cold email subject lines for spam trigger words, length, personalization, and deliverability score with fix suggestions.
@@ -79,7 +79,7 @@ coldBirds provides 20 free tools for cold email professionals:
 - **Lead Volume Capacity Planner** (https://coldbirds.com/tools/lead-volume-capacity-planner): Reverse-engineer from your revenue target to the exact number of emails, mailboxes, domains, and SDRs needed per month.
 - **GDPR Cold Email Checker** (https://coldbirds.com/tools/gdpr-cold-email-checker): Answer 12 questions about your cold email practices and get a GDPR compliance verdict with per-article citations and fix recommendations.
 
-All tools are free to use with no sign-up required. Browse all 20 tools at https://coldbirds.com/tools
+All tools are available with no sign-up required. Browse all 20 tools at https://coldbirds.com/tools
 
 ## Company
 
