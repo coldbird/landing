@@ -1,0 +1,586 @@
+import {
+  Mail,
+  ShieldCheck,
+  FileCode2,
+  Calculator,
+  DollarSign,
+  Inbox,
+  CalendarClock,
+  PenLine,
+  Scale,
+  FileSearch,
+  BarChart3,
+  Building2,
+  Send,
+  Globe,
+  Lock,
+  BookOpen,
+  FileBarChart,
+  Gauge,
+  Target,
+  ShieldQuestion,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+export interface ToolDefinition {
+  readonly slug: string;
+  readonly name: string;
+  readonly shortName: string;
+  readonly description: string;
+  readonly shortDescription: string;
+  readonly icon: LucideIcon;
+  readonly category: ToolCategory;
+  readonly priority: number;
+  readonly seoKeywords: readonly string[];
+  readonly conversionHook: string;
+  readonly ctaText: string;
+  readonly ctaHref: string;
+  readonly relatedTools: readonly string[];
+}
+
+export type ToolCategory =
+  | "deliverability"
+  | "calculator"
+  | "compliance"
+  | "infrastructure"
+  | "analysis";
+
+export const TOOL_CATEGORIES: Record<
+  ToolCategory,
+  { readonly label: string; readonly color: string }
+> = {
+  deliverability: { label: "Deliverability", color: "bg-blue-100 text-blue-700" },
+  calculator: { label: "Calculator", color: "bg-green-100 text-green-700" },
+  compliance: { label: "Compliance", color: "bg-purple-100 text-purple-700" },
+  infrastructure: { label: "Infrastructure", color: "bg-orange-100 text-orange-700" },
+  analysis: { label: "Analysis", color: "bg-rose-100 text-rose-700" },
+};
+
+export const TOOLS: readonly ToolDefinition[] = [
+  {
+    slug: "email-sending-limits",
+    name: "Email Sending Limits Reference Guide",
+    shortName: "Sending Limits",
+    description:
+      "Interactive, searchable reference for daily and hourly sending limits across Google Workspace, Microsoft 365, Outlook.com, Zoho, and Yahoo — by account type, method, and plan.",
+    shortDescription:
+      "Look up email sending limits for every major provider — Google Workspace, Microsoft 365, Outlook, Zoho and more.",
+    icon: Send,
+    category: "infrastructure",
+    priority: 1,
+    seoKeywords: [
+      "Google Workspace sending limits",
+      "email sending limits",
+      "Gmail daily send limit",
+      "Microsoft 365 email limits",
+      "cold email daily limit",
+      "SMTP sending limits",
+    ],
+    conversionHook:
+      "Google Workspace limits you to 2,000 emails/day per user. With coldBirds' 1:1:1:3 isolation and automatic send scheduling, you stay safely within limits while maximizing delivery.",
+    ctaText: "Let coldBirds Manage Your Sending Limits →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["mailbox-calculator", "warmup-schedule-planner", "dns-record-generator"],
+  },
+  {
+    slug: "subject-line-analyzer",
+    name: "Cold Email Subject Line Analyzer",
+    shortName: "Subject Line Analyzer",
+    description:
+      "Paste a subject line and get an instant analysis: spam trigger word detection, length score, personalization check, capitalization audit, reading level, and A/B test variant suggestions. Scored 0–100.",
+    shortDescription:
+      "Analyze your email subject lines for spam triggers, length, personalization, and get a deliverability-safe score.",
+    icon: PenLine,
+    category: "analysis",
+    priority: 2,
+    seoKeywords: [
+      "email subject line tester",
+      "spam word checker",
+      "subject line analyzer",
+      "cold email subject line generator",
+      "email subject line checker",
+      "subject line spam checker",
+    ],
+    conversionHook:
+      "Great subject line — but even perfect subject lines go to spam if your email infrastructure has reputation issues. coldBirds monitors your deliverability every 6 hours and auto-suspends degraded mailboxes before your domain tanks.",
+    ctaText: "Protect Your Sending Reputation →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["compliance-checker", "domain-health-checker", "email-sending-limits"],
+  },
+  {
+    slug: "dns-record-generator",
+    name: "SPF / DKIM / DMARC Record Generator",
+    shortName: "DNS Record Generator",
+    description:
+      "Select your email provider and enter your domain to generate copy-paste-ready SPF, DKIM, and DMARC records with step-by-step setup instructions for Cloudflare, GoDaddy, Namecheap, and Route53.",
+    shortDescription:
+      "Generate copy-paste DNS records (SPF, DKIM, DMARC) for your email provider with step-by-step instructions.",
+    icon: FileCode2,
+    category: "infrastructure",
+    priority: 3,
+    seoKeywords: [
+      "SPF record generator",
+      "DKIM record generator",
+      "DMARC record generator",
+      "SPF record for Google Workspace",
+      "how to set up DMARC",
+      "email DNS records setup",
+    ],
+    conversionHook:
+      "Tired of setting up DNS for every new domain? coldBirds provisions mailboxes with DNS auto-configured — SPF, DKIM, DMARC, and MX records handled automatically via Cloudflare. Zero DNS. Zero anxiety.",
+    ctaText: "Zero DNS. Zero Anxiety. Start Free →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["domain-health-checker", "email-sending-limits", "blacklist-checker"],
+  },
+  {
+    slug: "mailbox-calculator",
+    name: "How Many Mailboxes Do I Need? Calculator",
+    shortName: "Mailbox Calculator",
+    description:
+      "Enter your SDR count, daily emails per SDR, target meetings, and reply rate to get the recommended mailbox count, domain count, warmup timeline, and estimated monthly cost at coldBirds pricing.",
+    shortDescription:
+      "Calculate exactly how many mailboxes and domains you need to hit your cold email targets.",
+    icon: Calculator,
+    category: "calculator",
+    priority: 4,
+    seoKeywords: [
+      "how many mailboxes for cold email",
+      "cold email mailbox calculator",
+      "how many domains for cold email",
+      "cold email scaling calculator",
+      "SDR email infrastructure planning",
+      "mailbox to domain ratio cold email",
+    ],
+    conversionHook:
+      "On coldBirds' Growth plan — DNS auto-configured, warmup included, and health monitoring every 6 hours.",
+    ctaText: "Claim 20 Free Mailboxes to Start →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: [
+      "cold-email-roi-calculator",
+      "warmup-schedule-planner",
+      "infrastructure-cost-calculator",
+    ],
+  },
+  {
+    slug: "cold-email-roi-calculator",
+    name: "Cold Email ROI Calculator",
+    shortName: "ROI Calculator",
+    description:
+      "Input your mailbox count, emails/day, open rate, reply rate, meeting rate, and average deal size. Get cost per meeting, cost per reply, monthly ROI, annual ROI, and payback period.",
+    shortDescription:
+      "Calculate your cold email ROI — cost per meeting, cost per reply, monthly returns and payback period.",
+    icon: DollarSign,
+    category: "calculator",
+    priority: 5,
+    seoKeywords: [
+      "cold email ROI calculator",
+      "outbound email ROI",
+      "cost per meeting cold email",
+      "cold email metrics calculator",
+      "SDR productivity calculator",
+      "email marketing ROI calculator",
+    ],
+    conversionHook:
+      "With coldBirds' 95%+ inbox placement, your ROI goes even higher. Calculate your savings with coldBirds pricing.",
+    ctaText: "Calculate Your ROI with coldBirds →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: [
+      "mailbox-calculator",
+      "infrastructure-cost-calculator",
+      "agency-profit-calculator",
+    ],
+  },
+  {
+    slug: "domain-health-checker",
+    name: "Email Domain Health Checker",
+    shortName: "Domain Health",
+    description:
+      "Enter any domain for an instant audit of SPF, DKIM, DMARC, MX records, blacklist status, and overall deliverability health score (0–100). Colour-coded results with actionable fix recommendations.",
+    shortDescription:
+      "Get an instant health score for any email domain — SPF, DKIM, DMARC, MX records, and blacklist status.",
+    icon: ShieldCheck,
+    category: "deliverability",
+    priority: 6,
+    seoKeywords: [
+      "email deliverability checker",
+      "SPF record checker",
+      "DMARC checker",
+      "domain health check",
+      "email authentication check",
+      "check email deliverability",
+    ],
+    conversionHook:
+      "coldBirds auto-configures SPF/DKIM/DMARC and monitors health every 6 hours — so you never score low again.",
+    ctaText: "Start with 20 Free Mailboxes →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["blacklist-checker", "dns-record-generator", "sender-reputation-checker"],
+  },
+  {
+    slug: "blacklist-checker",
+    name: "Email Blacklist Checker",
+    shortName: "Blacklist Checker",
+    description:
+      "Enter a domain or IP address and check against 100+ email blacklists including Spamhaus, SORBS, Barracuda, and SpamCop. See which lists you're on with delisting instructions for each.",
+    shortDescription:
+      "Check your domain or IP against 100+ email blacklists with delisting instructions.",
+    icon: Globe,
+    category: "deliverability",
+    priority: 7,
+    seoKeywords: [
+      "email blacklist checker",
+      "IP blacklist check",
+      "blacklist lookup",
+      "am I on a spam blacklist",
+      "domain blacklist removal",
+      "Spamhaus check",
+    ],
+    conversionHook:
+      "coldBirds' 6-hour health monitoring catches blacklisting within hours — and our 1:1:1:3 isolation means one blacklisted mailbox affects only 3 mailboxes, not your entire fleet.",
+    ctaText: "See How Isolation Protects You →",
+    ctaHref: "https://coldbirds.com/#isolation",
+    relatedTools: ["domain-health-checker", "sender-reputation-checker", "email-header-analyzer"],
+  },
+  {
+    slug: "email-header-analyzer",
+    name: "Email Header Analyzer",
+    shortName: "Header Analyzer",
+    description:
+      "Paste raw email headers for a decoded, human-readable analysis: sending server, authentication results (SPF/DKIM/DMARC), hop-by-hop delays, spam score indicators, IP reputation, and TLS status.",
+    shortDescription:
+      "Decode email headers into a human-readable analysis — authentication, routing, delays, and spam indicators.",
+    icon: FileSearch,
+    category: "analysis",
+    priority: 8,
+    seoKeywords: [
+      "email header analyzer",
+      "email header checker",
+      "analyze email headers",
+      "read email headers",
+      "email routing analyzer",
+      "email authentication results",
+    ],
+    conversionHook:
+      "coldBirds auto-configures DKIM for every mailbox and monitors authentication every 6 hours. Failures get caught and fixed before they reach your prospects.",
+    ctaText: "See How Auto-Healing Works →",
+    ctaHref: "https://coldbirds.com/#features",
+    relatedTools: ["domain-health-checker", "blacklist-checker", "inbox-placement-test"],
+  },
+  {
+    slug: "warmup-schedule-planner",
+    name: "Email Warmup Schedule Planner",
+    shortName: "Warmup Planner",
+    description:
+      "Enter your new mailbox count, provider type, target send volume, and start date to get an interactive day-by-day warmup calendar with volume ramps, safe-to-send dates, and risk indicators.",
+    shortDescription:
+      "Generate a day-by-day warmup schedule for your new mailboxes with safe-to-send dates and volume ramps.",
+    icon: CalendarClock,
+    category: "infrastructure",
+    priority: 9,
+    seoKeywords: [
+      "email warmup schedule",
+      "how long to warm up email",
+      "email warmup plan",
+      "mailbox warmup timeline",
+      "cold email warmup best practices",
+      "warmup ramp up schedule",
+    ],
+    conversionHook:
+      "coldBirds' 3-tier warmup cascade warms mailboxes automatically with proven settings. No schedule needed. No manual tracking.",
+    ctaText: "Start Warmup on Autopilot →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["mailbox-calculator", "email-sending-limits", "domain-health-checker"],
+  },
+  {
+    slug: "infrastructure-cost-calculator",
+    name: "Email Infrastructure Cost Comparison",
+    shortName: "Cost Comparison",
+    description:
+      "Compare monthly costs side-by-side across coldBirds, Maildoso, MailReef, Mailforge, Instantly SmartSenders, ScaledMail, and DIY Google Workspace. Includes hidden costs: warmup, DNS management, monitoring.",
+    shortDescription:
+      "Compare cold email infrastructure costs across providers — including hidden costs most vendors don't mention.",
+    icon: BarChart3,
+    category: "calculator",
+    priority: 10,
+    seoKeywords: [
+      "cold email infrastructure cost",
+      "Instantly vs Smartlead pricing",
+      "Mailforge pricing",
+      "email infrastructure comparison",
+      "cold email tool pricing comparison",
+      "cheapest cold email tool",
+    ],
+    conversionHook:
+      "coldBirds includes DNS automation, health monitoring, and warmup — competitors charge extra for each. See the real cost difference.",
+    ctaText: "Switch and Save →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: [
+      "cold-email-roi-calculator",
+      "mailbox-calculator",
+      "agency-profit-calculator",
+    ],
+  },
+  {
+    slug: "agency-profit-calculator",
+    name: "Agency Profit Margin Calculator",
+    shortName: "Agency Profit",
+    description:
+      "Input your client count, mailboxes per client, infrastructure cost, monthly fee, ops hours, and hourly rate. Get per-client profit margin, total margin, effective hourly rate, and breakeven point.",
+    shortDescription:
+      "Calculate your agency's per-client profit margins and see how infrastructure costs impact your bottom line.",
+    icon: Building2,
+    category: "calculator",
+    priority: 11,
+    seoKeywords: [
+      "cold email agency pricing",
+      "outbound agency profit margin",
+      "how to price cold email services",
+      "cold email agency cost structure",
+      "agency pricing calculator",
+      "lead gen agency margins",
+    ],
+    conversionHook:
+      "At $2.75/mailbox with coldBirds, your per-client margin jumps significantly. The included VA saves you 15+ hrs/week of ops work.",
+    ctaText: "See How Agencies Pocket More →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: [
+      "cold-email-roi-calculator",
+      "infrastructure-cost-calculator",
+      "mailbox-calculator",
+    ],
+  },
+  {
+    slug: "compliance-checker",
+    name: "Cold Email Compliance Checker",
+    shortName: "Compliance Check",
+    description:
+      "Paste your cold email to check compliance against CAN-SPAM (US), GDPR (EU), and CASL (Canada). Get pass/fail per framework with specific remediation suggestions for each failure.",
+    shortDescription:
+      "Check your cold email against CAN-SPAM, GDPR, and CASL compliance rules with fix suggestions.",
+    icon: Scale,
+    category: "compliance",
+    priority: 12,
+    seoKeywords: [
+      "cold email GDPR compliance",
+      "CAN-SPAM checker",
+      "is cold email legal",
+      "GDPR cold email rules",
+      "cold email compliance check",
+      "CASL email compliance",
+    ],
+    conversionHook:
+      "Even compliant emails fail if they land in spam. coldBirds' infrastructure keeps your emails in the inbox — so your compliance work actually reaches prospects.",
+    ctaText: "Get Started with coldBirds →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["vendor-security-comparison", "subject-line-analyzer", "domain-health-checker"],
+  },
+  {
+    slug: "sender-reputation-checker",
+    name: "IP & Domain Reputation Lookup",
+    shortName: "Reputation Lookup",
+    description:
+      "Enter a domain or IP to check reputation across Google Postmaster, Microsoft SNDS, Talos Intelligence, SenderScore, and Barracuda. See reputation score, spam rate, and authentication rate.",
+    shortDescription:
+      "Check your domain and IP reputation across Google Postmaster, Microsoft SNDS, SenderScore, and more.",
+    icon: Mail,
+    category: "deliverability",
+    priority: 13,
+    seoKeywords: [
+      "domain reputation checker",
+      "email sender reputation",
+      "IP reputation check",
+      "sender score lookup",
+      "Google Postmaster reputation",
+      "check email reputation",
+    ],
+    conversionHook:
+      "coldBirds' 1:1:1:3 isolation prevents one mailbox from tanking your entire domain reputation. Our 6-hour scans catch reputation drops before they compound.",
+    ctaText: "Protect Your Sender Reputation →",
+    ctaHref: "https://coldbirds.com/#isolation",
+    relatedTools: ["domain-health-checker", "blacklist-checker", "email-header-analyzer"],
+  },
+  {
+    slug: "vendor-security-comparison",
+    name: "Vendor Security & Compliance Comparison",
+    shortName: "Security Comparison",
+    description:
+      "Interactive comparison matrix of cold email infrastructure vendors across 25 security and compliance criteria: SOC2, GDPR, DPA, SSO, RBAC, audit logs, encryption, uptime SLA, and more.",
+    shortDescription:
+      "Compare cold email vendors on security and compliance — SOC2, GDPR, DPA, encryption, SLA, and more.",
+    icon: Lock,
+    category: "compliance",
+    priority: 14,
+    seoKeywords: [
+      "email vendor security comparison",
+      "SOC2 compliant email tools",
+      "GDPR compliant cold email",
+      "vendor security assessment email",
+      "cold email HIPAA compliance",
+      "email infrastructure security",
+    ],
+    conversionHook:
+      "Need the full vendor risk assessment for coldBirds? Download our SOC2 Type II report, DPA, and security whitepaper from our Trust Center.",
+    ctaText: "Access coldBirds Trust Center →",
+    ctaHref: "https://coldbirds.com/book-a-demo",
+    relatedTools: ["compliance-checker", "domain-health-checker", "blacklist-checker"],
+  },
+  {
+    slug: "inbox-placement-test",
+    name: "Inbox Placement Tester",
+    shortName: "Inbox Placement",
+    description:
+      "Send a test email to our seed addresses across Gmail, Outlook, Yahoo, and iCloud — then see exactly where it lands: Primary inbox, Promotions, Spam, or Not delivered. Actionable tips per provider.",
+    shortDescription:
+      "Test where your emails actually land — Primary inbox, Promotions, Spam, or Not delivered — across major providers.",
+    icon: Inbox,
+    category: "deliverability",
+    priority: 15,
+    seoKeywords: [
+      "inbox placement test",
+      "email deliverability test",
+      "where do my emails land",
+      "spam test email",
+      "email placement checker",
+      "Gmail inbox test",
+    ],
+    conversionHook:
+      "coldBirds monitors inbox placement across providers every 6 hours for every mailbox — and auto-suspends mailboxes that start hitting spam.",
+    ctaText: "Get 20 Free Mailboxes with 6-Hour Monitoring →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["domain-health-checker", "email-header-analyzer", "blacklist-checker"],
+  },
+  {
+    slug: "cold-email-template-grader",
+    name: "Cold Email Template Grader",
+    shortName: "Email Grader",
+    description:
+      "Paste your cold email and get an instant grade on personalization, length, CTA clarity, reading level, mobile-friendliness, spam risk, and reply-ability — with specific fix suggestions.",
+    shortDescription:
+      "Grade your cold email on personalization, readability, CTA clarity, and spam risk with actionable fixes.",
+    icon: BookOpen,
+    category: "analysis",
+    priority: 16,
+    seoKeywords: [
+      "cold email template grader",
+      "cold email analyzer",
+      "cold email score",
+      "grade my cold email",
+      "cold email best practices checker",
+      "email copy analyzer",
+    ],
+    conversionHook:
+      "Even a perfectly written email fails if it lands in spam. coldBirds' infrastructure ensures your emails reach the primary inbox — so your copy actually gets read.",
+    ctaText: "Get 20 Free Mailboxes →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["subject-line-analyzer", "compliance-checker", "inbox-placement-test"],
+  },
+  {
+    slug: "dmarc-report-analyzer",
+    name: "DMARC Report Analyzer",
+    shortName: "DMARC Analyzer",
+    description:
+      "Upload your DMARC aggregate XML report and get a visual dashboard showing pass/fail rates, unauthorized senders, SPF/DKIM alignment issues, and source IP breakdown.",
+    shortDescription:
+      "Upload a DMARC XML report and visualize pass/fail rates, unauthorized senders, and alignment issues.",
+    icon: FileBarChart,
+    category: "deliverability",
+    priority: 17,
+    seoKeywords: [
+      "DMARC report analyzer",
+      "DMARC aggregate report viewer",
+      "parse DMARC XML",
+      "DMARC report tool",
+      "DMARC analysis free",
+      "DMARC alignment checker",
+    ],
+    conversionHook:
+      "coldBirds auto-configures DMARC for every domain and monitors alignment continuously — so you never have to manually parse reports again.",
+    ctaText: "Auto-Configure DMARC with coldBirds →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["domain-health-checker", "dns-record-generator", "email-header-analyzer"],
+  },
+  {
+    slug: "email-deliverability-score",
+    name: "Email Deliverability Score",
+    shortName: "Deliverability Score",
+    description:
+      "Enter your domain to get a unified 0–100 deliverability score combining SPF, DKIM, DMARC, blacklist status, MX config, and reputation signals — with a letter grade and prioritized fix list.",
+    shortDescription:
+      "Get a single 0–100 deliverability score for your domain combining DNS, authentication, blacklists, and reputation.",
+    icon: Gauge,
+    category: "deliverability",
+    priority: 18,
+    seoKeywords: [
+      "email deliverability score",
+      "deliverability checker",
+      "email health score",
+      "domain deliverability check",
+      "email deliverability test free",
+      "check email deliverability",
+    ],
+    conversionHook:
+      "coldBirds runs this exact check every 6 hours on every mailbox — and auto-suspends mailboxes that drop below safe thresholds before they damage your sender reputation.",
+    ctaText: "Get 6-Hour Auto-Monitoring →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["domain-health-checker", "blacklist-checker", "sender-reputation-checker"],
+  },
+  {
+    slug: "lead-volume-capacity-planner",
+    name: "Lead Volume Capacity Planner",
+    shortName: "Capacity Planner",
+    description:
+      "Enter your revenue target, average deal size, and conversion rates — and get the exact number of SDRs, mailboxes, domains, and monthly budget needed to hit your goal, with a ramp timeline.",
+    shortDescription:
+      "Reverse-engineer from your revenue target to the exact mailboxes, SDRs, and budget needed to get there.",
+    icon: Target,
+    category: "calculator",
+    priority: 19,
+    seoKeywords: [
+      "cold email capacity planner",
+      "outbound capacity calculator",
+      "how many SDRs do I need",
+      "cold email volume planner",
+      "outbound sales calculator",
+      "mailbox capacity planning",
+    ],
+    conversionHook:
+      "Now you know the numbers. coldBirds provisions the exact infrastructure — mailboxes, domains, IPs, DNS, warmup — so you can focus on closing deals.",
+    ctaText: "Provision Your Infrastructure →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: ["mailbox-calculator", "cold-email-roi-calculator", "agency-profit-calculator"],
+  },
+  {
+    slug: "gdpr-cold-email-checker",
+    name: "GDPR Cold Email Legality Checker",
+    shortName: "GDPR Checker",
+    description:
+      "Answer 12 questions about your outreach (recipient location, data source, opt-out method, data processing basis) and get a pass/fail assessment per GDPR article with citations and remediation steps.",
+    shortDescription:
+      "Check if your cold email outreach is GDPR-compliant with a guided questionnaire and per-article assessment.",
+    icon: ShieldQuestion,
+    category: "compliance",
+    priority: 20,
+    seoKeywords: [
+      "GDPR cold email",
+      "is cold email legal in EU",
+      "GDPR email compliance checker",
+      "cold email GDPR rules",
+      "legitimate interest cold email",
+      "GDPR B2B email",
+    ],
+    conversionHook:
+      "coldBirds provides EU data residency, DPA agreements, and GDPR-compliant infrastructure out of the box — so your outreach stays on the right side of the law.",
+    ctaText: "Get GDPR-Ready Infrastructure →",
+    ctaHref: "https://coldbirds.com/book-a-demo",
+    relatedTools: ["compliance-checker", "vendor-security-comparison", "sender-reputation-checker"],
+  },
+];
+
+export function getToolBySlug(slug: string): ToolDefinition | undefined {
+  return TOOLS.find((t) => t.slug === slug);
+}
+
+export function getRelatedTools(slugs: readonly string[]): readonly ToolDefinition[] {
+  return slugs
+    .map((slug) => getToolBySlug(slug))
+    .filter((t): t is ToolDefinition => t !== undefined);
+}
