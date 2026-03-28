@@ -1,7 +1,7 @@
 # coldBirds — 15 Free SEO Tools Strategy
 
 > **Created**: 2026-03-28
-> **Purpose**: 15 public, free tools on coldbirds.com that attract organic search traffic from all 11 buyer personas, establish domain authority, and convert visitors into trial signups or demo bookings.
+> **Purpose**: 15 public, Tools on coldbirds.com that attract organic search traffic from all 11 buyer personas, establish domain authority, and convert visitors into trial signups or demo bookings.
 
 ---
 

@@ -12,7 +12,7 @@ export const NAV_LINKS: readonly NavLink[] = [
   { label: "Features", href: "/#features" },
   { label: "Pricing", href: "/#pricing" },
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "Free Tools", href: "/tools" },
+  { label: "Tools", href: "/tools" },
 ];
 
 export const CTA_LINKS = {
@@ -35,7 +35,7 @@ export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
     ],
   },
   {
-    title: "Free Tools",
+    title: "Tools",
     links: [
       { label: "All Tools", href: "/tools" },
       { label: "Subject Line Analyzer", href: "/tools/subject-line-analyzer" },
