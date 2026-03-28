@@ -1,6 +1,7 @@
 "use client";
 
 import { PostHogProvider } from "@/components/PostHogProvider";
+import { GoogleAnalytics } from '@next/third-parties/google'
 import {
   StrategyCallProvider,
   StrategyCallPopup,
@@ -25,6 +26,7 @@ export function Providers({ children }: ProvidersProps): React.JSX.Element {
         <StrategyCallPopup />
         <BookingFormPopup />
       </StrategyCallProvider>
+      <GoogleAnalytics gaId="G-E1ZSYYP1NT" />
     </PostHogProvider>
   );
 }
