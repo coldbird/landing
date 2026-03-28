@@ -1,8 +1,8 @@
 import { ImageResponse } from "@vercel/og";
 import { type NextRequest } from "next/server";
 import { TOOLS, TOOL_CATEGORIES } from "@/config/tools";
-import Image from 'next/image'
-import coldBirdsLogo from '@/assets/logo-coldbirds.png'
+
+const LOGO_URL = "https://coldbirds.com/logo-icon.png";
 
 export const runtime = "edge";
 
@@ -34,12 +34,16 @@ export function GET(request: NextRequest): ImageResponse {
             padding: "60px",
           }}
         >
-          <Image
-            src={coldBirdsLogo}
-            alt="coldBirds"
-            height="48"
-            style={{ height: "56px", marginBottom: "24px" }}
-          />
+          <div style={{ display: "flex", alignItems: "center", gap: "14px", marginBottom: "24px" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={LOGO_URL}
+              alt="coldBirds"
+              height={56}
+              style={{ height: "56px" }}
+            />
+            <span style={{ fontSize: "32px", fontWeight: 700, color: "white" }}>coldBirds</span>
+          </div>
           <span style={{ fontSize: "56px", fontWeight: 700, color: "white", textAlign: "center" }}>
             Cold Email Tools
           </span>
@@ -80,12 +84,16 @@ export function GET(request: NextRequest): ImageResponse {
           }}
         >
           
-          <Image
-            src={coldBirdsLogo}
-            alt="coldBirds"
-            height="48"
-            style={{ height: "48px" }}
-          />
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={LOGO_URL}
+              alt="coldBirds"
+              height={48}
+              style={{ height: "48px" }}
+            />
+            <span style={{ fontSize: "26px", fontWeight: 700, color: "white" }}>coldBirds</span>
+          </div>
           <div
             style={{
               display: "flex",
