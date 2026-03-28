@@ -6,7 +6,7 @@ import { BookDemoHero } from "@/components/sections/book-demo/BookDemoHero";
 import { DemoValueProps } from "@/components/sections/book-demo/DemoValueProps";
 import { DemoTestimonials } from "@/components/sections/book-demo/DemoTestimonials";
 
-const PAGE_URL = "https://coldbirds.com/book-a-demo";
+const PAGE_URL = "https://www.coldbirds.com/book-a-demo";
 
 export const metadata: Metadata = {
   title: "Book a Demo — See coldBirds Cold Email Infrastructure Live",
@@ -49,7 +49,7 @@ const jsonLd = {
   isPartOf: {
     "@type": "WebSite",
     name: "coldBirds",
-    url: "https://coldbirds.com",
+    url: "https://www.coldbirds.com",
   },
   mainEntity: {
     "@type": "Service",
@@ -59,7 +59,7 @@ const jsonLd = {
     provider: {
       "@type": "Organization",
       name: "coldBirds",
-      url: "https://coldbirds.com",
+      url: "https://www.coldbirds.com",
     },
     offers: {
       "@type": "Offer",
@@ -76,7 +76,7 @@ const jsonLd = {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://coldbirds.com",
+        item: "https://www.coldbirds.com",
       },
       {
         "@type": "ListItem",

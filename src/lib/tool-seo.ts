@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import type { ToolDefinition } from "@/config/tools";
 
 export function generateToolMetadata(tool: ToolDefinition): Metadata {
-  const url = `https://coldbirds.com/tools/${tool.slug}`;
-  const ogImageUrl = `https://coldbirds.com/tools/og?slug=${tool.slug}`;
+  const url = `https://www.coldbirds.com/tools/${tool.slug}`;
+  const ogImageUrl = `https://www.coldbirds.com/tools/og?slug=${tool.slug}`;
   return {
     title: `${tool.name} — Tool`,
     description: tool.description,
@@ -46,7 +46,7 @@ export function generateToolJsonLd(tool: ToolDefinition): object {
     "@type": "SoftwareApplication",
     name: tool.name,
     description: tool.description,
-    url: `https://coldbirds.com/tools/${tool.slug}`,
+    url: `https://www.coldbirds.com/tools/${tool.slug}`,
     applicationCategory: "WebApplication",
     operatingSystem: "Any",
     offers: {
@@ -57,7 +57,7 @@ export function generateToolJsonLd(tool: ToolDefinition): object {
     creator: {
       "@type": "Organization",
       name: "coldBirds",
-      url: "https://coldbirds.com",
+      url: "https://www.coldbirds.com",
     },
   };
 }

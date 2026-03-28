@@ -10,7 +10,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const siteUrl = "https://coldbirds.com";
+const siteUrl = "https://www.coldbirds.com";
 
 export const metadata: Metadata = {
   title: {

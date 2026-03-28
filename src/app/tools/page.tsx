@@ -15,12 +15,12 @@ export const metadata: Metadata = {
     title: "Cold Email Tools | coldBirds",
     description:
       "20 cold email tools — domain health checker, DNS generator, ROI calculator, subject line analyzer, inbox placement tester, and more.",
-    url: "https://coldbirds.com/tools",
+    url: "https://www.coldbirds.com/tools",
     type: "website",
     siteName: "coldBirds",
     images: [
       {
-        url: "https://coldbirds.com/tools/og",
+        url: "https://www.coldbirds.com/tools/og",
         width: 1200,
         height: 630,
         alt: "coldBirds — Cold Email Tools",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
       "20 cold email tools — domain health checker, DNS generator, ROI calculator, subject line analyzer, inbox placement tester, and more.",
     images: [
       {
-        url: "https://coldbirds.com/tools/og",
+        url: "https://www.coldbirds.com/tools/og",
         width: 1200,
         height: 630,
         alt: "coldBirds — Cold Email Tools",
@@ -49,15 +49,15 @@ const jsonLd = {
   name: "Cold Email Tools — coldBirds",
   description:
     "20 tools for cold email professionals — deliverability, DNS, ROI, compliance, and more.",
-  url: "https://coldbirds.com/tools",
-  isPartOf: { "@type": "WebSite", name: "coldBirds", url: "https://coldbirds.com" },
+  url: "https://www.coldbirds.com/tools",
+  isPartOf: { "@type": "WebSite", name: "coldBirds", url: "https://www.coldbirds.com" },
   mainEntity: {
     "@type": "ItemList",
     itemListElement: TOOLS.map((tool, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: tool.name,
-      url: `https://coldbirds.com/tools/${tool.slug}`,
+      url: `https://www.coldbirds.com/tools/${tool.slug}`,
     })),
   },
 };

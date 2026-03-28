@@ -2,7 +2,7 @@ import { ImageResponse } from "@vercel/og";
 import { type NextRequest } from "next/server";
 import { TOOLS, TOOL_CATEGORIES } from "@/config/tools";
 
-const LOGO_URL = "https://coldbirds.com/logo-icon.png";
+const LOGO_URL = "https://www.coldbirds.com/logo-icon.png";
 
 export const runtime = "edge";
 
@@ -51,7 +51,7 @@ export function GET(request: NextRequest): ImageResponse {
             20 tools for deliverability, DNS, ROI, compliance & more
           </span>
           <div style={{ display: "flex", marginTop: "40px", padding: "10px 28px", borderRadius: "999px", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)" }}>
-            <span style={{ fontSize: "18px", color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>coldbirds.com/tools</span>
+            <span style={{ fontSize: "18px", color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>www.coldbirds.com/tools</span>
           </div>
         </div>
       ),
@@ -142,7 +142,7 @@ export function GET(request: NextRequest): ImageResponse {
         {/* Bottom URL */}
         <div style={{ display: "flex" }}>
           <span style={{ fontSize: "16px", color: "rgba(255,255,255,0.5)" }}>
-            coldbirds.com/tools/{tool.slug}
+            www.coldbirds.com/tools/{tool.slug}
           </span>
         </div>
       </div>

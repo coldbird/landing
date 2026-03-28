@@ -5,7 +5,7 @@ export const SITE_CONFIG: SiteConfig = {
   tagline: "Cold email infrastructure that protects your deliverability — on autopilot.",
   description:
     "coldBirds provisions isolated mailboxes from Azure, Google Workspace & Outlook with dedicated IPs, auto DNS, 6-hour health monitoring, and a free dedicated VA per account.",
-  url: "https://coldbirds.com",
+  url: "https://www.coldbirds.com",
 };
 
 export const NAV_LINKS: readonly NavLink[] = [

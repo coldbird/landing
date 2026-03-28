@@ -237,7 +237,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds' 6-hour health monitoring catches blacklisting within hours — and our 1:1:1:3 isolation means one blacklisted mailbox affects only 3 mailboxes, not your entire fleet.",
     ctaText: "See How Isolation Protects You →",
-    ctaHref: "https://coldbirds.com/#isolation",
+    ctaHref: "https://www.coldbirds.com/#isolation",
     relatedTools: ["domain-health-checker", "sender-reputation-checker", "email-header-analyzer"],
   },
   {
@@ -262,7 +262,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds auto-configures DKIM for every mailbox and monitors authentication every 6 hours. Failures get caught and fixed before they reach your prospects.",
     ctaText: "See How Auto-Healing Works →",
-    ctaHref: "https://coldbirds.com/#features",
+    ctaHref: "https://www.coldbirds.com/#features",
     relatedTools: ["domain-health-checker", "blacklist-checker", "inbox-placement-test"],
   },
   {
@@ -395,7 +395,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds' 1:1:1:3 isolation prevents one mailbox from tanking your entire domain reputation. Our 6-hour scans catch reputation drops before they compound.",
     ctaText: "Protect Your Sender Reputation →",
-    ctaHref: "https://coldbirds.com/#isolation",
+    ctaHref: "https://www.coldbirds.com/#isolation",
     relatedTools: ["domain-health-checker", "blacklist-checker", "email-header-analyzer"],
   },
   {
@@ -420,7 +420,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "Need the full vendor risk assessment for coldBirds? Download our SOC2 Type II report, DPA, and security whitepaper from our Trust Center.",
     ctaText: "Access coldBirds Trust Center →",
-    ctaHref: "https://coldbirds.com/book-a-demo",
+    ctaHref: "https://www.coldbirds.com/book-a-demo",
     relatedTools: ["compliance-checker", "domain-health-checker", "blacklist-checker"],
   },
   {
@@ -570,7 +570,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds provides EU data residency, DPA agreements, and GDPR-compliant infrastructure out of the box — so your outreach stays on the right side of the law.",
     ctaText: "Get GDPR-Ready Infrastructure →",
-    ctaHref: "https://coldbirds.com/book-a-demo",
+    ctaHref: "https://www.coldbirds.com/book-a-demo",
     relatedTools: ["compliance-checker", "vendor-security-comparison", "sender-reputation-checker"],
   },
 ];
