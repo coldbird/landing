@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: false,
   },
+  transpilePackages: ['next-mdx-remote'],
 };
 
 export default nextConfig;

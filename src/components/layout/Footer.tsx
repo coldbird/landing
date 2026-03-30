@@ -44,6 +44,25 @@ export function Footer(): React.JSX.Element {
               Quick Links
             </h3>
             <ul className="space-y-3">
+              {FOOTER_LINK_GROUPS[1].links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-text-secondary transition hover:text-brand"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h3 className="mb-5 text-sm font-semibold uppercase tracking-wide text-text-primary">
+              Resources
+            </h3>
+            <ul className="space-y-3">
               {FOOTER_LINK_GROUPS[0].links.map((link) => (
                 <li key={link.href}>
                   <Link

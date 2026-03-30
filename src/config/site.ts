@@ -13,6 +13,7 @@ export const NAV_LINKS: readonly NavLink[] = [
   { label: "Pricing", href: "/#pricing" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Tools", href: "/tools" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export const CTA_LINKS = {
@@ -32,6 +33,15 @@ export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
       { label: "How It Works", href: "/#how-it-works" },
       { label: "Dashboard", href: "/#dashboard" },
       { label: "Book a Demo", href: "/book-a-demo" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Blog", href: "/blog" },
+      { label: "Tool", href: "/tools" },
+      { label: "sitemap.xml", href: "/sitemap.xml" },
+      { label: "RSS Feed", href: "/blog/feed.xml" },
     ],
   },
   {

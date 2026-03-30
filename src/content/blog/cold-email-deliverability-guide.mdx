@@ -1,0 +1,153 @@
+# What Is Cold Email Deliverability and Why 60% of Your Emails Never Reach the Inbox
+
+You wrote the perfect cold email. Personalized. Short. Clear CTA. You hit send on 1,000 prospects — and 600 of them never see it.
+
+Not because your copy was bad. Because your **infrastructure** failed before the message even arrived.
+
+This guide breaks down what cold email deliverability actually is, why most senders get it wrong, and the 5 infrastructure factors that determine whether your email lands in Primary, Promotions, or Spam.
+
+---
+
+<h2 id="what-is-deliverability">What Is Email Deliverability?</h2>
+
+Email deliverability is the percentage of emails that reach the recipient's inbox — not just "delivered" (accepted by the server), but actually **placed where a human will read it**.
+
+There's a critical distinction:
+
+- **Delivery rate** = emails accepted by the receiving server (usually 95%+)
+- **Inbox placement rate** = emails that land in Primary/Inbox (often 40–70% for cold email)
+
+Most cold email senders track delivery rate and assume everything's fine. The real metric is inbox placement — and that's where infrastructure matters.
+
+<StatCard value="60%" label="of cold emails never reach the recipient's primary inbox — they land in Spam, Promotions, or are silently dropped." />
+
+---
+
+<h2 id="why-emails-land-in-spam">Why 60% of Cold Emails Land in Spam</h2>
+
+Inbox providers like Gmail, Outlook, and Yahoo use sophisticated filtering systems that evaluate every incoming email across hundreds of signals. Here's what's working against cold email senders:
+
+### Shared Infrastructure Contamination
+
+When you use a shared IP or shared workspace, other senders' behavior affects your reputation. One bad actor on your shared IP can get the entire range flagged.
+
+### Missing or Misconfigured DNS
+
+SPF, DKIM, and DMARC aren't optional — they're table stakes. If any of these are missing or misconfigured, your emails get flagged immediately.
+
+### No Warmup or Aggressive Sending
+
+New mailboxes sending 50+ emails on day one trigger every spam filter. Inbox providers expect a gradual ramp-up pattern that mimics real human behavior.
+
+### Domain Age and History
+
+Domains less than 30 days old are inherently suspicious. Domains with previous spam history carry that reputation for months.
+
+### Content Patterns
+
+Spam trigger words, excessive links, tracking pixels, and HTML-heavy templates all contribute to lower placement scores.
+
+---
+
+<h2 id="inbox-provider-signals">How Inbox Providers Decide Where Your Email Goes</h2>
+
+Gmail, Outlook, and Yahoo each use different algorithms, but they evaluate similar categories of signals:
+
+| Signal Category | Weight | What They Check |
+|---|---|---|
+| Sender Reputation | High | IP reputation, domain reputation, sending history |
+| Authentication | High | SPF pass, DKIM signature, DMARC alignment |
+| Engagement | Medium | Open rates, reply rates, mark-as-spam rates |
+| Content | Medium | Spam words, link density, HTML/text ratio |
+| Infrastructure | High | IP isolation, warmup patterns, sending volume consistency |
+
+<Callout type="info">
+Google Postmaster Tools is the most reliable way to monitor your domain and IP reputation with Gmail. Microsoft SNDS provides similar data for Outlook. Check both regularly.
+</Callout>
+
+---
+
+<h2 id="five-infrastructure-factors">The 5 Infrastructure Factors That Determine Deliverability</h2>
+
+Copy optimization and A/B testing won't fix deliverability problems that originate at the infrastructure level. Here are the 5 factors that matter most:
+
+<h3 id="ip-reputation">1. IP Reputation & Isolation</h3>
+
+Your sending IP's reputation is the single biggest factor in deliverability. Shared IPs mean shared risk — if someone else on your IP sends spam, your emails suffer too.
+
+**Best practice:** Use dedicated IPs with 1:1:1:3 isolation (1 workspace, 1 domain, 1 IP per 3 mailboxes). This contains blast radius — if something goes wrong, only 3 mailboxes are affected.
+
+<ProTip>
+coldBirds uses 1:1:1:3 isolation by default. Every workspace gets its own IP, so your reputation is never contaminated by other senders.
+</ProTip>
+
+<h3 id="dns-authentication">2. DNS Authentication (SPF, DKIM, DMARC)</h3>
+
+These three DNS records authenticate that your email is actually coming from an authorized sender:
+
+- **SPF** (Sender Policy Framework) — Lists which IPs are allowed to send on behalf of your domain
+- **DKIM** (DomainKeys Identified Mail) — Adds a cryptographic signature that proves the email wasn't tampered with in transit
+- **DMARC** (Domain-based Message Authentication, Reporting & Conformance) — Tells receiving servers what to do when SPF or DKIM fails
+
+All three must be configured correctly and **aligned** for maximum deliverability.
+
+<h3 id="warmup-and-sending-patterns">3. Warmup & Sending Patterns</h3>
+
+New mailboxes need 14–28 days of gradual volume increase before they can handle production sending loads. The warmup pattern should:
+
+- Start at 2–5 emails/day
+- Increase by 2–3 emails/day
+- Mix warm and cold sends
+- Generate positive engagement signals (opens, replies)
+
+Sending 100 cold emails from a 3-day-old mailbox is the fastest way to get flagged.
+
+<h3 id="domain-age-and-history">4. Domain Age & History</h3>
+
+Inbox providers track domain reputation over time. Key factors:
+
+- **Age**: Domains under 30 days old are treated with suspicion
+- **History**: Previous spam complaints, blacklist appearances, and bounce rates follow a domain for months
+- **Consistency**: Sudden spikes in volume from a previously quiet domain trigger alerts
+
+<Callout type="warning">
+Never buy expired domains for cold email. The previous owner's reputation follows the domain, and blacklist entries can take 3–6 months to clear.
+</Callout>
+
+<h3 id="content-and-engagement">5. Content & Engagement Signals</h3>
+
+Even with perfect infrastructure, your content matters:
+
+- Keep emails under 150 words
+- Use plain text or minimal HTML
+- Limit links to 1–2 per email
+- Avoid spam trigger words ("free", "guaranteed", "act now")
+- Personalize the first line
+
+Engagement signals (opens, replies, forwards) create a positive feedback loop that improves your sender reputation over time.
+
+---
+
+<h2 id="how-to-monitor">How to Monitor Your Deliverability</h2>
+
+You can't improve what you don't measure. Set up monitoring across these tools:
+
+1. **Google Postmaster Tools** — Domain and IP reputation for Gmail
+2. **Microsoft SNDS** — Complaint rate and trap hits for Outlook
+3. **MXToolbox** — Blacklist monitoring across 100+ lists
+4. **Your sequencer's analytics** — Open rates, reply rates, bounce rates
+
+<ProTip>
+coldBirds runs automated health checks every 6 hours and auto-suspends degraded mailboxes before they damage your sender reputation. You don't need to monitor manually.
+</ProTip>
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+1. **Delivery rate ≠ inbox placement rate.** Most senders track the wrong metric.
+2. **Infrastructure is the foundation.** No amount of copy optimization fixes bad IP reputation or missing DNS records.
+3. **Isolation contains blast radius.** 1:1:1:3 isolation means one problem affects 3 mailboxes, not your entire operation.
+4. **Warmup is non-negotiable.** 14–28 days of gradual ramp-up before production sending.
+5. **Monitor proactively.** 6-hour health checks catch problems before they compound.
+

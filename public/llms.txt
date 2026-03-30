@@ -81,6 +81,15 @@ coldBirds provides 20 tools for cold email professionals:
 
 All tools are available with no sign-up required. Browse all 20 tools at https://www.coldbirds.com/tools
 
+## Blog
+
+coldBirds publishes expert guides on cold email deliverability, DNS authentication, infrastructure scaling, compliance, and operations.
+
+- **What Is Cold Email Deliverability and Why 60% of Your Emails Never Reach the Inbox** (https://www.coldbirds.com/blog/cold-email-deliverability-guide): Learn why most cold emails land in spam, how inbox providers decide where your email goes, and the 5 infrastructure factors that determine your deliverability score.
+
+Browse all posts at https://www.coldbirds.com/blog
+RSS feed: https://www.coldbirds.com/blog/feed.xml
+
 ## Company
 
 coldBirds is a product of Elitale Software.
