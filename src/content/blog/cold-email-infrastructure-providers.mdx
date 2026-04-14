@@ -4,6 +4,8 @@ You've decided to invest in proper cold email infrastructure. Now you need to pi
 
 Here's an objective breakdown of what to look for and how current providers stack up.
 
+![Provider comparison — Google Workspace, Microsoft 365, and Azure mailbox options available inside the coldBirds platform, each with dedicated IP isolation and auto-DNS](/assets/dashboard/domain-provider.png)
+
 ---
 
 <h2 id="what-to-evaluate">What to Evaluate in a Cold Email Infrastructure Provider</h2>
@@ -66,6 +68,8 @@ Shared IP providers often advertise "email deliverability optimization" — but 
 
 A 2024 study of cold email campaigns found that senders on shared IP infrastructure averaged **42% inbox placement rates**. Senders on properly isolated dedicated IPs averaged **71% inbox placement rates** — a 29-point gap directly attributable to infrastructure.
 
+![Mailbox fleet overview in coldBirds — showing 300+ mailboxes with individual IP assignments, isolation groups, health scores, and per-mailbox warmup status](/assets/dashboard/see-mailboxes.png)
+
 ---
 
 <h2 id="dedicated-server-limitations">Why Dedicated Servers Aren't the Same as True Isolation</h2>
@@ -94,9 +98,26 @@ Full-stack infrastructure platforms go beyond just provisioning mailboxes. They 
 
 **Sequencer agnosticism** — Integrate with 2–4 sequencers without being locked into one vendor. Switch sequencers without re-provisioning infrastructure.
 
+![Health check results dashboard — every mailbox scanned every 6 hours, showing inbox placement rates, authentication status, and blacklist checks with auto-suspend for degraded senders](/assets/dashboard/runnig-health-checks.png)
+
 <ProTip>
 When evaluating providers, ask specifically: "What happens when a mailbox's inbox placement rate drops to 30%?" If the answer involves human review or a support ticket, that's a red flag. Auto-suspension should happen automatically within the next monitoring cycle.
 </ProTip>
+
+---
+
+<h2 id="white-label-considerations">White-Label and Multi-Tenant Requirements</h2>
+
+For resellers, white-label agencies, and consultancies managing infrastructure as a service, the platform must disappear behind your brand:
+
+- **Branded client portal** — Your logo, your colors. Clients see your agency dashboard, not the vendor's product.
+- **Domain ownership clarity** — Domains registered in client name (portable) vs. agency name (protected). Either model works — clarify before signing.
+- **Margin protection** — If a client can Google the provider's pricing page and see you're marking up a $97/month platform at 10x, your retainer is at risk. White-labeling prevents this.
+- **Multi-tenant isolation** — Each client's data must be completely separated. One client's admin access should never expose another client's domains, credentials, or campaign data.
+
+<Callout type="info">
+White-label infrastructure is not a niche feature — it's a requirement for any agency charging premium retainers for "managed infrastructure." Evaluate this early; retrofitting white-labeling after signing is usually impossible.
+</Callout>
 
 ---
 
@@ -130,7 +151,11 @@ When factoring in all costs, self-managed setups for 200 mailboxes typically run
 
 **EU-based agencies** need providers with GDPR-compliant data processing, documented DPA (Data Processing Agreement), and ideally EU data residency for stored contact data. Not all providers offer this.
 
+**EU-based agencies** need providers with GDPR-compliant data processing, documented DPA (Data Processing Agreement), and ideally EU data residency for stored contact data. Not all providers offer this.
+
 **Enterprise buyers (healthcare, finance)** need SOC 2 Type II certification, audit logging, access controls, and formal vendor risk documentation. Providers without this documentation will fail security review.
+
+**API-first and developer teams** need programmable infrastructure: REST API for mailbox provisioning, webhook events for health state changes, and SDK documentation. Evaluate API completeness the same way you'd evaluate any developer tool — check if the docs are public, the endpoints are consistent, and there's a sandbox environment.
 
 <Callout type="info">
 Always ask for the provider's SOC 2 report, their DPA template, and their data residency options before signing. If they can't produce these, you'll fail your own security audit.

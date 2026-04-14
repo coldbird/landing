@@ -4,6 +4,8 @@ Most cold email infrastructure setups are built for today. The domain you regist
 
 Scalable infrastructure is built differently from the start. This guide shows you the architecture decisions that support 10 mailboxes as cleanly as they support 1,000.
 
+![Scalable mailbox fleet view in coldBirds — showing 300+ isolated mailboxes across clients with health indicators, warmup status, and provider breakdown in a single management screen](/assets/dashboard/see-mailboxes.png)
+
 ---
 
 <h2 id="scalability-principles">The 3 Principles of Scalable Cold Email Infrastructure</h2>
@@ -15,6 +17,10 @@ Scalable infrastructure is built differently from the start. This guide shows yo
 **Principle 3: Monitoring before problems** — At scale, reactive monitoring (you notice reply rates dropping) costs days of recovery. Proactive monitoring (the platform auto-suspends before the damage compounds) costs nothing extra and prevents crises.
 
 <StatCard value="10x" label="operational leverage: a properly automated infrastructure setup handles 10 clients as easily as 1 client — same management overhead, same reliability." />
+
+<Callout type="tip">
+**New to cold email infrastructure?** If you're a solo operator or just starting out, you don't need to implement everything in this guide on day one. Start with Step 1 (architecture decisions) and Step 2 (automated provisioning). The rest — monitoring at scale, team operations, API workflows — becomes relevant when you cross 50 mailboxes. Build the right foundation now; the complexity can wait.
+</Callout>
 
 ---
 
@@ -79,7 +85,18 @@ The provisioning workflow is the sequence of steps that occurs when you add a ne
 6. Platform connects to sequencer via API key (5 min)
 7. Warmup runs automatically, 14–28 days
 
+**Automated provisioning workflow (minutes per client):**
+1. Enter client name and mailbox count in platform
+2. Platform registers domains (automated)
+3. Platform provisions mailboxes on GWS/M365 (automated)
+4. Platform configures DNS on all domains (automated)
+5. Platform starts bulk warmup on all mailboxes simultaneously (automated)
+6. Platform connects to sequencer via API key (5 min)
+7. Warmup runs automatically, 14–28 days
+
 **Estimated time**: 15–30 minutes per client. Dashboard shows warmup progress automatically.
+
+![Client onboarding workflow — new client provisioned with domains, mailboxes, DNS, warmup, and sequencer connection in a single platform workflow that takes minutes instead of hours](/assets/dashboard/customer.png)
 
 ---
 
@@ -101,6 +118,8 @@ Warmup at scale requires a different approach than warmup for a single mailbox.
 | 16–20 | 35–40 | 30% | 70% |
 | 21–28 | 45–50 | 10% | 90% |
 
+![Warmup analytics heatmap in coldBirds — 30-day warmup progression per mailbox showing send volume, open rates, and reply rates building from day 1 through production-ready threshold](/assets/dashboard/warmup-analytics.png)
+
 **Warmup network quality**: Use an isolated warmup network — not a pool shared across all customers. Shared warmup pools mean one customer's spam complaints affect your warmup deliverability.
 
 ---
@@ -120,6 +139,8 @@ Scalable monitoring infrastructure:
 **Escalation logic**: Auto-suspend happens first. Then an alert fires to notify you. By the time you read the alert, the mailbox is already suspended and the damage is contained.
 
 **Weekly fleet reports**: Automated email/dashboard report showing fleet health summary, warmup progress per new client, and any incidents from the past week.
+
+![Fleet health monitoring at scale — automated 6-hour scan results showing inbox placement rates, blacklist checks, and auto-suspend events across a 300+ mailbox fleet with zero manual intervention](/assets/dashboard/runnig-health-checks.png)
 
 <Callout type="warning">
 Do not build your monitoring on "I check Postmaster Tools every morning." At 10 clients, this breaks the moment you take a vacation. At 30 clients, it's the bottleneck on your growth.
@@ -144,6 +165,45 @@ The sequencer is not infrastructure — but how you connect sequencers to infras
 - Most sequencers have daily send limits per account that must be distributed across mailboxes
 
 **Rotation rules at scale**: Ensure no single mailbox exceeds 40–50 emails/day. At 300 mailboxes, this limits you to 12,000–15,000 emails/day — a healthy ceiling that maintains reputation.
+
+---
+
+<h2 id="compliance-setup">Compliance Setup at Scale</h2>
+
+As your infrastructure scales, compliance requirements become more visible — especially if you're onboarding enterprise clients or serving EU-based prospects.
+
+**CAN-SPAM baseline (all senders):**
+- Physical address in every outgoing email sequence — verify this setting exists in every sequencer workspace
+- One-click unsubscribe available (or soft opt-out via reply handling)
+- Suppression list maintained across campaigns — opt-outs from campaign A must not receive campaign B
+
+**GDPR compliance for EU campaigns:**
+- Document your legal basis per prospect list before importing into any sequencer
+- Signed DPA between your agency and your infrastructure provider — required under GDPR Article 28
+- Data minimization: only store what's needed for the campaign (name, email, company)
+- Right to erasure: be able to locate and delete a prospect's data within 30 days of a request
+- EU data residency: prefer infrastructure providers with EU-region hosting options
+
+**SOC 2 readiness for enterprise onboarding:**
+- Maintain an inventory of all infrastructure tools with their compliance documentation (SOC 2 report, DPA, privacy policy)
+- Enterprise clients in healthcare, finance, and regulated industries will request this during procurement
+- If you can't produce the SOC 2 report for your infrastructure provider, you won't pass their security questionnaire
+
+<h2 id="white-label-setup">White-Label and API Setup for Scale</h2>
+
+**For agencies building a white-label infrastructure service:**
+1. Confirm your platform supports custom branding before signing — not all do
+2. Request brand assets upload (logo, colors, domain for client portal)
+3. Set up client-facing subdomain (e.g., `infra.youragency.com`) that redirects to white-labeled dashboard
+4. Configure report templates with your agency letterhead
+5. Document your service offering as "proprietary infrastructure" — never mention the underlying vendor to clients
+
+**For API-first teams provisioning programmatically:**
+1. Get API credentials and review endpoint documentation before committing
+2. Test provisioning a mailbox, querying its health, and triggering a suspension via API in sandbox
+3. Set up webhook endpoint in your application to receive health state change events
+4. Build idempotent provisioning logic — duplicate creates should be safely ignored
+5. Set up API error monitoring (Datadog, Sentry) to catch rate limit hits or auth failures in production
 
 ---
 

@@ -4,6 +4,8 @@ There's a difference between a company that sells you mailboxes and a company th
 
 This guide explains what cold email infrastructure services actually include, what the service tiers look like, and the specific questions to ask before you commit to a provider.
 
+![Full-stack infrastructure service in action — coldBirds dashboard showing provisioned client accounts, domain health, warmup progress, and fleet-level monitoring across all active mailboxes](/assets/dashboard/mailboxes.png)
+
 ---
 
 <h2 id="types-of-services">Types of Cold Email Infrastructure Services</h2>
@@ -41,6 +43,8 @@ New mailboxes should be provisioned within hours, not days. The service should s
 
 <h3 id="dns-auto-config">3. Automatic DNS Configuration</h3>
 
+![DNS auto-configuration in coldBirds — showing SPF, DKIM, and DMARC records automatically applied across all client domains within 60 seconds of provisioning](/assets/dashboard/domain.png)
+
 SPF, DKIM, and DMARC records must be configured on every domain — correctly, not just present. A misconfigured DMARC record is as bad as a missing one.
 
 Manual DNS configuration is a common failure point. Every domain handed off requires a human to correctly enter records in the DNS editor. Services that automate this step eliminate an entire category of error.
@@ -58,6 +62,8 @@ More importantly: warmup shouldn't be a one-time event. Mailboxes that pause bet
 **What to verify:** What warmup schedule does the service use? Can it be customized? Do you get warmup analytics per mailbox?
 
 <h3 id="health-monitoring">5. Continuous Health Monitoring</h3>
+
+![6-hour health monitoring and auto-suspend log — showing per-mailbox scan results, degradation events, and automatic suspension with timestamp and reason logged for audit purposes](/assets/dashboard/runnig-health-checks.png)
 
 This is where most services fall short. "Health monitoring" means different things to different providers:
 
@@ -89,6 +95,8 @@ Your infrastructure service should integrate with 2–4 sequencers. If it only i
 
 <h3 id="client-management">8. Multi-Client / Multi-Team Dashboard</h3>
 
+![Client onboarding dashboard in coldBirds — showing new client setup flow, active client list with per-client health summary, and one-click drill-down into individual account details](/assets/dashboard/customer.png)
+
 For agencies and enterprise teams, a flat list of mailboxes is not a dashboard. You need:
 - Client-level groupings
 - Per-client domain health views
@@ -96,6 +104,31 @@ For agencies and enterprise teams, a flat list of mailboxes is not a dashboard. 
 - Access controls (client can't see other clients' data)
 
 **What to verify:** Can your clients access a white-labeled view of their own infrastructure? Can you restrict access by role?
+
+---
+
+<h2 id="white-label-api-services">White-Label and API Services</h2>
+
+Two service categories are often overlooked in standard comparisons but are critical for specific buyer types:
+
+**White-label infrastructure services** (for agencies and resellers):
+- The service operates under your brand — client portal, reports, and communication show your agency name
+- Domains registered in client or agency name — portable if you ever switch providers
+- Invoicing and support routed through your agency, not the vendor
+- Your clients never discover the underlying platform or see what it costs
+
+White-labeling is not about hiding the vendor — it's about positioning your infrastructure expertise as a premium service, not a commodity tool resale.
+
+**API-driven infrastructure services** (for technical teams and AI-SDR startups):
+- REST API for programmatic mailbox provisioning (create 50 mailboxes via a single POST request)
+- Webhook events when mailbox health changes, warmup milestones complete, or auto-suspend fires
+- SDK / client libraries for Node.js, Python, or other languages
+- Sandbox environment for testing automations before production
+- Status page and uptime SLA — critical if you're embedding the service into your own product
+
+<ProTip>
+If you're building an AI-SDR tool or outbound automation platform, embedding infrastructure as a service (rather than requiring customers to bring their own mailboxes) dramatically improves your activation rate. Customers who skip the infrastructure setup step are 3x more likely to complete onboarding.
+</ProTip>
 
 ---
 

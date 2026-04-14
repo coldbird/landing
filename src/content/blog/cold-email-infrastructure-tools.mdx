@@ -4,6 +4,8 @@ A cold email campaign needs more than a good sequencer and a list of prospects. 
 
 This guide maps out every tool category in the cold email infrastructure stack with specific recommendations for what to use at each layer.
 
+![The complete cold email infrastructure stack in one dashboard — domains, mailboxes, DNS, warmup, health monitoring, sequencer integrations, and reply management managed from a single platform](/dashboard-preview.jpg)
+
 ---
 
 <h2 id="the-stack-overview">The Cold Email Infrastructure Stack: 7 Layers</h2>
@@ -24,6 +26,8 @@ This guide maps out every tool category in the cold email infrastructure stack w
 
 <h2 id="layer-1-domains">Layer 1: Domain Registration Tools</h2>
 
+![Domain management screen in coldBirds — showing sending domains per client with DNS status (SPF/DKIM/DMARC), automatic renewal flags, and domain health scores](/assets/dashboard/domain.png)
+
 Your sending domains are the foundation of everything else. Best practices:
 
 - **Never use your primary company domain** for cold outreach — risk of blacklisting your main brand
@@ -43,6 +47,8 @@ Buy .com domains when possible. Country-code TLDs (.co, .io) have lower trust sc
 ---
 
 <h2 id="layer-2-mailboxes">Layer 2: Mailbox Provisioning</h2>
+
+![Mailbox provider selection in coldBirds — Google Workspace, Microsoft 365, and Azure mailboxes provisioned with dedicated IPs and auto-configuration, shown with per-mailbox health indicators](/assets/dashboard/domain-provider.png)
 
 All cold email sending today uses real mailbox accounts — not custom SMTP servers. The two dominant providers are:
 
@@ -132,9 +138,13 @@ The fastest warmup approach is bulk warmup — warming all mailboxes simultaneou
 - Days 15–21: 30–40 emails/day, 40% warmup / 60% cold
 - Days 22–28: 40–50 emails/day, production-ready
 
+![Warmup strategy setup panel in coldBirds — showing 11 configurable warmup parameters, 3-tier cascade settings, and bulk warmup controls for applying warmup across all mailboxes simultaneously](/assets/dashboard/warmup-strategy.png)
+
 ---
 
 <h2 id="layer-5-monitoring">Layer 5: Health Monitoring Tools</h2>
+
+![Health monitoring dashboard in coldBirds — showing 6-hour scan results with inbox placement rates, blacklist checks, DMARC/DKIM authentication status, and auto-suspend triggers per mailbox](/assets/dashboard/runnig-health-checks.png)
 
 Deliverability monitoring is the most underinvested layer in most teams' stacks. Without monitoring, you discover problems through declining reply rates — weeks after the damage has compounded.
 
@@ -174,6 +184,8 @@ Your infrastructure should not be tied to a single sequencer. If you switch sequ
 
 <h2 id="layer-7-reply">Layer 7: Reply Management Tools</h2>
 
+![Unified reply management view in coldBirds — aggregating responses from all mailboxes and clients into a single inbox with tagging, routing, and meeting booking integration](/assets/dashboard/reply.png)
+
 When campaigns generate replies — from interested prospects to unsubscribes to auto-replies — you need a system to handle them at scale.
 
 For agencies managing 30+ clients, this means:
@@ -181,6 +193,44 @@ For agencies managing 30+ clients, this means:
 - Automated categorization (interested / not interested / unsubscribe / out of office)
 - Routing rules to notify the right client rep for hot leads
 - Meeting booking via calendar link (ICS invites or Calendly integration)
+
+---
+
+<h2 id="compliance-and-gdpr-tools">Compliance and GDPR Tools</h2>
+
+For teams in regulated industries or sending into the EU, compliance tooling is a required layer on top of the standard stack:
+
+**CAN-SPAM compliance (all US senders):**
+- Your sequencer must support physical address and one-click unsubscribe in every email
+- Instantly, Smartlead, and most major sequencers handle this natively
+- Verify: test a sent email to confirm the unsubscribe link actually removes the address
+
+**GDPR compliance tools (EU senders or targeting EU prospects):**
+- **[GDPR.eu](https://gdpr.eu)** — Free templates for legitimate interest assessments and prospect consent documentation
+- **Consent records** — Document your legal basis for each prospect list; store with campaign metadata
+- **Suppression lists** — Every removed prospect must be maintained in a suppression list so they're never re-added from a new list import
+- **DPA with your infrastructure provider** — Required under GDPR Article 28; ask for the provider's standard DPA template before signing
+
+**SOC 2 and enterprise compliance:**
+- **Vanta / Drata** — Compliance automation tools if you're pursuing SOC 2 for your own agency
+- For tools you purchase, ask for their SOC 2 Type II report. Absent this, enterprise and healthcare clients cannot approve your tool stack.
+
+<Callout type="tip">
+For healthcare-adjacent outreach (medical device companies, hospital staffing), cold email must not touch any PHI (Protected Health Information). If there's any doubt, consult a compliance attorney before launching. Infrastructure platforms are not liable for your campaign content — that's on you.
+</Callout>
+
+---
+
+<h2 id="api-developer-tools">API and Developer Tools</h2>
+
+For technical teams building custom workflows or embedding cold email infrastructure into their products:
+
+- **REST API access** — Programmatic mailbox provisioning, status queries, health check results, and suspension triggers
+- **Webhook events** — Real-time notifications for mailbox health state changes, warmup milestones, and auto-suspend events
+- **SDK / client libraries** — Language-specific wrappers (Node.js, Python, Go) that simplify API consumption
+- **Sandbox environment** — Test provisioning and automation flows without consuming production resources
+
+Platforms that offer full API access let you build custom onboarding flows, integrate deliverability data into your own dashboards, and automate the entire client setup process programmatically.
 
 ---
 

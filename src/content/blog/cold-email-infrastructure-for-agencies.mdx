@@ -4,6 +4,8 @@ Running a cold email agency at scale comes down to one brutal constraint: your d
 
 This playbook covers how agencies should architect their infrastructure to scale from 5 to 50+ clients without adding headcount to manage the plumbing.
 
+![Fleet-level view inside coldBirds — showing all client mailboxes, health statuses, warmup progress, and provider breakdown across a 320-mailbox agency account](/assets/dashboard/see-mailboxes.png)
+
 ---
 
 <h2 id="agency-infrastructure-requirements">Why Agency Infrastructure Is Different</h2>
@@ -46,6 +48,8 @@ Never put two clients' mailboxes on the same Google Workspace account. Account-l
 ---
 
 <h2 id="per-client-setup">Per-Client Infrastructure Setup: What You Need</h2>
+
+![Domain setup interface in coldBirds — showing per-client domain registration, DNS auto-configuration status, and redirection setup for each sending domain](/assets/dashboard/domain.png)
 
 For each new client, a properly isolated cold email infrastructure requires:
 
@@ -101,6 +105,8 @@ Calculate your infrastructure time cost before evaluating platform pricing. 10 h
 
 <h2 id="client-onboarding">Reducing Client Onboarding from Weeks to Hours</h2>
 
+![Client onboarding flow in coldBirds — showing new client setup with domain count, mailbox provisioning, warmup start, and sequencer connection in a single workflow](/assets/dashboard/customer.png)
+
 The traditional agency client onboarding timeline:
 
 - **Day 1–2**: Register domains
@@ -139,6 +145,8 @@ White-labeling also protects your margin. If your client sees the platform's pri
 
 <h2 id="monitoring-across-clients">Monitoring Across 30+ Clients Without Going Crazy</h2>
 
+![Health monitoring view in coldBirds — fleet-level dashboard showing per-client domain health, inbox placement rates, and auto-suspend alerts with one-click drill-down per client](/assets/dashboard/runnig-health-checks.png)
+
 At 30 clients, manual monitoring is impossible. You need:
 
 **Fleet-level dashboard**: One view showing every client's domains, all-green or all-red. Any red item surfaces to the top and demands attention. You should be able to see all 30 clients in one glance and instantly identify problems.
@@ -148,6 +156,44 @@ At 30 clients, manual monitoring is impossible. You need:
 **Client-level drill-down**: Click any client to see per-domain, per-mailbox health. Warmup progress, inbox placement rate, blacklist status, recent send volume.
 
 **Weekly reporting**: Exportable per-client deliverability reports. This is your proof of value in the client relationship — without data, you're just saying "we're on top of it."
+
+**Weekly reporting**: Exportable per-client deliverability reports. This is your proof of value in the client relationship — without data, you're just saying "we're on top of it."
+
+![Domain analytics dashboard — showing per-domain warmup heatmaps, 90-day reputation trend, and engagement breakdown for a single agency client account](/assets/dashboard/analytics.png)
+
+---
+
+<h2 id="compliance-gdpr">Compliance Requirements for Agency Infrastructure</h2>
+
+If your agency serves clients in regulated industries or sends into the EU, infrastructure compliance is not optional.
+
+**For EU-based agencies or campaigns targeting EU prospects (Lena's world):**
+- Your infrastructure provider must offer a signed **GDPR Data Processing Agreement (DPA)**
+- Prospects have a right to erasure — your infrastructure must support mailbox-level data export and deletion
+- Document your legal basis for processing (legitimate interest is most common for B2B cold email)
+- EU data residency is preferable: data stored and processed within the EEA
+
+**For healthcare, finance, or compliance-sensitive verticals:**
+- Ask your infrastructure provider for their **SOC 2 Type II** audit report before onboarding. Without it, your clients in these industries cannot approve your stack during their security reviews.
+- Maintain an audit trail of mailbox provisioning, access events, and data handling — required for enterprise client contracts.
+
+<Callout type="warning">
+If a prospective client asks "Do you have SOC 2 compliance for your infrastructure tools?" and you can't answer yes, you lose the deal. Choose infrastructure providers that can answer yes for you.
+</Callout>
+
+---
+
+<h2 id="api-white-label">White-Labeling and API Access for Scale</h2>
+
+For agencies at 800+ mailboxes managing 25+ clients, the platform needs to disappear behind your brand:
+
+**White-labeling**: The client-facing portal shows your logo. Deliverability reports export with your agency name. Clients never see the infrastructure provider's name, pricing page, or branding. This protects your margin and positions the infrastructure as your proprietary capability.
+
+**API-driven provisioning** (relevant for technical agencies and AI-SDR startups): For agencies building custom workflows or embedding provisioning into their own tools, REST API access is critical. Programmatic mailbox creation, DNS verification queries, health status webhooks, and sequencer connection endpoints let you build custom onboarding flows without touching the dashboard.
+
+<ProTip>
+If you manage 25+ clients, API-driven provisioning cuts new client setup time from 30 minutes to 30 seconds. One API call creates the client record, provisions domains, starts warmup, and connects the sequencer.
+</ProTip>
 
 ---
 
