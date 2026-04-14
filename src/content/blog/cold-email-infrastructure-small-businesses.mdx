@@ -1,0 +1,194 @@
+# Cold Email Infrastructure for Small Businesses: Choose the Right Setup (Not the Overbuilt One)
+
+A small business doing cold email has different infrastructure needs than a 50-person SDR team or a cold email agency. The challenge is finding advice written for your actual situation, not for enterprise teams with dedicated DevOps.
+
+This guide is specifically for small businesses: under 5 employees, limited technical resources, and a budget that needs to be justified by pipeline results.
+
+---
+
+<h2 id="small-biz-reality">The Small Business Cold Email Reality**</h2>
+
+You're probably one of these:
+- **Founder-led outreach**: You're personally doing cold email to generate your first customers
+- **Small sales team (1–3 reps)**: You have dedicated people doing outbound but no infrastructure person
+- **Service business doing outreach**: Agency, consultancy, or professional services generating clients through cold email
+
+What you share across these situations:
+- Limited technical depth — "configure DNS" sounds intimidating
+- Budget tied directly to results
+- No full-time infrastructure person
+- Need it to just work without continuous maintenance
+
+Good news: proper cold email infrastructure for small businesses requires 3–4 hours to set up and 1–2 hours per month to maintain. You don't need a DevOps engineer.
+
+---
+
+<h2 id="3-options">Three Infrastructure Options for Small Businesses</h2>
+
+<h3 id="option-1">Option 1: Fully Manual DIY ($75–200/month)</h3>
+
+Set everything up yourself using individual tools. Requires technical willingness but no technical expertise.
+
+**Time to set up**: 3–4 hours  
+**Monthly maintenance**: 1–2 hours  
+**Technical difficulty**: Medium (following step-by-step guides)
+
+**What you need:**
+- Domain registrar account (Namecheap or Cloudflare)
+- Google Workspace (or Microsoft 365) account
+- Sequencer subscription (Instantly or Smartlead)
+- Google Postmaster Tools (free monitoring)
+
+**Monthly cost example (10 mailboxes):**
+- 3 domains × $1/month amortized = $3
+- 9 mailboxes × $6 = $54
+- Instantly ($37 with warmup included)
+- **Total: $94/month**
+
+**Best for**: Founders doing personal outreach, small teams trying cold email for the first time, budget-first decision-making.
+
+<h3 id="option-2">Option 2: Sequencer Platform with Infrastructure Features ($100–300/month)</h3>
+
+Some sequencer platforms now include domain management, mailbox provisioning, and basic warmup in one subscription.
+
+**What this looks like**: Platform handles domain purchase, connects to Google Workspace or Microsoft 365 automatically, configures basic DNS, includes native warmup.
+
+**Time to set up**: 1–2 hours (less DNS manual work)  
+**Monthly maintenance**: 30–60 minutes  
+**Technical difficulty**: Low
+
+**Monthly cost example (10 mailboxes):**
+- Platform subscription: $100–150/month (includes mailbox costs + warmup + basic management)
+- **Total: $100–150/month**
+
+**Best for**: Small business owners who don't want to manage DNS manually, teams that want faster setup without sacrificing quality.
+
+<h3 id="option-3">Option 3: Managed Infrastructure Platform ($150–400/month)</h3>
+
+Full-service infrastructure: domains, mailboxes, DNS, dedicated IPs, warmup, and monitoring from one dashboard.
+
+**Time to set up**: 30–60 minutes (platform handles most configuration)  
+**Monthly maintenance**: 15–30 minutes (review dashboard alerts)  
+**Technical difficulty**: Very low
+
+**Monthly cost example (10–20 mailboxes):**  
+- Platform subscription: $150–400/month (depends on mailbox count)
+- Dedicated IPs + full stack included
+- **Total: $150–400/month**
+
+**Best for**: Small businesses where owner/team time is more valuable than the cost differential, businesses wanting professional deliverability without technical involvement.
+
+---
+
+<h2 id="how-to-choose">How to Choose Between the Three Options</h2>
+
+Answer these questions honestly:
+
+**1. How much time can you dedicate to infrastructure?**
+- Less than 2 hours/month → Option 3 (managed platform)
+- 2–4 hours/month, willing to follow guides → Option 1 or 2
+- More than 4 hours/month, technically curious → Option 1
+
+**2. What's your scale?**
+- Under 15 mailboxes → Option 1 is fully manageable
+- 15–40 mailboxes → Option 2 or 3 saves meaningful time
+- 40+ mailboxes → Option 3 is worth the cost
+
+**3. What does deliverability failure cost you?**
+- If one bad week of deliverability = missed quota → Option 3 (managed with automated monitoring)
+- If deliverability issues are noticeable but recoverable → Option 1 or 2 with careful manual monitoring
+
+---
+
+<h2 id="step-by-step-small-biz">Step-by-Step Setup for Small Business (Option 1)**</h2>
+
+If you've chosen the fully manual DIY route, here's the complete setup:
+
+**Step 1: Register sending domains (Day 1, 30 minutes)**
+
+Go to namecheap.com or cloudflare.com/registrar. Register 2–3 domains that are variations of your business name. Examples:
+- Business: `acmeconsulting.com`
+- Sending domains: `getacme.com`, `acmehq.io`, `teamacme.com`
+
+Set these domains to forward to your main website (Namecheap: Domain → Advanced DNS → URL Redirect Record).
+
+**Step 2: Set up Google Workspace mailboxes (Day 1–2, 45 minutes)**
+
+Go to workspace.google.com, choose Business Starter ($6/user/month). Add 2–3 mailboxes per domain. Naming format: `firstname@domain.com` or `firstnamelast@domain.com`.
+
+**Step 3: Configure DNS records (Day 2–3, 60 minutes)**
+
+For each sending domain, add to your DNS:
+
+*SPF record:*
+- Type: TXT, Host: @, Value: `v=spf1 include:_spf.google.com ~all`
+
+*DKIM record:*
+- Generate in Google Admin Console → Apps → Gmail → Authenticate email
+- Add the generated TXT record to your domain DNS exactly as shown
+
+*DMARC record:*
+- Type: TXT, Host: `_dmarc`, Value: `v=DMARC1; p=none; rua=mailto:dmarc@yourmain.com`
+- (Change `p=quarantine` after 30 days of monitoring)
+
+*Verify all records:* [MXToolbox.com](https://mxtoolbox.com) — check SPF, DKIM, DMARC for each domain.
+
+**Step 4: Set up warmup (Day 3–4, 15 minutes)**
+
+Subscribe to Instantly ($37/month). Connect all mailboxes. Enable warmup on every mailbox. Set the 28-day warmup schedule. Add all sending domains to Google Postmaster Tools monitoring.
+
+**Step 5: Wait 28 days, then launch campaigns.**
+
+---
+
+<h2 id="red-flags">Red Flags That Your Infrastructure Is Misconfigured</h2>
+
+Even after following the steps above, watch for these signs that something went wrong:
+
+- **Bounce rate over 3%**: Usually means list quality issues, but can indicate authentication problems
+- **Google Postmaster showing "Low" reputation within first 2 weeks**: Sending too many emails too fast during warmup
+- **Reply rates under 0.5%**: After 4+ weeks of running campaigns, something is wrong (infrastructure usually)
+- **Mail-Tester score under 7/10**: Your authentication has gaps — go to [mail-tester.com](https://mail-tester.com), send a test email, see your score
+- **MXToolbox SPF/DKIM/DMARC showing "fail"**: DNS records misconfigured — troubleshoot each one individually
+
+---
+
+<h2 id="common-questions">Common Small Business Questions Answered</h2>
+
+**"Do I really need to warmup? I just want to send 50 emails this week."**
+
+Yes. A new mailbox sending 50 emails without warmup history creates negative signals even at that low volume. Enable warmup from day 1, let it run for 2 weeks, then send your 50 emails. The 2-week wait protects your domain reputation for all future campaigns.
+
+**"Can I use my business email (main domain) for cold email?"**
+
+No. If your cold email leads to spam complaints, your main business domain reputation degrades. This affects transactional, marketing, and internal email too. Always use secondary sending domains.
+
+**"My Google Workspace is $12/mailbox, not $6. Is that normal?"**
+
+You likely signed up for Business Standard. For cold email, Business Starter at $6/mailbox is sufficient. You can downgrade accounts to Starter through Google Workspace Admin.
+
+**"I sent 100 emails on day 1 and now my account is suspended."**
+
+This is exactly what happens without warmup. Most first-time violations result in a 24-hour temporary suspension. After reinstatement, start fresh: new domain, new mailboxes, proper warmup.
+
+**"Can I use both Gmail and Outlook accounts together?"**
+
+Yes. Connect both to your sequencer and they'll rotate sends. This is actually a better approach than relying on just one provider.
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Small business cold email infrastructure costs $94–$400/month depending on scale and how much management you want to self-handle
+- Three options: fully manual DIY (technically involved), sequencer platforms with infrastructure features (middle ground), or managed platforms (hands-off)
+- The core requirements don't change based on company size — secondary sending domains, DNS authentication, and warmup are non-negotiable
+- Start Option 1 (DIY) and upgrade to Option 3 (managed) when your time value exceeds the cost difference
+- Mail-Tester.com is your fastest free self-serve test — send a test email and see your authentication and content score instantly
+
+For the complete beginner walkthrough, see [Cold Email Infrastructure for Beginners: Start Here](/blog/cold-email-infrastructure-beginners). For startup-specific budget guidance, see [Affordable Cold Email Infrastructure for Startups](/blog/affordable-cold-email-infrastructure-startups).
+
+<ConversionCta
+  hook="For small businesses that just need cold email to work: coldBirds automates every technical step. Register, DNS configures itself, warmup starts automatically. First 20 mailboxes free."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

@@ -1,0 +1,189 @@
+# Cold Email Infrastructure Services That Ensure Inbox Placement
+
+"Inbox placement" is the metric that actually determines whether your cold email program generates pipeline. Not delivery rate — inbox placement. The difference between a service that achieves 85% inbox placement and one that achieves 50% is the difference between a profitable outbound operation and one that loses money.
+
+Here's what to look for in cold email infrastructure services specifically chosen for high inbox placement — and how to verify that a service actually delivers on the claim.
+
+---
+
+<h2 id="what-is-inbox-placement">What Inbox Placement Actually Means**</h2>
+
+Three outcomes when you send an email:
+
+1. **Delivery failure**: Email bounced — receiving server rejected it entirely
+2. **Spam/Junk placement**: Email delivered to spam or junk folder — visible but ignored
+3. **Inbox placement**: Email delivered to primary or inbox tab — likely to be seen
+
+Delivery rate counts outcomes 2 + 3. Inbox placement rate counts only outcome 3.
+
+For cold email, delivery rate is nearly useless as a performance metric. A service can boast "99% delivery rate" while 60% of those delivered emails go directly to spam.
+
+<StatCard value="85-95%" label="inbox placement rate from properly configured cold email infrastructure with dedicated IPs and verified authentication. Industry average is 40-60%." />
+
+---
+
+<h2 id="factors-inbox-placement">The 7 Infrastructure Factors That Drive Inbox Placement**</h2>
+
+Every inbox placement outcome is determined by the same 7 factors. Infrastructure services should directly address all of them:
+
+**Factor 1: Authentication Completeness**
+
+SPF, DKIM, and DMARC must all pass for every sending domain. Missing or failing any of these triggers spam filtering at most major inbox providers.
+
+DMARC must be enforced at `p=quarantine` or `p=reject` — not `p=none`. A `p=none` DMARC record signals to inbox providers that you're monitoring but not actually enforcing authentication, which reduces trust.
+
+**Factor 2: IP Reputation**
+
+IP reputation is maintained separately from domain reputation. A clean domain on a damaged IP still gets filtered.
+
+Infrastructure services should provide dedicated IPs — your sending IP's reputation is determined solely by your own behavior, not shared with other senders.
+
+IP reputation can be checked at:
+- Google Postmaster Tools (for Google-relevant IP performance)
+- Microsoft SNDS (for Outlook/Exchange performance)
+- Spamhaus IP checker (for major blacklist status)
+- SURBL/URIBL for domain-based blacklists
+
+**Factor 3: Domain Reputation and Age**
+
+Domain reputation is the accumulated history of sending behavior associated with your domain. New domains have no history — inbox providers treat them conservatively until they build a track record.
+
+New domain → 60+ days of warmup and legitimate sending before achieving "High" reputation at Google Postmaster.
+
+**Factor 4: Warmup Completeness and Quality**
+
+Warmup creates the reputation baseline that determines how a new mailbox or domain gets treated by inbox providers.
+
+Poor warmup (mechanical patterns, low-quality networks) creates weak reputation signals that inbox providers can identify. Quality warmup (real account networks, organic patterns) builds genuine reputation.
+
+**Factor 5: Daily Send Volume Discipline**
+
+Single mailboxes sending more than 50 emails/day trigger spam risk signals. The pattern of "40 personal emails per day from a business account" reads as human behavior; "500 emails per day from one account" reads as automation.
+
+Infrastructure services should enforce per-mailbox daily limits, not allow unlimited sending that risks reputation.
+
+**Factor 6: Content and Targeting**
+
+Infrastructure creates the ceiling; content and targeting determine actual performance within that ceiling. Key content signals:
+- Spam filter scoring (SpamAssassin score — check via mail-tester.com)
+- Recipient engagement (opens, replies, no immediate spam-marks)
+- List quality (low bounce rates, high engagement signals)
+
+**Factor 7: Blacklist Status**
+
+Even one significant blacklist listing (Spamhaus, Barracuda) can reduce inbox placement drastically until resolved. Infrastructure services with automated blacklist monitoring prevent listings from going undetected.
+
+---
+
+<h2 id="what-services-guarantee">What Infrastructure Services Can and Cannot Guarantee**</h2>
+
+Honest framing before evaluating services:
+
+**What good infrastructure services can ensure:**
+- Authentication records configured correctly (SPF/DKIM/DMARC)
+- Clean dedicated IPs without shared-sender contamination
+- Warmup completed before campaign sends
+- Automated detection of health degradation
+- Blacklist-free IP and domain status
+
+**What no infrastructure service can guarantee:**
+- Specific inbox placement percentages — inbox providers' algorithms change and are not controlled by infrastructure services
+- Delivery to recipients who have blocked your domain or IP at their corporate level
+- Inbox placement if email content triggers spam filters
+
+Any service that guarantees "100% inbox placement" or "guaranteed primary inbox" is making claims they cannot deliver. The legitimate claim is "infrastructure configured according to deliverability best practices that achieves typical inbox placement of X% for our customers."
+
+---
+
+<h2 id="service-evaluation">Evaluating Infrastructure Services for Inbox Placement**</h2>
+
+When comparing services, ask these specific questions:
+
+<h3 id="question-auth">Authentication: What DMARC policy do you enforce?</h3>
+
+**Good answer**: "We configure DMARC at `p=quarantine` with a 30-day progression to `p=reject` unless you want to stay at `p=quarantine`."
+
+**Red flag**: "DMARC is configured at `p=none`" — this is monitoring-only mode, not protection.
+
+<h3 id="question-ip">IP Isolation: How many mailboxes share a single IP?</h3>
+
+**Good answer**: "1 dedicated IP per 3 mailboxes, isolated per client. Your IP reputation is entirely determined by your sends."
+
+**Red flag**: "We use dedicated IPs" without specifying ratio. Ask specifically for the mailbox-to-IP ratio.
+
+<h3 id="question-warmup">Warmup: What network do you use? How many accounts?**</h3>
+
+**Good answer**: "Our warmup network is composed of real Google Workspace and Microsoft 365 accounts with organic engagement patterns. Network size is 50,000+ accounts."
+
+**Red flag**: "We have a proprietary warmup network" with no details on account types or size.
+
+<h3 id="question-monitoring">Monitoring: How quickly do you detect and respond to inbox placement issues?**</h3>
+
+**Good answer**: "Automated health checks every 6 hours. Degraded mailboxes auto-suspended. Alerts sent to you within 1 hour of detection."
+
+**Red flag**: "We run weekly reports" or "you can check your dashboard anytime."
+
+<h3 id="question-proof">Proof: Can you share inbox placement rate data from existing customers?**</h3>
+
+**Good answer**: "Our customers average X% inbox placement rate after 28-day warmup, verified via GlockApps testing."
+
+**Red flag**: No data, or vague qualitative claims ("we have great deliverability").
+
+---
+
+<h2 id="inbox-placement-test">How to Test Inbox Placement for Any Service</h2>
+
+Before committing to any infrastructure service, run this verification test:
+
+**The GlockApps Inbox Placement Test:**
+
+1. Set up a test account with the service you're evaluating
+2. Complete the warmup period (14–28 days minimum)
+3. Create a free GlockApps account ([glockapps.com](https://glockapps.com))
+4. Create an inbox insight test in GlockApps — provides 50–100 seed email addresses
+5. Add those seed addresses to a small test campaign (plain text, no links)
+6. Send the test campaign
+7. GlockApps reports: inbox/spam/promotional breakdown across Gmail, Outlook, Yahoo, and others
+
+**Target benchmarks:**
+- Gmail primary inbox: 80%+
+- Outlook/Exchange inbox: 75%+
+- Overall inbox: 80%+
+- Spam rate: below 5%
+
+**If the service fails this test**: The infrastructure is producing below-standard inbox placement regardless of what the service claims.
+
+---
+
+<h2 id="infrastructure-features-for-placement">Infrastructure Features That Directly Impact Inbox Placement**</h2>
+
+<ComparisonTable
+  headers={["Feature", "Impact on Inbox Placement", "Without this feature"]}
+  rows={[
+    ["Dedicated IPs (1 IP per 3 mailboxes)", "High — eliminates shared sender risk", "Shared sender behavior degrades your inbox rate"],
+    ["DMARC at p=reject", "High — signals legitimate sender to inbox providers", "Treated as unenforced authentication"],
+    ["Real-account warmup network", "Medium-High — builds authentic reputation", "Mechanical warmup detected, weak reputation"],
+    ["Automated 6-hour health checks", "Medium — catches degradation before it's severe", "Prolonged periods of low placement before detection"],
+    ["Blacklist monitoring", "Medium — instant listing detection", "Days of blacklisted sending before awareness"],
+    ["Per-domain DKIM rotation", "Medium — maintains key hygiene", "Aging keys become security and deliverability risk"],
+    ["Mailbox volume enforcement", "Medium — prevents over-sending reputation damage", "One campaign spike can damage entire domain"]
+  ]}
+/>
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Inbox placement rate (not delivery rate) is the metric that matters — verify any claimed deliverability with GlockApps testing
+- The 7 factors that drive inbox placement: authentication completeness, IP reputation, domain reputation, warmup quality, volume discipline, content quality, and blacklist status
+- DMARC must be at `p=quarantine` or `p=reject` to signal authentic sender status — `p=none` is monitoring only
+- Test any infrastructure service with GlockApps before committing — benchmark is 80%+ inbox rate post-warmup
+- Ask for specific IP-to-mailbox ratios — "dedicated infrastructure" without specifics may mean 50 mailboxes per IP
+
+For comparing infrastructure providers on all dimensions, see [Cold Email Infrastructure Vendor Evaluation: 10 Questions to Ask Before You Buy](/blog/cold-email-infrastructure-vendor-evaluation). For setting up monitoring, see [How to Monitor and Optimize Cold Email Infrastructure Performance](/blog/monitor-optimize-cold-email-infrastructure).
+
+<ConversionCta
+  hook="coldBirds is built for inbox placement: 1 dedicated IP per 3 mailboxes, real-account warmup networks, 6-hour health monitoring, and DMARC enforcement from day one."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

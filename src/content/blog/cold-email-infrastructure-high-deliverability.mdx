@@ -1,0 +1,210 @@
+# Compare Cold Email Sending Infrastructure for High Deliverability (2026)
+
+Two cold email teams. Same list. Same copy. Same sequencer.
+
+Team A gets 3.2% reply rates. Team B gets 0.7%.
+
+The difference is almost always infrastructure: how they've built their sending setup, what isolation model they're using, and whether their domains have clean or degraded reputation.
+
+Here's how to evaluate and compare infrastructure specifically for deliverability outcomes — not just marketing claims.
+
+---
+
+<h2 id="deliverability-vs-delivery">Deliverability vs. Delivery Rate: The Metric That Matters</h2>
+
+Almost every email sending service advertises "99% delivery rate." This number is nearly meaningless for cold email.
+
+**Delivery rate** = emails accepted by the receiving server / total emails sent
+**Inbox placement rate** = emails that land in the primary inbox / total emails delivered
+
+An email can have 99% delivery rate and 40% inbox placement rate — 59% of your "delivered" emails went directly to spam.
+
+For cold email, the only metric that matters is inbox placement rate. Anything under 75% means your infrastructure needs attention. Top-performing infrastructure achieves 85–95% inbox placement consistently.
+
+<StatCard value="40–60%" label="inbox placement rate on poorly maintained cold email infrastructure. Top-performing setups achieve 85-95% consistently." />
+
+---
+
+<h2 id="what-drives-inbox-placement">What Actually Drives Inbox Placement</h2>
+
+Before comparing infrastructure options, understand the hierarchy of inbox placement factors:
+
+**Tier 1 (highest impact):**
+1. Send from authentic individual mailboxes (not marketing email tools)
+2. Complete DMARC enforcement (`p=reject` — not just `p=none`)
+3. Per-mailbox IP isolation (no shared IPs with other senders)
+
+**Tier 2 (significant impact):**
+4. Domain reputation (Google Postmaster history)
+5. IP reputation (SNDS + Spamhaus + SURBL)
+6. Warmup completeness and quality
+7. Daily volume restraint (40–50/mailbox max)
+
+**Tier 3 (moderate impact):**
+8. Email content quality (spam filter scoring)
+9. List quality (bounce rate, engagement quality)
+10. Sending time patterns (business hours)
+
+Most comparisons focus on Tier 3. Tier 1 determines 70% of the outcome.
+
+---
+
+<h2 id="infrastructure-types-compared">Infrastructure Types Compared by Deliverability**</h2>
+
+<ComparisonTable
+  headers={["Infrastructure Type", "IP Model", "Expected Inbox Rate", "Best For"]}
+  rows={[
+    ["Marketing ESP (Mailchimp, SendGrid)", "Shared bulk IP pools", "0–30% (cold email filtered)", "Opt-in list marketing only"],
+    ["Generic SMTP relay (Sendgrid API, Amazon SES)", "Shared transactional IPs", "30–60% (partial filtering)", "Transactional email, not cold"],
+    ["DIY Google Workspace, shared warmup", "Google business IPs, shared warmup pool", "55–75%", "Solo operators, small scale"],
+    ["Google Workspace + dedicated IP, quality warmup", "Dedicated IP per domain", "70–85%", "Growing agencies, SDR teams"],
+    ["Fully isolated platform (1:1:1:3 model)", "Dedicated IP per 3 mailboxes, isolated warmup", "85–95%", "Professional cold email at any scale"]
+  ]}
+/>
+
+The table's key message: infrastructure architecture determines your inbox placement ceiling. You can't write your way to 90% inbox placement from 50% through better subject lines.
+
+---
+
+<h2 id="google-workspace-deliverability">Google Workspace: Deliverability Analysis</h2>
+
+Google Workspace is the most common mailbox provider for cold email for good reason: Google-hosted email has excellent baseline reputation across all inbox providers.
+
+**Deliverability strengths:**
+- Best inbox placement for Gmail recipients (70%+ of B2B email)
+- Business email infrastructure treated with high trust by most spam filters
+- DKIM configuration via Google Admin (simple interface)
+- DMARC support native
+- Google Postmaster Tools gives you direct reputation monitoring
+
+**Deliverability risks:**
+- Consumer-use patterns (Gmail is Google's consumer product) mean Google is vigilant about abuse from Google-hosted accounts
+- Google can and does suspend accounts for policy violations — account suspension affects all mailboxes on that Workspace
+- Shared sending IP pools at the Google level (mitigated with proper account structure and isolation)
+
+**How to maximize Google Workspace deliverability:**
+1. Use Business Starter ($6/mailbox) — not consumer Gmail
+2. Enable DKIM 2048-bit (Google Admin → Authenticate Email)
+3. Configure DMARC at `p=quarantine` or `p=reject`
+4. Stay under 40–50 emails/day per mailbox
+5. Enable Google Postmaster domain monitoring
+
+---
+
+<h2 id="microsoft-365-deliverability">Microsoft 365: Deliverability Analysis</h2>
+
+Microsoft 365 provides distinct deliverability advantages for enterprise B2B outreach:
+
+**Deliverability strengths:**
+- High trust for Outlook/Exchange recipients (68% of Fortune 500)
+- Microsoft's SNDS reputation database provides comparable monitoring to Google Postmaster
+- Exchange Online Protection treats Microsoft-originating email with elevated native trust
+- Resilience if Google-related filtering increases
+
+**Deliverability risks:**
+- Setup complexity: DKIM activation in M365 Admin Center has more steps than Google
+- Default send limits (10,000/day) invite policy — sequencer limits must be set manually
+- Microsoft Defender for Office 365 can aggressively filter outbound from new accounts
+
+**How to maximize Microsoft 365 deliverability:**
+1. Enable and verify DKIM in M365 Admin Center (defaults to 1024-bit — upgrade to 2048-bit)
+2. Configure SPF: `v=spf1 include:spf.protection.outlook.com ~all`
+3. DMARC at `p=quarantine` or `p=reject`
+4. Register IPs in Microsoft SNDS for monitoring
+
+---
+
+<h2 id="isolation-model-comparison">Isolation Model Deliverability Comparison</h2>
+
+The IP isolation model is the biggest differentiator between basic and high-performing infrastructure.
+
+**Shared IP model (most basic):**
+If your mailboxes share an IP with 50–200 other mailboxes from other companies, those companies' sending behavior affects your deliverability. One bad actor using your shared IP's IP pool can:
+- Trigger IP blacklisting affecting all mailboxes on that IP
+- Raise IP-level spam rates at Google/Microsoft
+- Cause inbox placement degradation for perfectly clean senders on that IP
+
+**Dedicated IP model (standard):**
+Each domain or set of mailboxes gets a dedicated IP. Your IP reputation is determined solely by your own sending behavior. No cross-contamination from other senders.
+
+Deliverability improvement over shared: typically 15–25% inbox placement improvement.
+
+**Per-mailbox isolation (best in class):**
+The 1:1:1:3 model (1 workspace + 1 domain + 1 IP per 3 mailboxes) provides the tightest blast-radius containment:
+- One IP handles maximum 3 mailboxes
+- Blast radius of any IP issue = maximum 3 mailboxes
+- Warmup pools are per-mailbox (authentic, isolated reputation building)
+
+Deliverability improvement over shared: typically 25–40% inbox placement improvement.
+
+---
+
+<h2 id="warmup-quality-deliverability">Warmup Network Quality: Underrated Deliverability Factor</h2>
+
+Warmup builds domain and IP reputation through simulated legitimate email activity. But warmup quality varies enormously across tools and platforms.
+
+**High-quality warmup (best deliverability):**
+- Network composed of real Google Workspace and Microsoft 365 business accounts
+- Organic engagement patterns (varied open times, natural reply behavior)
+- Large network (50,000+ accounts) for signal diversity
+- Business-like email content (not lorem ipsum)
+
+**Low-quality warmup (deliverability risk):**
+- SMTP farms and recycled accounts
+- Mechanical engagement patterns Google can detect
+- Small networks (under 10,000 accounts) with high repetition
+- Content that doesn't resemble real business correspondence
+
+The practical test: after 28 days of warmup, run a GlockApps inbox placement test. High-quality warmup networks should achieve 80%+ inbox placement. Low-quality networks often produce 50–65% even after full warmup.
+
+---
+
+<h2 id="evaluation-criteria">How to Evaluate Infrastructure for Deliverability: Checklist</h2>
+
+Use this checklist when comparing infrastructure options:
+
+**Authentication standards:**
+- [ ] DKIM key length: 2048-bit (not 1024-bit)
+- [ ] DMARC policy: can it enforce `p=reject`?
+- [ ] SPF syntax verification included?
+- [ ] BIMI support for brand logo in inbox?
+
+**IP isolation:**
+- [ ] Dedicated IPs per domain or mailbox?
+- [ ] How many mailboxes per dedicated IP?
+- [ ] Client-to-client IP isolation?
+- [ ] IP reputation monitoring included?
+
+**Warmup quality:**
+- [ ] Real Google Workspace/Microsoft 365 accounts in warmup network?
+- [ ] Network size disclosed?
+- [ ] Inbox placement testing post-warmup available?
+
+**Monitoring:**
+- [ ] Domain reputation tracking (Google Postmaster integration)?
+- [ ] Blacklist monitoring automated?
+- [ ] How frequently are health checks run (hours, not days)?
+- [ ] Automated alerts on degradation?
+
+**Historical performance:**
+- [ ] Can vendor provide inbox placement rate data for their platform?
+- [ ] Customer reviews mentioning deliverability outcomes?
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Compare inbox placement rate (not delivery rate) — delivery rate is nearly meaningless for cold email
+- Per-mailbox IP isolation (1:1:1:3 model) provides 25–40% better inbox placement than shared IP infrastructure
+- Marketing ESPs (Mailchimp, SendGrid) are not appropriate for cold email — they'll achieve 0–30% inbox placement for cold outreach
+- Run a dedicated Google Workspace + Microsoft 365 mix optimized for your prospect's inbox providers
+- Warmup network quality is a significant factor — real account networks outperform SMTP farms measurably
+- Evaluate infrastructure using authentication standards, IP isolation model, warmup network quality, and monitoring capabilities
+
+See [Cold Email Infrastructure Trends: What's Actually Working in 2026](/blog/cold-email-infrastructure-trends-2026) for the current state of deliverability best practices. For vendor evaluation, read [Cold Email Infrastructure Vendor Evaluation: 10 Questions to Ask Before You Buy](/blog/cold-email-infrastructure-vendor-evaluation).
+
+<ConversionCta
+  hook="High deliverability requires the right infrastructure: coldBirds delivers 1:1:1:3 IP isolation, real-account warmup networks, and automated health monitoring that maintains 85–95% inbox placement."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

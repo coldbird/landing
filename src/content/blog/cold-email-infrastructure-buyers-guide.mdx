@@ -1,0 +1,210 @@
+# Cold Email Infrastructure Buyer's Guide: What to Buy and What to Skip
+
+The cold email infrastructure market has more options than ever — and more ways to overpay for the wrong thing. This buyer's guide cuts through the noise with a practical decision framework: what you actually need, what's wasteful, and what to evaluate at different scales.
+
+---
+
+<h2 id="who-this-is-for">Who This Guide Is For</h2>
+
+This guide serves four types of buyers at different stages:
+
+- **Agencies** starting or scaling (5–200 clients, 50–2,000 mailboxes)
+- **Enterprise SDR teams** building or upgrading infrastructure (10–200 mailboxes)
+- **Solo operators** and freelancers (5–30 mailboxes)
+- **Technical teams** looking for programmatic control (100+ mailboxes, API-driven)
+
+Each segment has different "must have" vs. "nice to have" features. Buying enterprise-grade infrastructure when you have 15 mailboxes is waste. Using shared-pool infrastructure when you're managing 30 clients is malpractice.
+
+---
+
+<h2 id="minimum-viable-infrastructure">Minimum Viable Cold Email Infrastructure: What You Cannot Skip</h2>
+
+Regardless of scale, every cold email operation needs these components. These are not optional:
+
+<h3 id="dedicated-ips">1. Dedicated IP Addresses</h3>
+
+Shared IPs are the #1 cause of unexplained deliverability drops. When your emails stop performing for no apparent reason, shared IP contamination is the most likely culprit.
+
+You cannot build a sustainable cold email operation on shared IPs. Full stop.
+
+**Minimum requirement**: Your mailboxes must have dedicated IPs that are not shared with other customers. The ratio matters — 1 dedicated IP per 3 mailboxes is ideal; 1 per 10 is acceptable; shared pools with rotation are not acceptable.
+
+<h3 id="correct-dns">2. Correctly Configured DNS (SPF + DKIM + DMARC)</h3>
+
+Since Google and Yahoo's February 2024 mandate, DMARC is required for bulk senders. SPF and DKIM have been required in practice for years. Missing or misconfigured records result in:
+- Emails rejected outright
+- Emails filtered to spam
+- Domain reputation damage that takes months to recover
+
+**Minimum requirement**: SPF, DKIM, and DMARC on every sending domain — verified correct, not just present.
+
+<h3 id="proper-warmup">3. Proper Warmup Protocol</h3>
+
+New mailboxes send zero emails to strangers on day one. The warmup period (14–28 days) builds sending reputation gradually. Skipping warmup or compressing it below 14 days results in immediate inbox filtering.
+
+**Minimum requirement**: Every new mailbox completes 14–28 days of warmup before any campaign emails are sent.
+
+<h3 id="monitoring">4. Proactive Health Monitoring</h3>
+
+Deliverability degrades silently. By the time you notice reply rates dropping, the damage has been happening for days. Monitoring must be frequent enough to catch problems before they compound.
+
+**Minimum requirement**: Health checks at least daily — ideally every 6 hours — with automated suspension when inbox placement drops below threshold.
+
+<StatCard value="48 hrs" label="average time between a deliverability problem starting and an agency discovering it without automated monitoring — by then, domain reputation damage is often permanent." />
+
+---
+
+<h2 id="buying-by-scale">What to Buy at Each Scale</h2>
+
+<h3 id="solo-1-30">Scale: Solo Operator (5–30 mailboxes)</h3>
+
+**What you need:**
+- Self-service managed platform with auto-DNS configuration
+- Built-in warmup (you can't afford to maintain a separate warmup tool)
+- Simple dashboard — no DNS expertise required
+- 1 sequencer integration (Instantly or Smartlead)
+- Cost: $30–$150/month all-in
+
+**What you don't need:**
+- White-labeling (you're not reselling to clients)
+- Multi-client dashboard at this stage
+- API access (overkill)
+
+**Best approach**: A managed platform that auto-provisions everything. Your job is campaigns, not infrastructure. Look for platforms with step-by-step onboarding guides that don't assume DNS knowledge.
+
+<Callout type="info">
+If you're a solo operator who's been doing infrastructure manually, price your time honestly. Even 5 hours/week at $50/hour = $200/month. A platform at $97/month saves you money from day one.
+</Callout>
+
+<h3 id="small-agency-5-20">Scale: Small Agency (5–20 clients, 50–200 mailboxes)</h3>
+
+**What you need:**
+- Per-client isolation (separate domains, IPs per client)
+- Bulk provisioning (onboard a client in hours)
+- Per-client health dashboards
+- Fleet-level monitoring view
+- 2+ sequencer integrations
+- Cost: $200–$800/month
+
+**What you don't need:**
+- Enterprise SSO (not yet)
+- Custom SLA contracts (not yet)
+- White-labeling for clients (optional at this scale)
+
+**Best approach**: Full-stack managed platform with multi-client architecture. The time savings at 20 clients vs. manual management pays for the platform in week one.
+
+<h3 id="mid-agency-20-50">Scale: Mid-Size Agency (20–50 clients, 200–500 mailboxes)</h3>
+
+**What you need:**
+- True 1:1:1:3 IP isolation (blast radius control is critical at this scale)
+- Automated auto-suspend (health degradation affects too many clients to manage manually)
+- White-labeled client portal
+- Bulk warmup (adding 5 clients/month = 50+ new mailboxes to warm simultaneously)
+- Dedicated account support
+- Cost: $800–$2,500/month
+
+**What you don't need:**
+- Multiple geographic data centers (unless serving EU clients — then you do)
+
+**Warning at this scale**: If one client's infrastructure affects another client's deliverability, you lose both clients. IP isolation is not a nice-to-have at 200+ mailboxes — it is the reason you stay in business.
+
+<h3 id="enterprise-200">Scale: Enterprise SDR Team (100–200 mailboxes)</h3>
+
+**What you need:**
+- Team-level dashboards (per-rep health visibility)
+- CRM integration (Salesforce or HubSpot)
+- SOC 2 Type II documentation (IT security requirement)
+- GDPR DPA (if any EU prospects)
+- Enterprise billing (annual contract, procurement-friendly)
+- Cost: $500–$2,000/month
+
+**What you don't need:**
+- Multi-client isolation (it's all internal — but team isolation matters)
+- White-labeling
+
+**Critical for enterprise buying process**: IT security will ask for SOC 2 before approving any vendor. If the provider doesn't have it, the procurement process can take 6 months or fail entirely. Verify compliance documentation before initiating an enterprise trial.
+
+<h3 id="developer-api">Scale: Developer / API Consumer (100–1,000+ mailboxes)</h3>
+
+**What you need:**
+- Full REST API with authentication
+- Programmatic mailbox provisioning
+- Webhook support for health events
+- Idempotent operations (safe to retry)
+- API rate limit documentation
+- Cost: Consumption-based or high-tier plans
+
+**What you don't need:**
+- Manual dashboard (all operations happen via API)
+
+---
+
+<h2 id="total-cost-of-ownership">True Total Cost of Ownership</h2>
+
+The mistake most buyers make is comparing per-mailbox pricing in isolation. The full cost includes:
+
+<ComparisonTable
+  headers={["Cost Component", "DIY (100 mailboxes)", "Managed Platform (100 mailboxes)"]}
+  rows={[
+    ["Mailbox licensing (GWS/M365)", "$840/month", "Included"],
+    ["Domain registration (10 domains)", "$10/month", "Included"],
+    ["DNS management time", "$300/month (2 hrs @ $150/hr)", "Included (automated)"],
+    ["Warmup tool", "$150–$200/month", "Included"],
+    ["Monitoring tool", "$100–$200/month", "Included (auto-suspend)"],
+    ["Infrastructure management time", "$2,250/month (15 hrs @ $150/hr)", "$150/month (1 hr)"],
+    ["Support / troubleshooting", "$300–$600/month", "Included (dedicated VA)"],
+    ["Total monthly", "$3,950–$4,400", "$500–$1,200"],
+  ]}
+/>
+
+**The math is clear**: at 100 mailboxes, DIY costs 3–4x more than a managed platform when time is properly valued.
+
+---
+
+<h2 id="questions-before-buying">10 Questions to Ask Before You Buy</h2>
+
+1. **IP isolation**: How many mailboxes share each IP address?
+2. **Monitoring**: How often are mailboxes checked, and what triggers auto-suspension?
+3. **DNS**: Is SPF/DKIM/DMARC configured automatically or manually?
+4. **Warmup**: Is it included? Does it use an isolated network (not shared across customers)?
+5. **Provisioning speed**: How long to onboard a new client from zero to sending?
+6. **Sequencer support**: Which sequencers integrate natively? Can I use multiple?
+7. **Compliance**: Do you have SOC 2 Type II? A GDPR DPA?
+8. **Exit**: Do I own the domains? Can I migrate my infrastructure if I leave?
+9. **All-in pricing**: What is the total monthly cost for [X] mailboxes, including everything?
+10. **VA/Support**: Is human support included? What's the response time SLA?
+
+---
+
+<h2 id="red-flags-checklist">Buyer Red Flags Checklist</h2>
+
+Before signing, check for these signals that the provider is not what they claim:
+
+- [ ] Cannot explain IP isolation in specific terms (mailboxes per IP)
+- [ ] Monitoring requires manual checks or a support ticket to act on problems
+- [ ] DNS setup requires manual record entry per domain
+- [ ] Warmup network is shared across all customers
+- [ ] No SOC 2 report available
+- [ ] No GDPR DPA template
+- [ ] Only one sequencer integration
+- [ ] Domains registered in the provider's name
+- [ ] No auto-suspend capability
+- [ ] Vague SLA or no uptime guarantee
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- The minimum viable infrastructure requires dedicated IPs, correct DNS (SPF+DKIM+DMARC), proper warmup, and proactive monitoring
+- Buying decisions should be calibrated to actual scale — solo operators need simplicity, agencies need isolation, enterprises need compliance
+- Total cost of ownership at 100 mailboxes makes DIY 3–4x more expensive than a managed platform
+- IP isolation model and monitoring auto-suspend are the two highest-weight criteria in any provider evaluation
+- Ask all 10 evaluation questions before signing; missing answers on compliance or monitoring are deal-breakers
+
+For the full ranked review, see [Best Cold Email Infrastructure in 2026](/blog/best-cold-email-infrastructure). For step-by-step setup, see [How to Set Up a Scalable Cold Email Infrastructure](/blog/scalable-cold-email-infrastructure-setup).
+
+<ConversionCta
+  hook="Stop overpaying for the wrong infrastructure. coldBirds gives you per-mailbox isolation, auto DNS, 6-hour monitoring, and a dedicated VA — for less than manual DIY."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

@@ -1,0 +1,211 @@
+# Cold Email Infrastructure Compliance Tools for US Cold Outreach
+
+Cold email in the United States is legal. It's also regulated. Getting compliance wrong creates legal exposure, reputation problems with inbox providers, and — for agencies — potential liability from clients.
+
+Here's what CAN-SPAM requires, what tools handle compliance, and how to build compliance into your infrastructure from day one without turning your cold email into an undeliverable legal document.
+
+---
+
+<h2 id="can-spam-basics">CAN-SPAM: What It Actually Requires</h2>
+
+The CAN-SPAM Act (Controlling the Assault of Non-Solicited Pornography And Marketing, 2003) governs commercial email sent to US recipients. Unlike spam laws in Canada (CASL) and the EU (GDPR), CAN-SPAM is opt-out based — you can email people without prior consent, but you must follow specific rules.
+
+**The 7 CAN-SPAM requirements for cold email:**
+
+1. **No false or misleading header information**: Your From:, To:, and Reply-to: fields must accurately identify you
+2. **No deceptive subject lines**: Subject line must reflect the content of the email
+3. **Identify the email as an advertisement**: Must clearly identify as a promotional communication (note: this is less strictly enforced for B2B transactional-style outreach, but include "commercial advertisement" disclosure when uncertain)
+4. **Include your physical address**: Your business's current street address, PO Box, or registered agent address must appear in every email
+5. **Tell recipients how to opt out**: Every email must include a clear, conspicuous description of how to stop receiving future emails
+6. **Honor opt-out requests promptly**: Opt-out requests must be processed within 10 business days; you cannot charge a fee or require identifying information beyond email address to opt out
+7. **Monitor what others do on your behalf**: If you hire an email service provider, both you and the provider are legally responsible for CAN-SPAM compliance
+
+**Penalty**: Up to $51,744 per violation (each non-compliant email is a separate violation). Criminal penalties possible for knowing violations.
+
+<Callout type="warning">
+CAN-SPAM applies to commercial messages regardless of whether you're targeting B2B or B2C recipients. "B2B cold email is not regulated" is a myth — CAN-SPAM's commercial message definition includes business-to-business promotional communication.
+</Callout>
+
+---
+
+<h2 id="compliance-gaps">The 5 Most Common Compliance Gaps in US Cold Email</h2>
+
+<h3 id="gap-1">Gap 1: Missing physical address</h3>
+
+Simple to fix, frequently forgotten. Every email in your cold sequence must include a valid US postal address.
+
+**Acceptable formats:**
+- Full street address: `123 Main St, Suite 100, San Francisco, CA 94102`
+- PO Box: Must be current and in use
+- Private mailbox (PMB): USPS-registered private mailbox services qualify
+
+**Sequences have multiple touch points** — verify the setting is applied to ALL emails in a sequence, not just the first. Sequencers like Instantly and Smartlead support global footer templates that apply to every email in every sequence.
+
+<h3 id="gap-2">Gap 2: Opt-out mechanism that's difficult to use</h3>
+
+CAN-SPAM requires the opt-out mechanism be "clear and conspicuous." This means:
+- Easy to identify in the email (not buried in 8pt font)
+- Works without requiring login, purchase, or excessive information
+- One-click to express opt-out preference (sending a reply to opt-out is acceptable)
+
+**What doesn't comply:** A tiny "unsubscribe" link at the bottom next to 6 other links in grey text on white background technically meets the standard, but generates spam complaints from users who can't find it easily — which damages deliverability more than the legal risk.
+
+**What does comply:** Clear unsubscribe text link in the footer. "No longer interested? [Unsubscribe here]" in normal readable font.
+
+<h3 id="gap-3">Gap 3: Opt-out requests not processed in 10 days**</h3>
+
+Manual opt-out management is the most common compliance failure. With automated sequencer integrations, opt-outs should remove contacts within seconds. Without automation, they might be processed in days or weeks.
+
+Required: automated opt-out processing via sequencer + CRM suppression list.
+
+<h3 id="gap-4">Gap 4: Re-emailing opted-out contacts</h3>
+
+This happens when:
+- Opt-out processed in sequencer A, but contact is later added to sequencer B campaign
+- Opt-out in campaign 1, added to campaign 2 from a different list
+- Team member doesn't check suppression list before uploading new campaign list
+
+Required: universal suppression list checked against every list upload, across all sequencers.
+
+<h3 id="gap-5">Gap 5: Misleading from-name or subject line</h3>
+
+While cold email creative techniques are common (curiosity subject lines, referral-style from-names), CAN-SPAM prohibits actual deception:
+
+**Prohibited**: From: "John from CEO" when John is not actually from the CEO
+**Prohibited**: Subject: "Re: Your inquiry" when there was no prior inquiry
+
+**Allowed**: Creative subject lines, personalization, follow-up styles — as long as they're not factually false claims about prior relationship
+
+---
+
+<h2 id="gdpr-crossover">Where GDPR Matters for US Cold Outreach</h2>
+
+If you're sending cold email from the US to recipients in the European Union, GDPR applies. This affects US companies more than is commonly understood.
+
+**Who GDPR covers for cold email:**
+- EU/EEA-based recipients, regardless of your physical location
+- Companies that process EU citizen data as part of their business operations
+
+**GDPR cold email standard (much stricter than CAN-SPAM):**
+- GDPR is opt-in based, not opt-out — you need a legal basis for processing before contacting
+- For cold email: "legitimate interest" is the most commonly cited basis (you have a genuine business reason to contact this person that doesn't override their privacy rights)
+- Must document legitimate interest analysis per campaign
+- Right to erasure: verified erasure requests must be honored promptly
+
+**Practical guidance for US-based cold email to EU prospects:**
+1. Document your legitimate interest rationale: Why does this specific prospect have a reasonable expectation that a company like yours might contact them?
+2. Include your company address and contact information
+3. Make opt-out simple and process it immediately
+4. Maintain records that allow you to demonstrate compliance (dates, bases for processing)
+
+---
+
+<h2 id="compliance-tools">Compliance Tools and Infrastructure Components</h2>
+
+<h3 id="unsubscribe-tools">Unsubscribe Mechanism Tools</h3>
+
+Most sequencers include built-in unsubscribe management:
+
+| Sequencer | Unsubscribe features |
+|---|---|
+| Instantly | Global unsubscribe list, one-click from email, automatic sequence pause |
+| Smartlead | Unsubscribe list per workspace or global, one-click link |
+| PlusVibe | Automatic unsubscribe tracking, global suppression |
+
+**Infrastructure requirement**: Ensure your unsubscribe list is exportable and can be cross-referenced against all other sequencers you use.
+
+<h3 id="suppression-management">Suppression List Management Tools</h3>
+
+For multi-sequencer operations, a unified suppression list is a compliance necessity:
+
+| Tool | Function |
+|---|---|
+| CRM do-not-contact list | Master suppression database; check before every campaign upload |
+| Instantly "Global Unsubscriber" | Cross-campaign suppression within Instantly |
+| Smartlead workspace suppression | Cross-campaign suppression within Smartlead workspace |
+| Zapier/Make automation | Sync opt-outs from sequencer to CRM suppression list automatically |
+
+**Best practice**: CRM is single source of truth. All opt-outs flow there. Every new list upload is checked against it.
+
+<h3 id="footer-templates">Email Footer Templates for Compliance</h3>
+
+Every sequence needs a compliant footer. Configure this as a global template in your sequencer (applies to every email automatically):
+
+```
+--
+[Your Name] | [Company Name]
+[Your Street Address], [City], [State] [ZIP]
+Not interested? [Unsubscribe in one click]
+```
+
+This covers:
+- Physical address requirement (CAN-SPAM)
+- Opt-out mechanism (CAN-SPAM)
+- Sender identification (CAN-SPAM)
+
+For EU prospects, add: "I'm contacting you based on legitimate interest in [relevant reason]. You can opt out at any time."
+
+<h3 id="dmarc-compliance">DMARC and Authentication as Compliance Signals</h3>
+
+DMARC authentication isn't just a deliverability feature — it's increasingly an indicator of compliance:
+
+- `p=none`: Monitoring only — inbox providers see you're not enforcing authentication
+- `p=quarantine` or `p=reject`: Active enforcement — signals legitimate, non-spoofed sender
+
+For enterprise prospects and clients with compliance requirements, DMARC at `p=reject` is increasingly table-stakes. It demonstrates that you've built infrastructure that can't be easily spoofed.
+
+---
+
+<h2 id="b2b-compliance-documentation">Compliance Documentation for B2B Cold Email Programs</h2>
+
+For agencies running cold email on behalf of clients, or for enterprise sales teams running formal outbound programs, compliance documentation protects both you and your clients:
+
+**Documentation to maintain:**
+
+1. **Campaign-level CAN-SPAM checklist**: Date, campaign name, physical address included (T/F), unsubscribe mechanism present (T/F), from-name accuracy verified (T/F)
+
+2. **Opt-out log**: Date of opt-out, contact email, campaign, processing confirmation timestamp
+
+3. **Suppression list export**: Exportable record of all opted-out contacts with dates
+
+4. **Data retention policy**: How long you retain prospect data, when you purge it
+
+5. **Vendor DPAs**: Data Processing Agreements from all SaaS vendors that process personal data (sequencer, infrastructure platform, CRM)
+
+**For EU prospects**: Add legitimate interest analysis documentation per campaign segment.
+
+---
+
+<h2 id="agency-compliance">Compliance for Cold Email Agencies</h2>
+
+Agencies face additional compliance considerations because they're acting on behalf of clients:
+
+Per CAN-SPAM: "If a third party is sending on your behalf, both parties are responsible for CAN-SPAM compliance." This means inadequate client compliance flows through to liability for the agency.
+
+**Agency compliance best practices:**
+- Include compliance requirements in client service agreements
+- Verify client physical address included in all campaigns
+- Maintain separate suppression lists per client (don't merge client opt-out lists)
+- Document that opt-out processing meets the 10-day requirement
+- Provide clients with compliance reports on request
+
+**For EU work**: Ensure clients have appropriate GDPR documentation. Agencies processing EU personal data on behalf of clients should have DPAs with those clients.
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- CAN-SPAM allows cold email with consent; it requires physical address, opt-out mechanism, accurate header information, and prompt opt-out processing
+- The most common compliance failure: re-emailing opted-out contacts due to fragmented suppression lists
+- GDPR applies to US cold email sent to EU recipients — legitimate interest basis required
+- Build compliance infrastructure from day one: compliant footer template (global), automated opt-out suppression, CRM as single source of truth for do-not-contact
+- Agencies are jointly liable for CAN-SPAM compliance with their clients — include compliance terms in service agreements
+- DMARC at `p=reject` is an authentication compliance signal that enterprise clients increasingly expect
+
+For data integration that supports compliance workflows, see [How to Integrate CRM with Cold Email Infrastructure for Automated Workflows](/blog/crm-cold-email-infrastructure-integration). For EU-specific compliance, evaluate whether your infrastructure needs data residency options.
+
+<ConversionCta
+  hook="coldBirds infrastructure supports compliance from day one: automated opt-out propagation, suppression management, DMARC enforcement, and SOC2 documentation available for enterprise requirements."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

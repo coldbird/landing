@@ -1,0 +1,201 @@
+# Email Warmup for Cold Email: The Complete Guide
+
+You provisioned your mailboxes. You connected your sequencer. You wrote your sequences. Now you're ready to send — but your mailboxes need 14–28 days of warmup first.
+
+Warmup is the most commonly skipped step in cold email infrastructure setup, and the most commonly regretted one. Skipping it doesn't save time. It costs you months of reputation damage and a full re-provisioning of your infrastructure.
+
+This guide explains exactly how email warmup works, the correct schedule, and how to know when your mailboxes are ready for production.
+
+---
+
+<h2 id="what-is-warmup">What Is Email Warmup and Why Does It Matter?</h2>
+
+Email warmup is the process of gradually increasing a new mailbox's sending volume over 14–28 days, while generating positive engagement signals (opens, replies) that build sender reputation with inbox providers.
+
+When a brand-new mailbox sends 100 cold emails on day one, inbox providers see:
+- A mailbox with zero sending history
+- No established reputation
+- Sudden high volume
+- Zero engagement signals (no previous replies or opens from this address)
+
+This pattern matches exactly how spammers behave. Gmail, Outlook, and Yahoo treat it accordingly — spam folder or outright rejection.
+
+When a warmed mailbox sends 100 cold emails on day 30, inbox providers see:
+- 30 days of sending history
+- Established reputation built on positive engagement
+- Gradual volume increase consistent with organic growth
+- Open and reply history from the warmup period
+
+The message looks legitimate because the sending history says it is.
+
+<StatCard value="14–28 days" label="required warmup period before a new mailbox can handle production cold email volume. Skipping this step results in immediate inbox filtering." />
+
+---
+
+<h2 id="how-warmup-works">How Email Warmup Works Technically</h2>
+
+Email warmup works by sending emails between accounts in a warmup network — a pool of real email accounts that exchange emails with each other to build engagement signals.
+
+**The warmup cycle:**
+1. Your new mailbox sends a warmup email to another mailbox in the network ("Hey, I noticed we're both interested in B2B sales...")
+2. That mailbox receives it — and if it landed in spam, it's moved to inbox and marked "not spam"
+3. That mailbox replies to your warmup email
+4. The reply arrives in your mailbox's inbox and generates an "open and reply" signal
+5. Repeat this 10–30 times per day, gradually increasing volume
+
+Over 14–28 days, this process builds:
+- **Positive sending history** — you've sent legitimate email that received replies
+- **Positive reputation signals** — your emails were moved from spam to inbox when they arrived there
+- **Engagement ratios** — your open and reply rates are healthy
+- **Domain/IP age** — the mailbox and its IP have accumulated reputation
+
+---
+
+<h2 id="warmup-schedule">The Recommended Warmup Schedule (2026)</h2>
+
+This schedule is calibrated for B2B cold email. Start slower if targeting enterprise inbox providers (Microsoft 365, Google Workspace corporate accounts).
+
+| Day Range | Total Emails/Day | Warmup % | Cold Send % | Volume Notes |
+|---|---|---|---|---|
+| 1–3 | 5–8 | 100% | 0% | Pure warmup only; no cold sends |
+| 4–7 | 8–12 | 90% | 10% | Start 1–2 test cold sends |
+| 8–10 | 12–18 | 80% | 20% | Cautious cold sending |
+| 11–14 | 18–25 | 60% | 40% | Growing cold send portion |
+| 15–18 | 25–33 | 50% | 50% | Equal warmup and cold |
+| 19–21 | 33–40 | 30% | 70% | Cold sending dominant |
+| 22–28 | 40–50 | 10% | 90% | Near-production volume |
+| 28+ | 40–50 | Ongoing | 90%+ | Never fully stop warmup |
+
+<Callout type="warning">
+Never stop warmup entirely. Maintain 5–10 warmup emails/day on every active mailbox indefinitely. Warmup isn't a phase — it's an ongoing reputation maintenance process. Mailboxes that stop warmup and continue sending eventually degrade.
+</Callout>
+
+---
+
+<h2 id="warmup-network-quality">Warmup Network Quality: The Factor Most People Ignore</h2>
+
+Not all warmup networks are equivalent. The quality of the warmup network determines the quality of the reputation signals you build.
+
+**Low-quality warmup networks (avoid):**
+- Consumer Gmail accounts exclusively — builds Gmail personal reputation, not B2B work-email reputation
+- Pools shared across all provider customers — one customer's spam complaints affect your warmup
+- Bots or scripted exchanges — inbox providers detect non-human engagement patterns; these signals are weighted less or ignored
+- Networks with too few accounts — repetitive exchanges between the same small set of accounts look unnatural
+
+**High-quality warmup networks:**
+- Real business email accounts (Google Workspace + Microsoft 365 mix)
+- Network large enough that no single pair of accounts exchanges emails too frequently
+- Isolated per customer — other customers' spam issues don't contaminate your warmup
+- Industry-diverse — warmup emails that don't look suspiciously similar to each other
+
+**Practical impact**: A warmup on a low-quality network may show green metrics but achieve poor inbox placement in real campaigns. Always test with a seed list after warmup before launching campaigns.
+
+---
+
+<h2 id="types-of-warmup">Types of Warmup: Manual, Tool-Assisted, and Platform Warmup</h2>
+
+<ComparisonTable
+  headers={["Type", "How It Works", "Effort Required", "Quality", "Best For"]}
+  rows={[
+    ["Manual warmup", "You email friends and contacts to generate replies", "Very high — 1–2 hours/mailbox/day", "High (real engagement)", "1–2 mailboxes maximum"],
+    ["Dedicated warmup tools", "Connect your mailbox to a warmup service (Lemwarm, Warmup Inbox, Mailwarm)", "Low setup, ongoing monitoring", "Medium–high (depends on network quality)", "5–50 mailboxes"],
+    ["Sequencer built-in warmup", "Warmup built into Instantly, Smartlead — uses their customer network", "Very low — toggle on", "Medium (large shared network)", "Solo operators, small teams"],
+    ["Platform bulk warmup", "Managed infrastructure platform warms all mailboxes simultaneously on provisioning", "Zero — fully automated", "High (isolated, B2B-focused)", "Agencies, 50+ mailboxes"],
+  ]}
+/>
+
+**Bulk warmup** is the only approach that scales for agencies. If you're onboarding a new client with 15 mailboxes, warming them individually means 3 batches over 6 weeks. Bulk warmup means all 15 warm up simultaneously — client is production-ready in 2–3 weeks.
+
+---
+
+<h2 id="warmup-for-agencies">Warmup Strategy for Agencies: Handling Multiple Clients</h2>
+
+Agencies have unique warmup challenges:
+
+**Challenge 1: Volume of new mailboxes per month**
+At 5 new clients/month × 12 mailboxes/client = 60 new mailboxes needing warmup monthly. Sequential warmup is not viable.
+
+**Solution**: Bulk warmup — all mailboxes for a new client start warmup simultaneously. Use a platform that applies warmup automatically on provisioning.
+
+**Challenge 2: Client isolation in warmup networks**
+If all your clients' mailboxes share a warmup network, spam complaints from one client's warmup emails affect all clients' warmup reputation.
+
+**Solution**: Isolated warmup networks per client, or platform-level isolation that prevents cross-client contamination.
+
+**Challenge 3: Explaining warmup delays to clients**
+New clients expect to start sending immediately. The 2–3 week warmup delay is often met with frustration.
+
+**Solution**: Set expectations in the sales process. A quality-conscious agency uses this as a differentiator: "We warm up properly, so your deliverability is solid from day one of campaigns — not degraded from rushing."
+
+---
+
+<h2 id="warmup-signals">How to Know When Your Mailbox Is Ready for Production</h2>
+
+Don't base readiness on the calendar only. Use these signal checks:
+
+**Required signals before production sending:**
+- [ ] Day 14+ of warmup completed
+- [ ] Inbox placement rate > 80% during warmup exchanges
+- [ ] Zero spam folder placements in the last 7 days of warmup
+- [ ] No blacklist entries on sending IP
+- [ ] Google Postmaster Tools shows domain reputation as Good or High (if available)
+- [ ] SPF, DKIM, DMARC all passing (verify via MXToolbox)
+- [ ] Warmup open rate > 50% (warmup emails are being engaged with)
+
+If any of these fail, do not move to production. Extend warmup by 7 days and re-evaluate.
+
+<ProTip>
+Run a seed list test before your first campaign: send to 50–100 known test email addresses across different providers (Gmail, Outlook, Yahoo). Check inbox vs. spam placement. If inbox placement is below 70% on the seed list, extend warmup or investigate authentication issues before campaigning.
+</ProTip>
+
+---
+
+<h2 id="re-warming">Re-Warming: When and How to Re-Warm Existing Mailboxes</h2>
+
+Mailboxes that haven't sent in 14+ days need re-warming before returning to production volume. Skipping re-warming is a common cause of "my campaigns used to work, now they don't."
+
+**Trigger events requiring re-warming:**
+- Mailbox paused for 2+ weeks
+- Mailbox volume reduced significantly for 4+ weeks
+- Domain changed or renewed (new domain reputation)
+- Spam complaint spike (mailbox needs reputation rehabilitation)
+- Google or Microsoft account flagged and reinstated
+
+**Re-warming schedule:**
+- If paused for 2–4 weeks: 7-day warmup ramp back to production volume
+- If paused for 4–8 weeks: 10-day warmup ramp
+- If paused for 8+ weeks: Full 14–21-day warmup cycle
+
+---
+
+<h2 id="warmup-common-mistakes">5 Common Warmup Mistakes That Cost Campaigns</h2>
+
+**Mistake 1: Stopping warmup once campaigns start** — Keep 5–10 warmup emails/day running on all active mailboxes permanently.
+
+**Mistake 2: Starting campaigns before warmup completes** — 60% → 70% is not "basically done." Run the full schedule.
+
+**Mistake 3: Sending from unwarmed mailboxes "just to test"** — A single cold email from a day-3 mailbox can establish negative reputation signals that take weeks to recover from.
+
+**Mistake 4: Using the same warmup network as your provider's other customers** — Shared warmup networks mean shared risk. Insist on isolated warmup networks.
+
+**Mistake 5: Not monitoring warmup progress** — If your warmup emails are landing in spam during the warmup period, that's a signal your DNS is misconfigured or your IP is already flagged. Review immediately.
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Email warmup builds sender reputation through graduated volume and positive engagement signals over 14–28 days
+- Never skip warmup — the cost of reputation damage from an un-warmed launch exceeds the 2–4 week delay every time
+- Maintain 5–10 warmup emails/day on every active mailbox permanently, even during production campaigns
+- Use bulk warmup for agencies — all mailboxes for a new client warm up simultaneously
+- Warmup network quality matters: isolated, B2B-focused networks with real business email accounts outperform shared consumer networks
+- Verify readiness before production: inbox placement > 80%, zero spam placements in last 7 days, all DNS passing
+- Re-warm any mailbox that's been paused for 14+ days before returning to production volume
+
+For DNS authentication setup (required before warmup begins), see [How to Configure SPF, DKIM & DMARC](/blog/configure-spf-dkim-cold-email). For the full deliverability improvement playbook, see [How to Improve Email Deliverability for Cold Email](/blog/improve-email-deliverability-cold-email).
+
+<ConversionCta
+  hook="coldBirds applies bulk warmup to all provisioned mailboxes simultaneously — no scheduling, no batching, no manual configuration. Your new client is in warmup within hours of onboarding."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

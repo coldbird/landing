@@ -67,6 +67,7 @@ export default async function BlogPostPage({
           source={source}
           components={components}
           options={{
+            blockJS: false,
             mdxOptions: {
               remarkPlugins: [remarkGfm],
               rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],

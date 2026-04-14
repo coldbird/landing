@@ -1,0 +1,235 @@
+# Cold Email Infrastructure Use Cases: Which Setup Is Right for You
+
+Cold email infrastructure isn't one-size-fits-all. A freelancer running 500 emails/month has completely different requirements than an agency managing 20 clients or an enterprise SDR team with 40 reps.
+
+The wrong infrastructure for your use case creates two types of problems: over-engineered (paying for features you'll never use) or under-built (your setup breaks as soon as you try to scale).
+
+Here's how to match infrastructure to your specific situation.
+
+---
+
+<h2 id="use-case-framework">The Use Case Framework</h2>
+
+Before choosing infrastructure, answer these three questions:
+
+1. **Scale**: How many emails per month, currently and in 12 months?
+2. **Structure**: Solo, in-house team, or agency managing multiple clients?
+3. **Compliance**: Which jurisdictions are your prospects in (US/EU/Canada)?
+
+The answers determine your infrastructure architecture, component choices, and platform selection.
+
+---
+
+<h2 id="use-case-1">Use Case 1: Solo Operator / Freelancer (200–2,000 emails/month)</h2>
+
+**Profile**: Individual running cold email for their own business or solo consulting practice. Budget-conscious. Low technical complexity tolerance.
+
+**Raj's situation**: 25 mailboxes across 5 domains, reaching UK and US SaaS founders. Needs everything to work without a team supporting him.
+
+**Infrastructure requirements:**
+- 3–5 sending domains (protect main business domain)
+- 6–12 mailboxes total across those domains
+- Google Workspace Starter accounts
+- SPF/DKIM/DMARC configured (step-by-step guides make this doable)
+- Warmup: included in sequencer (Instantly or Smartlead native warmup)
+- Monitoring: Google Postmaster Tools (free) + MXToolbox blacklist check weekly
+
+**Monthly budget target**: $80–200
+
+**Step-by-step setup:**
+1. Register 3 domains ($3/month amortized)
+2. Set up 2–3 Google Workspace Starter accounts per domain ($36/month for 6 mailboxes)
+3. Configure DNS via Google Admin Console
+4. Connect to Instantly ($37/month) — warmup included
+5. Set daily limit to 20 emails/mailbox, increase weekly during warmup
+6. Verify domains in Google Postmaster Tools
+
+**When to upgrade**: When managing 2+ external clients (client isolation becomes required), when spending more than 2 hours/week on infrastructure, or when mailbox count exceeds 25.
+
+---
+
+<h2 id="use-case-2">Use Case 2: In-House SDR Team (50–300 emails/rep/day)</h2>
+
+**Profile**: B2B company running cold outbound with dedicated SDR team. May have IT involvement. Needs team visibility and manager-level reporting. Probably using Salesforce or HubSpot.
+
+**Sarah's situation**: Director of Sales Development with 8 SDRs, each with 4–6 mailboxes. IT team needs security documentation. VP of Sales wants dashboard reporting.
+
+**Infrastructure requirements:**
+- Dedicated mailboxes per SDR (4–6 each) from their company domain + sending subdomains
+- Per-mailbox dedicated IPs (prevents one rep's spammy day from affecting team)
+- DMARC enforcement at `p=reject` (IT requirement)
+- CRM integration (Salesforce/HubSpot webhook sync for opt-outs)
+- Team dashboard (manager visibility without digging into sequencer)
+- Compliance: CAN-SPAM compliance built in, SOC2-certified vendor for IT approval
+- Suppression list management (opt-outs applied across all campaigns and reps)
+
+**Monthly budget target**: $150–400 for infrastructure + $200–500 for sequencer
+
+**Critical difference from solo use case**: Blast-radius isolation between reps. If SDR #3 hits a spam trap, it cannot affect SDRs #1, #2, and #4. This requires dedicated IP infrastructure.
+
+**Best tool combination:**
+- Infrastructure platform with per-rep workspace isolation
+- Sequencer with Salesforce integration (Outreach, Salesloft, or Instantly Teams)
+- Compliance documentation for IT security review
+
+**When to upgrade**: When scaling SDR team to 20+, when multiple geo/country compliance requirements emerge, or when IT requires SOC2 Type II or enterprise SLA.
+
+---
+
+<h2 id="use-case-3">Use Case 3: Cold Email Agency, Small (3–10 clients)</h2>
+
+**Profile**: Agency running cold email campaigns for 3–10 clients simultaneously. Revenue-focused. Onboarding clients regularly. Needs client isolation but can still run manually.
+
+**Mike's situation**: Agency with 8 clients averaging 40 mailboxes each = 320 total mailboxes. Clients are across B2B SaaS, professional services, and recruitment sectors.
+
+**Infrastructure requirements:**
+- Complete per-client isolation (domains, mailboxes, IPs, warmup pools)
+- Per-client reporting dashboard
+- Onboarding speed: new client from zero to sending in &lt;1 week
+- White-label reporting capability
+- 50 mailboxes per client average capacity
+
+**The small agency transition point**: At 5 clients, manual management starts breaking. SOPs help, but the infrastructure itself creates overhead.
+
+**Recommended approach:**
+- Infrastructure platform with per-client workspace model
+- Sequencer with multi-account management (Instantly Agency plan or Smartlead)
+- Dedicated VA or ops person for infrastructure management using platform dashboards
+
+**Monthly budget target**: $800–1,500 for infrastructure across all clients (includes domains, mailboxes, warmup, monitoring)
+
+**Key question to answer**: Can I onboard a new client in under 4 hours? If yes, you're scaling. If no, find the manual bottleneck and systematize or automate it.
+
+---
+
+<h2 id="use-case-4">Use Case 4: Cold Email Agency, Large (10–50+ clients)</h2>
+
+**Profile**: Agency managing 10–50+ clients. Deals in significant volume. Has multiple team members. Infrastructure management is a real business function.
+
+**Carlos's situation**: Mega-agency with 45 clients, 1,200+ total mailboxes. Has a dedicated infrastructure ops person. Clients expect platform-level reliability.
+
+**Infrastructure requirements:**
+- Automated provisioning (new client set up in minutes, not hours)
+- Bulk warmup (all new mailboxes warming simultaneously)
+- Automated 6-hour health monitoring with alert routing to ops team
+- Client portal capability (let clients see their own deliverability)
+- Multi-sequencer support (different clients may use different sequencer tools)
+- API access for custom reporting integrations
+- Flat-fee pricing at scale (per-mailbox pricing gets expensive fast)
+
+**Monthly budget target**: $4,000–12,000 (flat-rate platform pricing is critical at this scale)
+
+**Ops delegation strategy:**
+- Infrastructure ops person handles: day-to-day monitoring, domain renewals, new client provisioning, alert response
+- You handle: client-facing deliverability strategy, new platform evaluation, pricing negotiations
+
+<ProTip>
+At this scale, the infrastructure platform's customer support quality is a business continuity issue, not just a nice-to-have. Test support response time before committing to a platform: submit a test ticket and measure response time. Anything over 4 hours business hours is a red flag for a 1,200-mailbox operation.
+</ProTip>
+
+---
+
+<h2 id="use-case-5">Use Case 5: Enterprise Sales Team (100+ Mailboxes, IT-Managed)</h2>
+
+**Profile**: Enterprise company with large SDR org. IT security team involved. Compliance requirements significant. Vendor evaluation process formal.
+
+**Marcus's situation**: Enterprise agency running a team of 40 reps across 6 accounts. IT security requires SOC2 documentation. CFO wants ROI reporting.
+
+**Infrastructure requirements:**
+- SOC2 Type II certification from all vendors
+- Data Processing Agreements (GDPR, CCPA)
+- SSO/SAML integration for access management
+- Audit logging for compliance
+- Enterprise SLA (99.9%+ uptime commitment)
+- Dedicated customer success manager
+- Multi-region considerations (US + EU data handling)
+
+**Vendor evaluation checklist for enterprise:**
+
+| Requirement | Questions to ask |
+|---|---|
+| Security | SOC2 report available? Data encryption at rest + in transit? |
+| Compliance | GDPR DPA available? CCPA compliance? Data residency options? |
+| Access control | SSO/SAML support? Role-based access control? Audit logs? |
+| SLA | What's the uptime commitment? Incident response SLA? |
+| Support | Dedicated CSM? Priority support tier? SLA for critical issues? |
+| Integration | Salesforce/HubSpot native integration? API documentation quality? |
+
+---
+
+<h2 id="use-case-6">Use Case 6: EU-Focused Agency (GDPR-First)</h2>
+
+**Profile**: Agency serving EU prospects, or agency with EU-based clients. GDPR compliance is non-negotiable. Data residency may be required.
+
+**Lena's situation**: EU-based agency with 150 mailboxes, focused on DACH and Benelux B2B outreach. Clients ask about GDPR compliance as a sales differentiator.
+
+**Infrastructure requirements:**
+- Legitimate interest documentation for every prospect campaign
+- Suppression list management (GDPR right-to-erasure)
+- Data residency options (EU-only data processing)
+- DPA available from all vendors
+- Unsubscribe mechanism that propagates across all tools instantly
+- Compliance documentation for client deliverables
+
+**Practical GDPR framework for cold email:**
+1. Document legitimate interest basis per campaign (company, sector, why outreach is relevant)
+2. Maintain opt-out list that auto-syncs to all active campaigns and future sequences
+3. Include company name, physical address, and one-click unsubscribe in every email
+4. Use infrastructure vendors that offer EU data residency
+5. Include DPA link in client contracts
+
+---
+
+<h2 id="use-case-7">Use Case 7: Developer / API-First Teams</h2>
+
+**Profile**: Technical team building programmatic outbound or integrating cold email into a product flow. Needs API access, webhooks, and predictable infrastructure behavior.
+
+**Sofia's situation**: CTO managing 500+ mailboxes for a platform that programmatically provisions outreach infrastructure for customers. API-first is not optional.
+
+**Infrastructure requirements:**
+- Full REST API for mailbox provisioning, domain management, campaign triggering
+- Webhook events for all state changes (mailbox health, campaign events, opt-outs)
+- Predictable pricing at scale (flat-fee or per-unit with committed rates)
+- API documentation quality (OpenAPI spec, clear auth model, rate limit documentation)
+- Sandbox environment for development/testing
+
+**API endpoints to ask about:**
+- `POST /mailboxes` — provision new mailbox
+- `POST /domains` — register and configure domain + DNS
+- `GET /mailboxes/{id}/health` — current deliverability metrics
+- `POST /webhooks` — subscribe to infrastructure events
+- `GET /warmup/{id}/progress` — warmup status
+
+---
+
+<h2 id="decision-matrix">Decision Matrix</h2>
+
+<ComparisonTable
+  headers={["Use Case", "Primary Need", "Key Requirement", "Budget/mailbox"]}
+  rows={[
+    ["Solo Operator", "Simplicity, low cost", "Sequencer with included warmup", "$8–15"],
+    ["In-House SDR Team", "Team dashboard, CRM sync", "Per-rep isolation, manager reporting", "$12–20"],
+    ["Small Agency (3–10 clients)", "Client isolation, onboarding speed", "Per-client workspace model", "$15–25"],
+    ["Large Agency (10–50+ clients)", "Automation, scale, API", "Bulk warmup, 6-hour monitoring, API", "$8–18 flat-rate"],
+    ["Enterprise", "Security, compliance, SLA", "SOC2, DPA, SSO, enterprise support", "$20–30"],
+    ["EU-Focused Agency", "GDPR compliance", "Suppression management, data residency", "$15–25"],
+    ["Developer / API-First", "Programmatic control", "Full REST API, webhooks, sandbox", "Custom/API pricing"]
+  ]}
+/>
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Infrastructure requirements vary significantly by use case — DIY setup that works for one solo operator will fail an agency with 20 clients
+- The three primary dimensions are scale (email volume), structure (solo vs. team vs. agency), and compliance (jurisdiction requirements)
+- Enterprise and EU-focused operations have hard requirements (SOC2, DPA, data residency) that most DIY setups can't satisfy
+- API-first infrastructure is a distinct category — evaluate based on API quality, not platform features
+
+To understand pricing across these use cases, read [Cold Email Infrastructure Pricing: What Plans Actually Cost in 2026](/blog/cold-email-infrastructure-pricing). For infrastructure planning guidance, see [Cold Email Infrastructure Planning: How to Architect for Scale](/blog/cold-email-infrastructure-planning).
+
+<ConversionCta
+  hook="Whatever your use case — solo, agency, enterprise, or API-first — coldBirds has an infrastructure path. Start with 20 free isolated mailboxes and scale to thousands."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

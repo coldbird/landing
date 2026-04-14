@@ -1,0 +1,247 @@
+# The Complete Cold Email Infrastructure Stack in 2026
+
+Most guides break cold email infrastructure into 3–4 components. This one covers all 8 layers — because missing any one of them is how deliverability dies quietly while you're focused on copy.
+
+Here's every component of a production-grade cold email infrastructure stack, what each layer does, how the layers interact, and what "doing it well" looks like at each level.
+
+---
+
+<h2 id="why-stack-thinking-matters">Why Stack Thinking Matters</h2>
+
+Cold email infrastructure isn't a single product you buy. It's a system of interdependent layers. Problems at Layer 1 (domains) cascade to Layer 5 (inbox placement). A misconfigured Layer 3 (DNS authentication) will undermine the best Layer 6 (warmup) in the world.
+
+The teams with the highest deliverability don't have one magical tool — they've built (or bought) all 8 layers deliberately.
+
+<StatCard value="8" label="interdependent layers in a complete cold email infrastructure stack — missing any one degrades all the others." />
+
+---
+
+<h2 id="layer-1">Layer 1: Domains</h2>
+
+Your domain is your identity on the internet. Every email you send carries your domain's reputation, built over years of sending behavior.
+
+**What this layer includes:**
+- Primary sending domains (registered specifically for cold email outreach)
+- Domain registration management (renewal, DNS control, security)
+- Domain forwarding (sending domains redirect to main website)
+- Domain aging strategy (how you build history on new domains)
+
+**Best practices:**
+- Never send cold email from your primary business domain
+- Register 3–5 sending domains per outreach target audience (not per campaign)
+- Use a domain registrar with clean DNS management: Namecheap, Cloudflare, or Google Domains
+- Enable domain forwarding immediately after registration (a domain that returns a 404 is a red flag)
+- Budget $10–12/domain/year × your domain count
+
+**What "doing it well" looks like:**
+6 domains across 2 audiences, all forwarding to main site, registered under a dedicated infrastructure account, renewing automatically, no domain older than 18 months without a reputation review.
+
+---
+
+<h2 id="layer-2">Layer 2: Mailboxes</h2>
+
+Mailboxes are where emails physically originate. They carry your domain's reputation at the account level.
+
+**What this layer includes:**
+- Google Workspace accounts ($6–8.40/user/month) or Microsoft 365 Business Basic ($6/user/month)
+- Number of mailboxes per domain (2–3 recommended)
+- Mailbox naming conventions (FirstName, FirstLast, F.Last)
+- Account security (strong passwords, 2FA)
+
+**Best practices:**
+- 2–3 mailboxes per sending domain is the sweet spot
+- Names should look like real human emails: `john@domain.com` not `info@domain.com`
+- Never share mailbox credentials between team members — each sender gets their own
+- Google Workspace handles this layer better for Gmail-targeted outreach; Microsoft 365 for Outlook-heavy lists
+
+**What "doing it well" looks like:**
+15 mailboxes across 5 domains: 3 mailboxes × 5 domains. Each named like individual people. Two separate Google Workspace accounts for blast-radius isolation.
+
+<Callout type="warning">
+Don't use regular Gmail (consumer accounts) for cold email — Google's terms prohibit bulk commercial email from consumer accounts. Always use Google Workspace (paid business accounts).
+</Callout>
+
+---
+
+<h2 id="layer-3">Layer 3: DNS Authentication (SPF / DKIM / DMARC)</h2>
+
+Authentication records are how inbox providers verify that emails from your domain were actually sent by you, and that they haven't been tampered with in transit.
+
+**What this layer includes:**
+- SPF record — authorizes specific servers to send from your domain
+- DKIM record — cryptographic signature verifying email integrity  
+- DMARC policy — instructions for what to do when SPF or DKIM fails
+- BIMI (optional) — displays your brand logo in supported inboxes
+
+**Best practices:**
+- SPF: `v=spf1 include:_spf.google.com ~all` (for Google Workspace senders)
+- DKIM: Use 2048-bit keys (Google Workspace now generates this by default)
+- DMARC: Start at `p=none` for monitoring, move to `p=quarantine` within 30 days, `p=reject` within 90 days
+- Verify all records via MXToolbox after configuration — propagation issues are common
+- Re-verify every 90 days (DNS records can drift if registrar interfaces are updated)
+
+**What "doing it well" looks like:**
+All three records verified, DMARC at `p=reject`, DKIM keys rotated every 12 months, automated validation checking records weekly.
+
+---
+
+<h2 id="layer-4">Layer 4: Dedicated IP Infrastructure</h2>
+
+Every email leaves your mailbox from an IP address. IP reputation is a separate signal from domain reputation — both matter.
+
+**What this layer includes:**
+- Dedicated IP addresses (vs. shared IP pools)
+- IP allocation model (per mailbox, per domain, or per account)
+- IP reputation monitoring
+- IP warm-up (new IPs also need warmup)
+
+**Best practices:**
+- Dedicated IPs per mailbox is the 2026 standard — minimum dedicated IP per domain
+- Google Workspace provides dedicated IPs with their premium Workspace plans; Microsoft 365 uses dedicated IPs within their business sending pools
+- When using infrastructure platforms, verify IP to mailbox ratio — "dedicated infrastructure" that puts 10 mailboxes on 1 IP isn't truly dedicated
+
+**What "doing it well" looks like:**
+1:1:1:3 ratio — 1 workspace account, 1 domain, 1 IP per 3 mailboxes. This is the tightest isolation model available. Blast radius of any single IP issue = maximum 3 mailboxes.
+
+---
+
+<h2 id="layer-5">Layer 5: Warmup</h2>
+
+Warmup is the reputation-building process every new mailbox and domain must go through before sending campaigns. Inbox providers need to see a pattern of legitimate behavior before trusting high sending volumes.
+
+**What this layer includes:**
+- Warmup schedule (gradual volume increase over time)
+- Warmup network quality (real accounts vs. SMTP farms)
+- Warmup signal types (opens, replies, moves-from-spam)
+- Warmup duration management
+
+**Best practices:**
+- Duration: 14–28 days minimum; 28–42 days for conservative approach
+- Schedule: Start at 5–10 emails/day, increase by 5/day per week
+- Network quality: warmup networks built on real Google Workspace and Microsoft 365 accounts produce authentic engagement signals
+- Never start campaign sends before warmup completes
+- Continue low-level warmup alongside campaign sends indefinitely (keeps reputation active)
+
+**Warmup schedule reference:**
+
+| Week | Daily Send Volume |
+|---|---|
+| Week 1 | 10 |
+| Week 2 | 20 |
+| Week 3 | 30 |
+| Week 4 | 40 |
+| Week 5+ | 50+ (campaign ready) |
+
+**What "doing it well" looks like:**
+Bulk warmup started simultaneously on all mailboxes day of provisioning. 28-day warmup period automated. Progress visible per-mailbox. Campaign starts only after automated readiness confirmation.
+
+---
+
+<h2 id="layer-6">Layer 6: Monitoring and Health Management</h2>
+
+Deliverability degrades before you notice it at the campaign level. Monitoring catches degradation early and enables response before significant damage occurs.
+
+**What this layer includes:**
+- Google Postmaster Tools (free) — domain reputation, spam rate, delivery errors
+- Blacklist monitoring — 100+ blacklists that affect inbox placement
+- Inbox placement testing — actual delivery tests to Gmail, Outlook, Yahoo inboxes
+- IP reputation monitoring — Microsoft SNDS, Spamhaus, SURBL
+
+**Best practices:**
+- Google Postmaster Tools: verify every sending domain; check domain reputation weekly minimum
+- Blacklist monitoring: check weekly; respond to listings within 24 hours
+- Inbox placement testing: run before every new campaign launch; monthly health check
+- Set up automated alerts — email/Slack notifications when reputation drops or blacklist detected
+
+**What "doing it well" looks like:**
+Automated health checks every 6 hours across all mailboxes. Alert routing to ops team. Degraded mailboxes auto-suspended before they affect campaign metrics. Weekly review of Google Postmaster reputation trends.
+
+<ProTip>
+The difference between a deliverability problem costing you 2 days vs. 2 weeks is response time. A blacklisting caught within 6 hours can often be resolved before any campaigns are affected. Caught at a weekly audit, you've lost 5 days of sends for all campaigns on that domain.
+</ProTip>
+
+---
+
+<h2 id="layer-7">Layer 7: Sequencers</h2>
+
+The sequencer is where you write, schedule, and manage campaigns. It's the user-facing tool, but it's entirely dependent on Layers 1–6 for its performance.
+
+**What this layer includes:**
+- Campaign scheduling and sequencing logic
+- Mailbox rotation (distributing sends across your mailbox pool)
+- A/B testing infrastructure
+- Sending time optimization
+- Campaign analytics (open rates, reply rates, bounce rates)
+
+**Popular options in 2026:**
+- Instantly — largest user base, good analytics, unlimited mailboxes on $37/month plan
+- Smartlead — excellent rotation features, strong deliverability settings
+- PlusVibe — growing platform, strong team-based features
+- Email Bison — budget-friendly starting point
+
+**Best practices:**
+- Daily limit per mailbox: 40–50 emails after warmup
+- Enable intelligent rotation across all connected mailboxes
+- Set sending windows to business hours in target timezone
+- Bounce rate target: stay below 2% to protect domain reputation
+
+**What "doing it well" looks like:**
+Multiple sequencer connections supported from same mailbox pool. Different campaigns running on different sequencers for strategic reasons. Unified reporting dashboard regardless of which sequencer sent which campaign.
+
+---
+
+<h2 id="layer-8">Layer 8: Compliance and Documentation</h2>
+
+Often treated as an afterthought, compliance infrastructure is increasingly table-stakes — especially for agencies serving enterprise clients or operating in regulated markets.
+
+**What this layer includes:**
+- Suppression list management (global opt-out database)
+- CAN-SPAM compliance (physical address, unsubscribe mechanism)
+- GDPR documentation (DPA with vendors, legitimate interest basis, right-to-erasure handling)
+- CASL compliance for Canadian prospects (explicit/implied consent tracking)
+- Audit trail documentation
+
+**Best practices:**
+- Maintain suppression list across all sequencers — not just within one tool
+- Include unsubscribe mechanism in every sequence (required by CAN-SPAM and GDPR)
+- For EU prospects: document legitimate interest analysis before outreach
+- Request Data Processing Agreements from all infrastructure vendors handling personal data
+
+**What "doing it well" looks like:**
+Unified suppression list synced across all sequencers. Compliance documentation per jurisdiction. DPAs signed with infrastructure vendors. Regular compliance review quarterly.
+
+---
+
+<h2 id="stack-integration">How the 8 Layers Connect</h2>
+
+<ComparisonTable
+  headers={["Layer", "Feeds Into", "Breaks When"]}
+  rows={[
+    ["Domains", "DNS authentication, IP reputation", "Domain flagged, not forwarding, expired"],
+    ["Mailboxes", "Warmup, sequencing, reputation", "Account suspended, credentials wrong"],
+    ["DNS (SPF/DKIM/DMARC)", "Authentication, inbox placement", "Records missing, misconfigured, gone"],
+    ["Dedicated IPs", "IP reputation, inbox placement", "Shared IP degraded, no dedicated assignment"],
+    ["Warmup", "Domain + IP reputation baseline", "Skipped, insufficient duration, bad network"],
+    ["Monitoring", "Early degradation detection", "Manual only, too infrequent, no alerts"],
+    ["Sequencer", "Campaign delivery, analytics", "Misconfigured rotation, too-high volume"],
+    ["Compliance", "Legal protection, enterprise trust", "Missing suppression, no unsubscribe, GDPR gap"]
+  ]}
+/>
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- A complete cold email infrastructure stack has 8 layers: Domains, Mailboxes, DNS Authentication, Dedicated IPs, Warmup, Monitoring, Sequencer, Compliance
+- Missing any layer degrades the entire stack's performance
+- Per-mailbox IP isolation (1:1:1:3 model) is the 2026 standard
+- Automated 6-hour monitoring replaces manual weekly audits at any serious scale
+- Compliance layer is no longer optional — especially for agencies and enterprise teams
+
+To explore any single layer in depth, see [How to Configure SPF, DKIM & DMARC for Cold Email](/blog/configure-spf-dkim-cold-email) or [Email Warmup for Cold Email: The Complete 28-Day Guide](/blog/email-warmup-cold-email-guide).
+
+<ConversionCta
+  hook="coldBirds provisions all 8 layers of your infrastructure stack automatically — domains, DNS, dedicated IPs, warmup, monitoring, and compliance. One platform, complete stack."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

@@ -1,0 +1,212 @@
+# How to Improve Email Deliverability for Cold Email: The 2026 Playbook
+
+Your reply rate isn't a copy problem. It isn't a list quality problem. In most underperforming cold email campaigns, the root cause is deliverability — and deliverability is a infrastructure problem.
+
+This guide covers every lever available to improve cold email deliverability, ranked by impact, with specific actions you can take this week.
+
+---
+
+<h2 id="deliverability-foundations">Part 1: Deliverability Foundations (Fix These First)</h2>
+
+Before optimizing anything, verify that your foundation is solid. Optimization on a broken foundation is wasted effort.
+
+<h3 id="fix-dns">Fix 1: Verify and Fix Your DNS Authentication</h3>
+
+Run every sending domain through [MXToolbox](https://mxtoolbox.com) right now. You're looking for:
+
+- SPF record exists and is valid
+- DKIM record exists and signature verifies
+- DMARC record exists with at least `p=none`
+- No syntax errors or deprecated formats
+
+**If anything is missing or broken, fix it before doing anything else.** A missing DMARC record alone can suppress inbox placement by 30–50% on Gmail campaigns.
+
+**Action this week**: Run MXToolbox on every active sending domain. Fix any failures. Add DMARC to any domain that doesn't have it.
+
+<StatCard value="40%" label="of active cold email senders have at least one DNS misconfiguration that's actively suppressing their inbox placement right now." />
+
+<h3 id="fix-ips">Fix 2: Audit Your IP Situation</h3>
+
+Check whether your sending mailboxes are on shared or dedicated IPs. This is the highest-leverage infrastructure change available.
+
+**How to check**: Send a test email from your cold email mailbox, then view the email headers in Gmail (click "show original"). Find the `Received:` header showing the sending IP. Then check that IP on [MXToolbox Blacklist Check](https://mxtoolbox.com/blacklists.aspx).
+
+**If your IP is shared**: You have no control over how the IP's reputation is managed. Neighbors on the shared pool could be damaging your inbox placement right now. The fix is migrating to dedicated IPs.
+
+**If your IP is blacklisted**: Your emails may be rejected entirely. Submit a delisting request to the specific blacklist, fix whatever caused the listing, and migrate to a clean IP.
+
+<h3 id="fix-warmup">Fix 3: Assess Your Warmup Status</h3>
+
+Every active mailbox needs warmup maintenance — not just new mailboxes. If a mailbox hasn't sent in 2+ weeks, it needs a 7–10 day re-warm before returning to full volume.
+
+**Check**: When was each mailbox's last warmup cycle? Are any mailboxes sending at full volume (40–50/day) on domains less than 30 days old?
+
+**Action this week**: Identify any mailboxes sending above 30 emails/day on domains under 60 days old. Reduce volume and increase warmup ratio for those mailboxes.
+
+---
+
+<h2 id="deliverability-improvements">Part 2: Deliverability Improvements (Ranked by Impact)</h2>
+
+<h3 id="improve-1">Improvement 1: Move to Per-Mailbox IP Isolation</h3>
+
+**Impact: Very High | Effort: Medium (requires infrastructure change)**
+
+If your mailboxes share IPs with other customers (shared hosting), migrating to dedicated per-mailbox IPs is the single highest-ROI change you can make.
+
+The deliverability difference between shared and dedicated IP infrastructure averages **29 percentage points of inbox placement** (42% shared vs. 71% dedicated in observed campaigns).
+
+At a 6% reply rate, a 29-point inbox placement improvement means going from:
+- 420 delivered per 1,000 sent × 6% reply rate = 25 replies
+to:
+- 710 delivered per 1,000 sent × 6% reply rate = 43 replies
+
+That's 72% more replies from the same campaign — before changing a single word of copy.
+
+<h3 id="improve-2">Improvement 2: Reduce Daily Send Volume Per Mailbox</h3>
+
+**Impact: High | Effort: Low (sequencer setting change)**
+
+If you're sending more than 50 emails/day from any single mailbox, you're above the threshold where inbox providers start flagging unusual volume.
+
+**Recommended limits by mailbox age:**
+- Days 0–28 (warmup): 5–40 emails/day (graduated schedule)
+- Days 28–90 (early campaign): 30–40 emails/day
+- Days 90+ (mature mailbox): 40–50 emails/day maximum
+
+More mailboxes sending fewer emails each outperform fewer mailboxes sending higher volume — always. The fix is adding mailboxes and reducing per-mailbox volume.
+
+<Callout type="info">
+A fleet of 50 mailboxes each sending 40 emails/day (2,000 total) will dramatically outperform 10 mailboxes each sending 200 emails/day (same 2,000 total). Volume distribution is a fundamental deliverability principle.
+</Callout>
+
+<h3 id="improve-3">Improvement 3: Implement Domain Diversification</h3>
+
+**Impact: High | Effort: Medium**
+
+Running all sends from one domain is like putting all your eggs in one basket. One incident (blacklisting, spam complaint spike, Google flag) takes your entire campaign offline.
+
+**Recommended diversification:**
+- 3–5 sending domains per campaign or client
+- Rotate sends across all active domains
+- If one domain encounters issues, the others continue
+
+Domain diversification reduces single-domain risk while maintaining total send volume.
+
+<h3 id="improve-4">Improvement 4: Upgrade to DMARC `p=quarantine` or `p=reject`</h3>
+
+**Impact: Medium-High | Effort: Low (DNS change)**
+
+If your DMARC policy is `p=none`, you're missing a trust signal that enterprise mail filters specifically check.
+
+In 2026, many enterprise mail security gateways (Proofpoint, Mimecast) give preference to domains with `p=quarantine` or `p=reject` DMARC policies, seeing `p=none` as a weak trust signal.
+
+**Action**: After 2 weeks of collecting DMARC reports at `p=none` (to confirm no legitimate emails are failing), upgrade to `p=quarantine`.
+
+<h3 id="improve-5">Improvement 5: Monitor and Act on Spam Complaint Rates</h3>
+
+**Impact: High | Effort: Medium**
+
+Google's required spam rate threshold is 0.10% (1 spam complaint per 1,000 emails). Above 0.30%, Gmail actively throttles your sending. Above 0.50%, account suspension becomes likely.
+
+**Monitor your spam rate** in Google Postmaster Tools. If it's above 0.05%, investigate:
+- Are you targeting people who previously unsubscribed?
+- Is your subject line too misleading or aggressive?
+- Is your unsubscribe process working correctly?
+- Are certain campaign segments generating more complaints?
+
+**One-click unsubscribe** (List-Unsubscribe header) is now required by Google for bulk senders. It reduces spam complaints by making unsubscription easy — so recipients unsubscribe instead of marking as spam.
+
+<h3 id="improve-6">Improvement 6: Improve Text-to-HTML Ratio in Emails</h3>
+
+**Impact: Medium | Effort: Low**
+
+Cold emails that look like marketing emails (heavy HTML, images, styled templates) are filtered more aggressively. Cold email should look like a personal email from a person.
+
+**Best practice:**
+- Use plain text or minimal HTML
+- No tracking pixels on first contact
+- No heavy image attachments
+- 1 link maximum (your CTA); remove all other links
+- No "powered by" footer branding
+
+<h3 id="improve-7">Improvement 7: Verify Sending Lists Before Campaigns</h3>
+
+**Impact: Medium | Effort: Low**
+
+Sending to invalid email addresses ('bounces') is one of the fastest ways to damage sender reputation. High bounce rates signal to inbox providers that you're using scraped or unverified lists.
+
+**Acceptable bounce rate**: Below 2% per campaign. Above 5% is a reputation concern. Above 10% is potentially account-threatening.
+
+**Tools to verify before sending**: NeverBounce, ZeroBounce, Bouncer. Clean your list before every major campaign launch.
+
+---
+
+<h2 id="advanced-improvements">Part 3: Advanced Deliverability Improvements</h2>
+
+<h3 id="improve-8">Improvement 8: Implement Custom Domain Tracking</h3>
+
+**Impact: Medium | Effort: Medium**
+
+Open and click tracking that uses a generic tracking domain (`trk.emailplatform.com`) shares tracking IP/domain reputation with all users of that platform. If any user has spam complaints, the tracking domain's reputation suffers.
+
+Custom tracking domains (`track.yourdomain.com`) give you isolated tracking reputation. Not all sequencers support this — check your platform's documentation.
+
+<h3 id="improve-9">Improvement 9: Set Up BIMI (Brand Indicators for Message Identification)</h3>
+
+**Impact: Medium (brand trust, not raw deliverability) | Effort: High**
+
+BIMI displays your brand logo next to your email in Gmail and other providers. It requires a verified DMARC `p=quarantine` or `p=reject` policy and a Verified Mark Certificate (VMC).
+
+BIMI doesn't directly improve deliverability, but the brand visibility improves open rates (recipients recognize your domain) and reduces spam complaints (recipients know who they're hearing from).
+
+<h3 id="improve-10">Improvement 10: Set Up Reply-Based Engagement Tracking</h3>
+
+**Impact: High | Effort: Low**
+
+Reply rate is the most powerful positive engagement signal for inbox providers. Every reply from a cold email says "this sender is worth listening to."
+
+**Action**: Configure your sequences to prioritize reply-generating initial emails over high-volume blast campaigns. A 200-email sequence with 4% reply rate does more for your sender reputation than a 2,000-email blast with 0.5% reply rate.
+
+---
+
+<h2 id="deliverability-monitoring">Part 4: Ongoing Deliverability Monitoring</h2>
+
+Deliverability improvement isn't a one-time project — it's an ongoing discipline.
+
+**Weekly monitoring checklist:**
+- [ ] Google Postmaster Tools: spam rate < 0.10%, domain reputation Good or High
+- [ ] Microsoft SNDS: no red-flagged IPs
+- [ ] MXToolbox Blacklist: all sending IPs clean
+- [ ] Bounce rate per campaign: below 2%
+- [ ] Inbox placement rate: above 70% (test with a 50-mailbox seed list monthly)
+- [ ] All DMARC reports reviewed: no unexpected SPF/DKIM failures
+
+**Monthly monitoring checklist:**
+- [ ] Run an inbox placement test (tool like GlockApps or Litmus) across your sending domains
+- [ ] Review domain ages — rotate out domains approaching 12 months with heavy send history
+- [ ] Audit DMARC reports for phishing/spoofing attempts on your domain
+- [ ] Review warmup metrics for all active campaigns
+
+<ProTip>
+Set a monthly calendar reminder to run a full deliverability audit. Teams that monitor weekly catch problems early. Teams that don't monitor discover catastrophic drops only when pipeline dries up — weeks after the actual issue began.
+</ProTip>
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Fix DNS authentication (SPF, DKIM, DMARC) before optimizing anything else — misconfiguration suppresses inbox placement by 30–50%
+- Per-mailbox IP isolation delivers a 29-point inbox placement improvement over shared IP infrastructure
+- Reduce daily sends to 40–50 per mailbox maximum; distribute volume across more mailboxes rather than increasing per-mailbox volume
+- 3–5 sending domains per campaign prevents single-domain failure from killing your operation
+- Keep spam complaint rates below 0.10% — implement one-click unsubscribe headers
+- Ongoing monitoring (weekly checks + monthly audits) catches degradation before it compounds
+- Automated health monitoring with auto-suspend is the only reliable protection at scale
+
+For specific DNS configuration steps, see [How to Configure SPF, DKIM & DMARC](/blog/configure-spf-dkim-cold-email). For the complete monitoring approach, see [How to Monitor and Optimize Cold Email Infrastructure](/blog/monitor-optimize-cold-email-infrastructure).
+
+<ConversionCta
+  hook="Stop discovering deliverability problems after they've compounded. coldBirds scans every mailbox every 6 hours and auto-suspends degraded accounts — before your reply rates drop."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

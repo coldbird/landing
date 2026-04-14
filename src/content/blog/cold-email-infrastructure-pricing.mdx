@@ -1,0 +1,213 @@
+# Cold Email Infrastructure Pricing: What Plans Actually Cost in 2026
+
+The $37/month sequencer is the smallest line item in your cold email stack. Most teams build their entire budget around the sequencer fee, then discover infrastructure costs 3–5× more than the tool they're most familiar with.
+
+Here's a complete pricing breakdown for every component of cold email infrastructure — DIY, semi-managed, and fully managed — so you can build an accurate cost model before you start.
+
+---
+
+<h2 id="why-pricing-is-confusing">Why Cold Email Infrastructure Pricing Is Confusing</h2>
+
+Cold email infrastructure is not a single product with a single price. It's 6–8 components, each priced differently by different vendors, with costs that scale by number of mailboxes, domains, or clients.
+
+The confusion compounds because:
+1. **Vendors bundle components differently** — some include warmup, some don't; some include DNS management, some don't
+2. **Pricing models vary** — per mailbox, per domain, per client, flat fee, or usage-based
+3. **Hidden costs** — many platforms advertise low per-mailbox costs but charge extra for monitoring, dedicated IPs, or client workspaces
+
+The only way to compare accurately is to build component-by-component cost models.
+
+---
+
+<h2 id="diy-pricing">DIY Infrastructure Pricing (Build It Yourself)</h2>
+
+This is what it costs to assemble infrastructure manually using best-of-breed individual tools:
+
+**Per 15 mailboxes across 5 domains:**
+
+| Component | Tool | Monthly Cost |
+|---|---|---|
+| Domain registration | Namecheap | $5 (5 domains × $12/yr) |
+| Mailboxes (15) | Google Workspace Starter @ $6/mailbox | $90 |
+| DNS management | Cloudflare (free with registrar) | $0 |
+| Warmup | Warmup Inbox @ $15/mailbox | $225 |
+| Monitoring | Manual (MXToolbox free) | $0 |
+| Inbox placement testing | GlockApps | $59 |
+| **Monthly total** | | **$379** |
+| **Time cost** | 4–8 hrs/month infrastructure mgmt | Not counted |
+
+<StatCard value="$379/mo" label="minimum DIY infrastructure cost for 15 mailboxes — before counting the 4–8 hours per month spent managing it." />
+
+**DIY pricing at higher volumes:**
+
+| Scale | Mailboxes | DIY Monthly Cost |
+|---|---|---|
+| Solo | 10 | $220–300 |
+| Small agency | 50 | $900–1,400 |
+| Mid agency | 150 | $2,700–4,200 |
+| Large agency | 300 | $5,200–8,100 |
+
+Note: These are component costs only. They don't include sequencer fees, lead data, copywriting, or management time.
+
+---
+
+<h2 id="google-workspace-pricing">Google Workspace Pricing Breakdown</h2>
+
+Google Workspace is the most common mailbox provider for cold email. Understanding their pricing tiers matters:
+
+| Plan | Price/user/month | Key features |
+|---|---|---|
+| Business Starter | $6 | 30 GB storage, basic Workspace apps |
+| Business Standard | $12 | 2 TB storage, video conferencing, team features |
+| Business Plus | $18 | 5 TB, eDiscovery, audit logs |
+
+**For cold email, Business Starter ($6/mailbox/month) is sufficient.**
+
+At scale, this becomes significant:
+- 50 mailboxes × $6 = $300/month just for Google Workspace
+- 200 mailboxes × $6 = $1,200/month 
+- 500 mailboxes × $6 = $3,000/month
+
+With Business Standard pricing ($12/mailbox), double these figures.
+
+**Microsoft 365 alternative:**
+
+| Plan | Price/user/month |
+|---|---|
+| Business Basic | $6 |
+| Business Standard | $12.50 |
+
+Microsoft 365 Business Basic at $6/mailbox is price-equivalent to Google Workspace Starter. Many agencies run a 60/40 or 70/30 Google/Microsoft mix for provider diversification.
+
+---
+
+<h2 id="warmup-pricing">Email Warmup Tool Pricing</h2>
+
+Warmup tools are often the most underestimated infrastructure cost. Two models exist:
+
+**Standalone warmup tools** (used when your sequencer doesn't include warmup):
+
+| Tool | Pricing model | Per-mailbox cost |
+|---|---|---|
+| Warmup Inbox | $15/mailbox/month | $15 |
+| Lemwarm (Lemlist) | Plan-based, $59/month for 3 seats + add-ons | $10–20 |
+| Mailwarm | $49/month for 5 mailboxes | $10 |
+
+**Sequencer-included warmup** (no additional cost):
+- Instantly: warmup included in base subscription
+- Smartlead: warmup included
+- These represent significant cost savings over standalone tools
+
+**Important**: Sequencer-included warmup often uses the same warmup network across thousands of customers. Dedicated warmup with isolated network provides higher quality signals but costs more.
+
+---
+
+<h2 id="monitoring-pricing">Infrastructure Monitoring Pricing</h2>
+
+| Option | Cost | What it covers |
+|---|---|---|
+| Google Postmaster Tools | Free | Domain reputation, spam rate (Gmail only) |
+| Microsoft SNDS | Free | IP reputation for Outlook recipients |
+| MXToolbox blacklist check | Free (limited) | 100+ blacklist databases |
+| GlockApps inbox placement | $59/month | Actual inbox/spam placement tests |
+| MailMonitor | $99/month | Reputation + blacklist + placement |
+| Platform-included | $0 (in platform fee) | Varies by platform |
+
+For solo operators or small agencies, free tools + GlockApps covers most monitoring needs at ~$59/month.
+
+For 30+ clients running active campaigns, automated platform monitoring (6-hour intervals) is operationally necessary — manual tool use can't scale.
+
+---
+
+<h2 id="managed-platform-pricing">Managed Infrastructure Platform Pricing</h2>
+
+Managed platforms bundle domain management, mailbox provisioning, DNS configuration, warmup, and monitoring into single per-mailbox pricing:
+
+| Price point | What's typically included | Best for |
+|---|---|---|
+| $8–12/mailbox/month | Mailboxes + basic DNS | Small teams that handle their own warmup |
+| $12–18/mailbox/month | Mailboxes + DNS + warmup | Standard agency use |
+| $18–25/mailbox/month | Full stack (mailboxes + DNS + warmup + monitoring + dedicated IPs) | Agencies needing zero-management infrastructure |
+
+**Platform pricing comparison (approximate, market ranges):**
+
+| Component | DIY | Basic platform | Full-stack platform |
+|---|---|---|---|
+| Mailbox (GWS) | $6 | Included | Included |
+| Dedicated IP | ~$3–5 | May extra | Included |
+| Warmup | $15 | Included | Included |
+| DNS/monitoring | $5–20 | Included | Included |
+| Time value (est.) | $30–50 | Low | Near-zero |
+| **Total per mailbox** | **$29–46** | **$12–18** | **$18–25** |
+
+Wait — how is the managed platform cheaper than DIY? Time savings. When you include the hour/month of overhead per 10 mailboxes for manual management (at $50/hour agency billing rate), DIY costs $5/mailbox/month more in hidden labor.
+
+---
+
+<h2 id="real-world-cost-scenarios">Real-World Cost Scenarios</h2>
+
+<h3 id="scenario-1">Scenario 1: Solo Operator (25 Mailboxes)</h3>
+
+| Path | Monthly Cost |
+|---|---|
+| DIY fully manual | $210–310 |
+| Sequencer with included warmup + monitoring | $150–200 |
+| Managed platform with full stack | $250–400 |
+
+**Best choice**: Sequencer with included warmup (Instantly plan) + free Google Postmaster + MXToolbox for monitoring. Optimize for simplicity.
+
+<h3 id="scenario-2">Scenario 2: Agency (150 Mailboxes, 10 Clients)</h3>
+
+| Path | Monthly Cost | Time/Month |
+|---|---|---|
+| DIY | $2,400–3,600 | 20–30 hrs |
+| Managed platform | $2,500–3,500 | 3–5 hrs |
+
+**Best choice**: Managed platform. Similar monthly cost but 75–85% time savings. At agency billing rates, time savings pay for the platform many times over.
+
+<Callout type="info">
+At 150 mailboxes across 10 clients, the management time saved by a platform (20+ hours/month) is worth $1,000–2,500/month at typical agency billing rates. This makes managed platforms cost-neutral or better for most agencies.
+</Callout>
+
+<h3 id="scenario-3">Scenario 3: Enterprise Sales Team (80 Mailboxes, Internal SDR Team)</h3>
+
+| Path | Monthly Cost | Key consideration |
+|---|---|---|
+| DIY via IT team | $700–1,100 | IT bandwidth, expertise gap |
+| Managed platform | $900–1,600 | Turn-key, IT-approved vendors |
+
+**Best choice**: Managed platform with SOC2 documentation. IT teams prefer vendors that reduce external attack surface and provide compliance documentation.
+
+---
+
+<h2 id="how-to-calculate-roi">How to Calculate Infrastructure ROI</h2>
+
+Infrastructure investment pays off through reply rate improvement. Here's the math:
+
+**Baseline**: 100 mailboxes, 40 emails/day each = 4,000 emails/day = ~80,000 emails/month  
+  
+At 2% reply rate: 1,600 replies/month  
+At 1.5% reply rate (poor infrastructure): 1,200 replies/month  
+
+**Difference**: 400 replies/month × typical conversion rate × deal value = real ROI delta
+
+For agencies: Each additional client closed = $1,500–5,000/month. If better infrastructure improves close rate by 0.5 clients/month, the ROI covers most infrastructure costs.
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Total infrastructure cost ranges from $220–400/month for solo operators to $5,000–8,000+/month for large agencies
+- Google Workspace ($6/mailbox/month) is the baseline mailbox cost — don't forget to include this in every cost model
+- Warmup is $10–15/mailbox/month when standalone; $0 when included in sequencer
+- Managed platforms cost similar to DIY for large deployments but save 75–85% of management time
+- Include time value in cost comparisons — manual management time is expensive at agency billing rates
+- ROI justification: better infrastructure = higher reply rates = more deals closed = value > infrastructure cost
+
+For a detailed technical breakdown of each component, see [The Complete Cold Email Infrastructure Stack in 2026](/blog/complete-cold-email-infrastructure-stack). For choosing between providers, see [How to Choose a Cold Email Infrastructure Provider](/blog/how-to-choose-cold-email-infrastructure-provider).
+
+<ConversionCta
+  hook="Full-stack cold email infrastructure — dedicated IPs, auto-DNS, bulk warmup, 6-hour monitoring, dedicated VA — starting with 20 free mailboxes. No hidden fees."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

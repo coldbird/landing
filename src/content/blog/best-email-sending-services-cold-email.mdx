@@ -1,0 +1,178 @@
+# Best Email Sending Services for Cold Email Campaigns in 2026
+
+There are two types of "email sending services" and conflating them is the most common infrastructure mistake cold emailers make. Marketing email platforms (Mailchimp, Constant Contact, SendGrid) are built for opt-in newsletters. Cold email requires a completely different infrastructure. Using the wrong one doesn't just hurt performance — it can get your accounts permanently banned.
+
+This guide clarifies the distinction and then ranks the best sending services specifically for cold email campaigns in 2026.
+
+---
+
+<h2 id="marketing-vs-cold">Cold Email vs. Marketing Email: Why You Can't Use the Same Platform</h2>
+
+Marketing email platforms are optimized for compliance with permission-based email. They have explicit terms of service prohibiting cold outreach:
+
+- **Mailchimp TOS**: "You may not use MailChimp for unsolicited bulk email..."  
+- **SendGrid TOS**: "You may not send bulk unsolicited email..."
+- **Constant Contact TOS**: "You may only use Constant Contact for permission-based marketing..."
+
+Beyond terms of service, marketing platforms are technically wrong for cold email:
+- Their sending infrastructure is shared among millions of marketers — including many who damaged domain reputation
+- Their tracking (open pixels, click tracking) is flagged by spam filters as "marketing" patterns
+- Their email format (HTML templates, unsubscribe footers, "powered by" branding) looks nothing like personal outreach
+- Their compliance features (unsubscribe management, bounce handling) are designed for marketing lists, not cold outreach compliance
+
+<StatCard value="3x" label="higher spam rate on marketing email platforms vs. proper cold email infrastructure — same email content, different deliverability outcomes." />
+
+**Cold email requires:**
+- Mailboxes that look like personal business accounts (Google Workspace, Microsoft 365)
+- Plain-text or minimal-HTML email format
+- Dedicated IPs with no shared reputation risk
+- Sending volumes that look like human behavior (30–50 emails/day per mailbox)
+- Sequencing tools built for multi-touch cold outreach
+
+---
+
+<h2 id="layer-1-mailbox-providers">Layer 1: Mailbox Providers (The Actual "Sending Service")</h2>
+
+For cold email, the actual sending service is your email mailbox provider — the service that hosts your sending accounts and delivers email from your domain.
+
+**Google Workspace (Gmail)**
+
+The dominant choice for cold email in 2026:
+- Cost: $6–$8.40/mailbox/month
+- Inbox placement advantage: Gmail-to-Gmail delivery is naturally favored
+- Deliverability: Excellent when accounts are properly set up and warmed
+- Limitation: Strict enforcement — sends from accounts that look like spam campaigns get suspended quickly; aggressive sending can trigger CAPTCHA requirements and account locks
+
+**Microsoft 365 (Outlook/Exchange Online)**
+
+Second-best for most B2B use cases, best for enterprise targets:
+- Cost: $6/mailbox/month (Business Basic)
+- Inbox placement advantage: Excellent for Outlook-heavy organizations (enterprise, government, healthcare)
+- Default send limits: 30 outgoing recipients/minute; adjustable via policy
+- Advantage over Google: Less aggressive account suspension behavior; enterprise clients often trust @outlook.com less than @domain.com but @yourdomain.com on Microsoft infra is credible
+
+**Custom SMTP providers (avoid for cold email)**
+
+Services like Brevo SMTP, Postmark, SparkPost, or Amazon SES are transactional email services. They have different deliverability profiles than mailbox providers:
+- Not designed for B2B individual email appearance
+- IP reputation from bulk senders affects cold email deliverability
+- Missing the "personal mailbox" trust factor that Gmail/M365 accounts carry
+- Terms of service prohibit bulk cold outreach
+
+**Verdict**: Use Google Workspace and/or Microsoft 365 only. No exceptions for professional cold email operations.
+
+---
+
+<h2 id="layer-2-sequencers">Layer 2: Sequencers (Email Sending Automation)</h2>
+
+The sequencer is the tool that connects to your mailboxes and sends the actual campaign emails, manages follow-up sequences, and handles replies. The sequencer is not the mailbox provider — it's the automation layer on top.
+
+<ComparisonTable
+  headers={["Sequencer", "Ideal For", "Mailbox Limit", "Key Differentiator", "Pricing"]}
+  rows={[
+    ["Instantly", "Agencies, high-volume B2B", "Unlimited (paid plans)", "Excellent rotation logic, strong deliverability features", "$37–$97/mo"],
+    ["Smartlead", "Complex multi-step sequences", "Unlimited (paid plans)", "AI-optimized sending windows, strong analytics", "$39–$94/mo"],
+    ["PlusVibe", "Teams wanting AI personalization", "Unlimited", "Built-in AI personalization at scale", "$49–$99/mo"],
+    ["Email Bison", "Solo operators, budget-conscious", "Unlimited", "Lower cost entry point", "$19–$49/mo"],
+    ["Outreach", "Enterprise SDR teams ($5M+ ARR)", "Managed by IT", "Native CRM integration, enterprise compliance", "$100+/seat/mo"],
+    ["Salesloft", "Enterprise SDR teams", "Managed by IT", "Conversation intelligence, full SDR workflow", "$100+/seat/mo"],
+    ["Lemlist", "Teams needing LinkedIn + email", "Unlimited", "LinkedIn automation + email combined", "$59–$99/mo"],
+  ]}
+/>
+
+**Critical selection criteria for sequencers:**
+1. Native mailbox rotation (distribute sends across all your mailboxes)
+2. Reply detection to pause sequences when a prospect replies
+3. Unsubscribe handling (CAN-SPAM/GDPR compliance)
+4. A/B testing capability
+5. API or Zapier/Make integration for CRM sync
+
+---
+
+<h2 id="warmup-services">Warmup Services</h2>
+
+Every new mailbox needs 14–28 days of warmup. Standalone warmup services or built-in platform warmup handles this:
+
+**Lemwarm** (by Lemlist) — Popular. Moderate network size. Consumer Gmail heavy.
+
+**Warmup Inbox** — Solid option. Multi-provider network. Integrates with most sequencers.
+
+**Mailwarm** — Good warmup analytics. Clean network.
+
+**Built-in sequencer warmup** (Instantly, Smartlead) — Convenient. Uses their customer network (large but shared across all customers).
+
+**Platform bulk warmup** — Managed infrastructure platforms like coldBirds warm all mailboxes simultaneously on provisioning, without requiring a separate service.
+
+<Callout type="info">
+When choosing a warmup service, ask specifically: "Is your warmup network shared across all your customers, or isolated per account?" Shared networks mean other customers' spam complaints can affect your warmup reputation.
+</Callout>
+
+---
+
+<h2 id="monitoring-services">Deliverability Monitoring Services</h2>
+
+Monitoring services track whether your emails are reaching inboxes or landing in spam:
+
+**Free tier:**
+- [Google Postmaster Tools](https://postmaster.google.com) — Domain + IP reputation with Gmail. Mandatory for cold emailers.
+- [Microsoft SNDS](https://sendersupport.olc.protection.outlook.com/snds/) — Microsoft's equivalent. Free.
+
+**Paid inbox placement testing:**
+- **GlockApps** — Seed list tests across 30+ providers. See inbox vs. spam placement before campaigns.
+- **Mailtester.com** — Free basic scoring. Directionally useful, not comprehensive.
+- **Litmus** — Enterprise email testing. Overkill for most cold email teams, but excellent for compliance-heavy organizations.
+
+---
+
+<h2 id="dns-verification-services">DNS Verification Services</h2>
+
+Before and after configuring DNS on any sending domain:
+
+- **[MXToolbox](https://mxtoolbox.com)** — SPF, DKIM, DMARC lookup. Blacklist checking. Free.
+- **[dnschecker.org](https://dnschecker.org)** — Real-time DNS propagation across 200+ servers globally.
+- **[Google Admin Toolbox](https://toolbox.googleapps.com/apps/checkmx/)** — Google's own DNS checker. Authoritative for Gmail-bound email.
+
+---
+
+<h2 id="full-stack-platforms">Full-Stack Infrastructure Platforms: All Services in One</h2>
+
+The alternative to selecting each service individually is using a full-stack managed platform that provisions mailboxes, configures DNS, applies warmup, monitors health, and integrates with sequencers — all in one dashboard.
+
+**When to go full-stack:**
+- Managing 30+ mailboxes across 5+ clients
+- Spending more than 5 hours/week on infrastructure management
+- Adding 2+ new clients per month
+- Cannot afford a dedicated infrastructure person
+
+**Cost comparison at 100 mailboxes:**
+
+| Separate services | Monthly cost |
+|---|---|
+| Google Workspace (100 mailboxes) | $840 |
+| Warmup service | $150 |
+| Monitoring (paid) | $100 |
+| DNS management time | $300–500 |
+| Sequencer | $99 |
+| **Total** | **~$1,500–$1,700** |
+
+**Full-stack platform**: $500–$1,000/month all-in (including equivalent sequencer integration).
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Marketing email platforms (Mailchimp, SendGrid, Mailgun) are explicitly prohibited from and technically wrong for cold email — never use them
+- The actual "sending service" for cold email is a Google Workspace or Microsoft 365 mailbox account — not a transactional email API
+- Use Google Workspace for most B2B targets (especially Gmail-heavy orgs); add M365 for enterprise, government, healthcare
+- Sequencers (Instantly, Smartlead, PlusVibe, Email Bison) automate sending on top of mailbox infrastructure
+- Every new mailbox needs warmup — use isolated warmup networks, not shared pools
+- Monitor deliverability via Google Postmaster Tools + Microsoft SNDS (free) plus periodic seed list tests (paid tools)
+- Full-stack managed platforms combine all layers in one service; cost-effective at 50+ mailboxes
+
+For detailed sequencer comparison, see [Cold Email Infrastructure Tools](/blog/cold-email-infrastructure-tools). For warmup specifics, see [Email Warmup for Cold Email](/blog/email-warmup-cold-email-guide).
+
+<ConversionCta
+  hook="coldBirds provisions Google Workspace and Microsoft 365 mailboxes, configures DNS, runs warmup, and connects to Instantly, Smartlead, PlusVibe, and Email Bison — in one dashboard."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

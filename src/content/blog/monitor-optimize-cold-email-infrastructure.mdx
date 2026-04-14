@@ -1,0 +1,264 @@
+# How to Monitor and Optimize Cold Email Infrastructure Performance
+
+Your cold email infrastructure can be perfectly configured today and quietly degrading tomorrow. Domain reputation shifts without warning. A shared IP neighbor starts spamming and takes your IP pool down. A misconfigured DNS record breaks DKIM for an entire client domain. Without continuous monitoring, you won't know until reply rates crash.
+
+This guide covers what to monitor across your cold email infrastructure, what tools to use, how frequently to check each metric, and what optimization actions each signal triggers.
+
+---
+
+<h2 id="two-monitoring-layers">Two Distinct Monitoring Layers</h2>
+
+Cold email infrastructure monitoring has two layers that serve completely different purposes:
+
+**Layer 1: Infrastructure health** — Is the technical foundation sound?
+- DNS record validity (SPF, DKIM, DMARC passing)
+- Domain blacklist status
+- IP blacklist status
+- Sending account health (flagged, suspended, limited)
+- Mailbox authentication failures
+
+**Layer 2: Campaign performance** — Are emails reaching inboxes and generating replies?
+- Inbox placement rate
+- Spam rate (reported by recipients)
+- Domain reputation score
+- Open rate trends (declining = deliverability signal)
+- Bounce rate (hard vs. soft)
+
+Most cold email teams monitor Layer 2 but skip Layer 1. That's backwards — by the time open rates decline, the damage is already done. Infrastructure monitoring catches problems before they impact performance.
+
+---
+
+<h2 id="domain-reputation-monitoring">Domain Reputation Monitoring</h2>
+
+Domain reputation is the most important metric in cold email infrastructure. A poor domain reputation means most emails land in spam regardless of content quality.
+
+**Google Postmaster Tools (free, essential)**
+
+Google Postmaster Tools provides domain-level reputation data for emails delivered to Gmail. Set it up for every sending domain:
+
+1. Visit [Google Postmaster Tools](https://postmaster.google.com/)
+2. Add your sending domain
+3. Verify ownership via DNS TXT record
+4. Access domain reputation, spam rate, traffic volume, delivery errors
+
+**What to look at:**
+- **Domain Reputation**: HIGH > MEDIUM > LOW > BAD. Anything below MEDIUM requires immediate investigation.
+- **Spam Rate**: Must stay below 0.10% (Google's enforcement threshold). Above 0.08% triggers warnings.
+- **Authentication Failures**: Percentage of emails failing SPF, DKIM, or DMARC. Should be 0% on properly configured domains.
+- **Delivery Errors**: 4xx and 5xx error codes indicating delivery problems.
+
+**How frequently to check**: Daily for active sending domains. Real issue → investigate same day.
+
+**Microsoft SNDS (free, essential for B2B)**
+
+[Smart Network Data Services (SNDS)](https://sendersupport.olc.protection.outlook.com/snds/) provides IP-level reputation data for Microsoft mail (Outlook, Hotmail, corporate Office 365). SNDS is critical because B2B prospects are heavily Microsoft 365 users.
+
+SNDS shows:
+- IP status: GREEN (good), YELLOW (acceptable), RED (poor)
+- Spam complaint rate per IP
+- Spam trap hits from your IP
+
+Access requires IP registration. For dedicated IPs, you own the IP and can register directly. For shared IPs, check if your infrastructure provider offers SNDS access.
+
+<Callout type="warning">
+If SNDS shows RED status for your sending IP, assume all emails to Microsoft addresses are being filtered. Pause sending from that IP immediately, investigate the cause, and switch to a clean IP while the reputation recovers.
+</Callout>
+
+---
+
+<h2 id="blacklist-monitoring">Blacklist Monitoring</h2>
+
+IP and domain blacklists are maintained by anti-spam organizations. Being listed on a major blacklist blocks delivery to millions of mailboxes.
+
+**Key blacklists to monitor:**
+
+| Blacklist | Impact |
+|---|---|
+| Spamhaus SBL | Critical — used by most ISPs and enterprises |
+| Spamhaus XBL | Critical — abused IPs and proxies |
+| Spamhaus DBL | Domain-level — blocks domains listed here |
+| URIBL | Domain-level — blocks domains in email bodies |
+| Barracuda | High — Barracuda filtering appliances are common in enterprise |
+| SpamCop | Moderate — used by some ISPs |
+| MXToolbox Blacklist | Aggregates 100+ blacklists |
+
+**Free tools for blacklist checking:**
+- [MXToolbox Blacklist Checker](https://mxtoolbox.com/blacklists.aspx)
+- [MultiRBL.valli.org](https://multirbl.valli.org/) — checks 200+ blacklists
+
+**Monitoring cadence:**
+- Every sending IP: Weekly minimum, daily if volume is high
+- Every sending domain: Weekly minimum
+- Before launching a new campaign: Always run a blacklist check first
+
+**When you're listed:**
+1. Identify source — is it this IP, this domain, both?
+2. Pause all sending from the affected resource immediately
+3. Review recent campaigns for content or list quality issues
+4. Submit delisting request to each blacklist (all have an online form)
+5. Spamhaus delisting: [https://www.spamhaus.org/lookup/](https://www.spamhaus.org/lookup/)
+6. Barracuda delisting: [https://barracudacentral.org/rbl/removal-request](https://barracudacentral.org/rbl/removal-request)
+
+<StatCard value="48–72h" label="average time for blacklist removal requests to process after submission" />
+
+---
+
+<h2 id="inbox-placement-testing">Inbox Placement Testing</h2>
+
+Inbox placement testing sends real emails to seed accounts at major providers and measures where they arrive: primary inbox, promotions, spam, or missing.
+
+**Tools for inbox placement testing:**
+- [GlockApps](https://glockapps.com/) — most commonly used, tests 80+ email clients and providers
+- [Mail-Tester](https://www.mail-tester.com/) — free, limited to 3 tests/day, shows SpamAssassin score + deliverability factors
+- [Mailtrap](https://mailtrap.io/) — developer-focused, good for pre-send checks
+
+**Testing protocol:**
+
+Run inbox placement tests:
+- Before launching any new campaign
+- After any domain or IP change
+- Monthly for active campaigns to detect gradual reputation drift
+- When reply rates drop unexpectedly
+
+**Interpreting results:**
+- Gmail Primary inbox rate should be >80% for clean infrastructure
+- Gmail Promotions placement: Normal for commercial mail; problematic for cold outreach
+- Spam placement at any provider: Immediate investigation needed
+- Missing (not delivered): Indicates potential hard blocking
+
+**Important note on inbox placement tools:** Testing tools use seed accounts — they show placement potential, not actual campaign inbox rates. A test inbox placement of 90% with a spam rate problem will still degrade over time.
+
+---
+
+<h2 id="dns-authentication-checking">DNS Authentication Monitoring</h2>
+
+DNS records drift. Team members change records without documentation. TTL caching masks errors for hours. Authentication monitoring catches configuration breaks before they cause deliverability problems.
+
+**What to check on every sending domain:**
+
+SPF record check:
+```
+dig TXT yourdomain.com | grep "v=spf1"
+```
+Expected: One record starting with `v=spf1`, including `include:_spf.google.com` or `include:spf.protection.outlook.com`.
+
+DKIM check:
+```
+dig TXT google._domainkey.yourdomain.com
+```
+Expected: Public key starting with `v=DKIM1; k=rsa; p=...`
+
+DMARC check:
+```
+dig TXT _dmarc.yourdomain.com
+```
+Expected: Record starting with `v=DMARC1; p=quarantine` or `p=reject`
+
+**Free tool for visual checks:** [MXToolbox DNS Lookup](https://mxtoolbox.com/DNSLookup.aspx) — enter domain and run SPF, DKIM, DMARC checks in one interface.
+
+**Monitoring cadence:** 
+- Spot-check all client domains weekly
+- Automate this check if you manage 10+ domains
+
+<Callout type="info">
+Add a DMARC aggregate reporting address (e.g., `rua=mailto:dmarc@yourdomain.com`) to receive weekly XML reports showing authentication pass/fail rates per source IP. This catches issues immediately rather than waiting for you to run a check.
+</Callout>
+
+---
+
+<h2 id="campaign-performance-signals">Campaign Performance Signals That Indicate Infrastructure Problems</h2>
+
+Campaign performance metrics can signal infrastructure issues — but only when interpreted correctly.
+
+<h3 id="declining-open-rate">Declining Open Rate</h3>
+
+**Signal**: Open rate dropping week-over-week on same campaign segment  
+**Infrastructure interpretation**: May indicate increasing spam folder placement (emails delivered to spam aren't opened)  
+**Action**: Run inbox placement test; check domain reputation in Google Postmaster Tools
+
+<h3 id="rising-bounce-rate">Rising Bounce Rate</h3>
+
+**Soft bounce rate >5%**: Could indicate IP reputation issues causing temporary deferrals that eventually expire. Check MX records on sending domain; check SNDS for IP status.
+
+**Hard bounce rate >2%**: List quality problem rather than infrastructure — but high hard bounce rates damage domain reputation over time. Check if list is outdated or purchased.
+
+<h3 id="spam-complaints">Spam Rate Spikes</h3>
+
+**Signal**: Google Postmaster Tools shows spam rate above 0.08%  
+**Action**: Pause or reduce volume from affected domain immediately. Review recent list quality and campaign targeting. Do not resume until spam rate returns to baseline.
+
+<h3 id="reply-rate-drop">Sudden Reply Rate Drop**</h3>
+
+**Signal**: Reply rate drops >30% in 7 days  
+**Possible infrastructure cause**: Blacklisting, DKIM authentication failure, or domain reputation change  
+**Action**: Investigate blacklists, run inbox placement test, check Google Postmaster. If infrastructure is clean, the issue is in the campaign content or targeting.
+
+---
+
+<h2 id="monitoring-by-scale">Monitoring Cadence by Infrastructure Scale</h2>
+
+<ComparisonTable
+  headers={["Scale", "Mailboxes", "Manual Check Frequency", "Automated Monitoring"]}
+  rows={[
+    ["Solo", "1–25", "Weekly manual checks", "Google Postmaster + weekly MXToolbox"],
+    ["Small Agency", "25–100", "Every 3 days", "Postmaster + SNDS + weekly blacklist"],
+    ["Growing Agency", "100–500", "Daily", "Postmaster + SNDS + daily blacklist + GlockApps monthly"],
+    ["Large Agency", "500+", "Continuous / automated", "All above + automated alerting + 6h health checks"],
+  ]}
+/>
+
+At scale, manual monitoring becomes impossible. 500+ mailboxes across 50+ domains cannot be manually checked daily. Infrastructure platforms with automated health monitoring shift the burden from manual checks to alert response.
+
+<ProTip>
+coldBirds scans every mailbox every 6 hours for authentication failures, blacklist hits, and domain reputation changes. When a mailbox degrades, it's automatically suspended before the damage compounds — something manual monitoring can't match at scale.
+</ProTip>
+
+---
+
+<h2 id="optimization-protocols">Optimization Protocols Triggered by Monitoring Data</h2>
+
+Monitoring without a response protocol is just information. Here's what each signal triggers:
+
+**Domain reputation LOW or BAD:**
+1. Immediately reduce sending volume by 50% on affected domain
+2. Stop any campaigns with high bounce or spam complaint rates
+3. Check list quality — are you sending to verified, opted-in, or recently researched contacts?
+4. Increase warmup volume using real-reply network to rebuild reputation
+5. Timeline to recover: 4–8 weeks of clean sending at reduced volume
+
+**Blacklist listing:**
+1. Pause all sending from affected IP or domain immediately
+2. Submit delisting request same day
+3. While delisting processes, route sends through other IPs/domains
+4. Post-delisting: Resume at 30% of previous volume and scale up over 2 weeks
+
+**DKIM failure detected:**
+1. Check if DNS record was accidentally deleted or modified
+2. Verify record is published correctly with dig or MXToolbox
+3. If Google Workspace: confirm DKIM is still activated in Google Admin
+4. Fix and propagate — authentication failures resolve in minutes after DNS updates
+
+**Warmup degradation:**
+1. Check if warmup volume exceeded provider limits
+2. Review if any automated campaign sends conflicted with warmup schedule
+3. Reduce daily volume and extend warmup period if reputation signals decline
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Monitor infrastructure health (Layer 1) proactively — before campaign metrics (Layer 2) degrade
+- Google Postmaster Tools and Microsoft SNDS are free, essential monitoring tools for reputation
+- Check all sending domains and IPs on blacklists weekly minimum; daily at scale
+- Run inbox placement tests before new campaigns and monthly for active ones
+- DNS records drift — automate verification checks if managing 10+ domains
+- Key campaign signals that indicate infrastructure problems: declining open rate, bounce rate >5%, spam rate above 0.08%
+- Each monitoring signal has a specific response protocol — monitoring without a response plan is incomplete
+
+For the full DNS configuration foundation, see [How to Configure SPF, DKIM & DMARC for Cold Email](/blog/configure-spf-dkim-cold-email). For inbox placement strategy, see [Cold Email Infrastructure Services That Ensure Inbox Placement](/blog/cold-email-infrastructure-inbox-placement).
+
+<ConversionCta
+  hook="Managing 37 manual monitoring tasks across 20+ domains is a full-time job. coldBirds automates infrastructure health scanning every 6 hours, suspends degraded accounts automatically, and surfaces issues before they impact deliverability."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

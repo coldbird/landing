@@ -1,11 +1,10 @@
 import { Section } from "@/components/layout/Section";
-import { Button } from "@/components/ui/Button";
 import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PRICING_CONTENT, PRICING_TIERS } from "@/config/content";
-import { CTA_LINKS } from "@/config/site";
 import { Check, TrendingUp, X } from "lucide-react";
+import Image from "next/image";
 
 export function PricingSection(): React.JSX.Element {
   const { competitorComparison, roiReframe } = PRICING_CONTENT;
@@ -45,72 +44,92 @@ export function PricingSection(): React.JSX.Element {
           </p>
         </div>
 
+        {/* Pricing Cards */}
         <div className="stagger-children mt-16 grid gap-8 lg:grid-cols-3">
           {PRICING_TIERS.map((tier) => (
             <div
               key={tier.name}
-              className={`reveal relative flex flex-col rounded-2xl border p-8 transition-shadow duration-300 ${
+              className={`reveal relative flex flex-col rounded-2xl transition-shadow duration-300 ${
                 tier.highlighted
-                  ? "border-brand bg-white shadow-[0_8px_40px_rgba(48,124,174,0.18)] ring-2 ring-brand"
-                  : "border-gray-200 bg-white shadow-sm hover:shadow-md"
+                  ? "bg-[#3b5bdb] text-white shadow-[0_8px_40px_rgba(59,91,219,0.30)]"
+                  : "border border-gray-200 bg-white text-black shadow-sm hover:shadow-md"
               }`}
             >
               {tier.highlighted && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-brand px-4 py-1 text-xs font-semibold text-white">
-                  Most Popular
+                <div className="absolute -top-4 right-6 rounded-full bg-white px-4 py-1 text-xs font-semibold text-[#3b5bdb]">
+                  Popular
                 </div>
               )}
 
-              {/* Tier Name */}
-              <h3 className="text-xl font-bold text-black">{tier.name}</h3>
-              <p className="mt-1 text-sm text-gray-500">{tier.description}</p>
+              {/* Card Header */}
+              <div className="p-8 pb-6">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
+                    <Image
+                      src={tier.providerLogo}
+                      alt={tier.name}
+                      width={36}
+                      height={36}
+                      className="object-contain"
+                    />
+                  </div>
+                  <h3 className={`text-xl font-bold ${tier.highlighted ? "text-white" : "text-black"}`}>
+                    {tier.name}
+                  </h3>
+                </div>
+                <p className={`mt-3 text-sm leading-relaxed ${tier.highlighted ? "text-white/75" : "text-gray-500"}`}>
+                  {tier.description}
+                </p>
 
-              {/* Price */}
-              <div className="mt-6">
-                <span className="text-4xl font-bold text-black">
-                  {tier.pricePerMailbox}
-                </span>
-                {tier.pricePerMailbox !== "Custom" && (
-                  <span className="ml-1 text-sm text-gray-500">
-                    /mailbox/month
+                {/* Price */}
+                <div className="mt-6 flex items-baseline gap-1">
+                  <span className={`text-5xl font-bold ${tier.highlighted ? "text-white" : "text-black"}`}>
+                    {tier.pricePerMailbox}
                   </span>
-                )}
-              </div>
-              <p className="mt-1 text-xs text-gray-400">{tier.mailboxRange}</p>
+                  <span className={`text-sm ${tier.highlighted ? "text-white/70" : "text-gray-400"}`}>
+                    {tier.mailboxRange}
+                  </span>
+                </div>
 
-              {/* Features */}
-              <ul className="mt-8 flex-1 space-y-3">
-                {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100">
-                      <Check size={12} className="text-green-600" />
-                    </span>
-                    <span className="text-sm text-gray-700">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA */}
-              <div className="mt-8">
-                {tier.name === "Enterprise" ? (
+                {/* CTA */}
+                <div className="mt-6">
                   <SalesButton
-                    variant={tier.highlighted ? "primary" : "outline"}
+                    variant={tier.highlighted ? "secondary" : "outline"}
                     size="lg"
-                    className="w-full"
-                    source="pricing-enterprise"
+                    className={`w-full ${
+                      tier.highlighted
+                        ? "border-white/30 bg-white text-[#3b5bdb] hover:bg-white/90"
+                        : ""
+                    }`}
+                    source={`pricing-${tier.name.toLowerCase().replace(/\s+/g, "-")}`}
                   >
                     {tier.cta}
                   </SalesButton>
-                ) : (
-                  <Button
-                    href={CTA_LINKS.claimFree}
-                    variant={tier.highlighted ? "primary" : "outline"}
-                    size="lg"
-                    className="w-full"
-                  >
-                    {tier.cta}
-                  </Button>
-                )}
+                </div>
+              </div>
+
+              {/* Divider */}
+              <div className={`mx-8 border-t ${tier.highlighted ? "border-white/20" : "border-gray-100"}`} />
+
+              {/* Features */}
+              <div className="p-8 pt-6">
+                <p className={`mb-4 text-xs font-semibold uppercase tracking-wider ${tier.highlighted ? "text-white/60" : "text-gray-400"}`}>
+                  Here&apos;s what you get:
+                </p>
+                <ul className="space-y-3">
+                  {tier.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5">
+                      <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                        tier.highlighted ? "bg-white/20" : "bg-green-100"
+                      }`}>
+                        <Check size={11} className={tier.highlighted ? "text-white" : "text-green-600"} />
+                      </span>
+                      <span className={`text-sm leading-snug ${tier.highlighted ? "text-white/85" : "text-gray-700"}`}>
+                        {feature}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}

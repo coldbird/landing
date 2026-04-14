@@ -1,0 +1,221 @@
+# Cold Email Infrastructure Vendor Evaluation: 10 Questions to Ask Before You Buy
+
+Most cold email infrastructure decisions are made too quickly. A team tests a platform for 3 days, deliverability looks fine, and they commit. Six weeks later, they've got 30 clients onboarded and discover the platform shares IPs across 50 mailboxes or can't export data when they want to switch.
+
+Vendor evaluation done properly takes 2–3 hours. It saves months of downstream problems. Here are the 10 questions that separate adequate infrastructure platforms from ones you'll regret.
+
+---
+
+<h2 id="why-vendor-evaluation-matters">Why Vendor Evaluation Actually Matters</h2>
+
+Cold email infrastructure is sticky. Migrating 150 mailboxes across 10 clients to a new platform means:
+- Re-warming potentially dozens of mailboxes
+- Reconfiguring DNS across all domains
+- Re-connecting all sequencer integrations
+- Client communication about transition impact
+
+The switching cost is high. That's why the vendor evaluation upfront, before you're committed, is so valuable.
+
+<StatCard value="6 weeks" label="the typical time lost when a team discovers critical infrastructure gaps after full client onboarding — making migration painful and costly." />
+
+---
+
+<h2 id="question-1">Question 1: What Is Your Exact IP Isolation Model?</h2>
+
+This is the most important question. Ask it first and ask for specifics.
+
+**Good answers:** 
+- "Each mailbox gets a dedicated IP address"
+- "We allocate 1 IP per 3 mailboxes with full isolation between clients"
+
+**Red flag answers:**
+- "We use dedicated infrastructure" (too vague — ask follow-up: "How many mailboxes share one IP?")
+- "Up to 50 mailboxes per dedicated IP" (this is shared infrastructure)
+- Deflection or inability to answer the question
+
+**Why it matters**: Your blast radius — the scope of impact when one mailbox degrades — is directly determined by how many mailboxes share an IP. 50 mailboxes per IP means one problematic sender can damage 49 others.
+
+---
+
+<h2 id="question-2">Question 2: How Frequently Are Health Checks Run?</h2>
+
+Ask: "How often does your platform check the health of each mailbox, and what triggers an alert?"
+
+**Good answers:**
+- "Every 6 hours, with Slack/email alerts when reputation degrades or a blacklisting is detected"
+- "Real-time monitoring with automated mailbox suspension on anomaly detection"
+
+**Red flag answers:**
+- "Daily" — too slow for protecting reputation in active campaigns
+- "Weekly reports" — completely inadequate
+- "You can run manual checks through the dashboard" — this means no automated monitoring
+
+**Why it matters**: Reputation degradation is rarely sudden. It happens over 1–3 days. Catching it at 10% vs. 60% degradation is the difference between a small fix and a 2-week recovery.
+
+---
+
+<h2 id="question-3">Question 3: Is DNS Configuration Automated or Manual?</h2>
+
+Ask: "When I add a new domain, does SPF, DKIM, and DMARC configure automatically, or do I enter records manually?"
+
+**Good answer**: "We automatically generate, configure, and validate all DNS records when you register a domain. You don't touch DNS manually."
+
+**Acceptable answer**: "We provide the exact record values to copy into your registrar with verification confirmation after propagation."
+
+**Red flag**: Vague "DNS support" language without clarity on automation vs. manual process.
+
+**Why it matters**: DNS misconfiguration is the #1 cause of authentication failures. Every manual DNS step is an opportunity for error. At 50+ domains, manual DNS is a scaling bottleneck.
+
+---
+
+<h2 id="question-4">Question 4: What's the Warmup Network Quality?</h2>
+
+Ask: "Are your warmup interactions from real Google Workspace and Microsoft 365 accounts, or is the network SMTP-based? What's the size and account composition of the network?"
+
+**Good answer**: "Our warmup network is built from real Google Workspace and Microsoft 365 business accounts. We have 50,000+ accounts in the network with organic engagement patterns."
+
+**Red flag answers:**
+- "SMTP-based warmup network" — these are often recycled accounts that inbox providers can identify as warmup farms
+- "Automated warmup" without specification of the underlying accounts
+- Very small network size (under 10,000 accounts limits diversity)
+
+**Why it matters**: Google's spam detection has become sophisticated enough to identify mechanical warmup patterns from low-quality networks. Real account warmup provides authentic engagement signals that build genuine reputation.
+
+---
+
+<h2 id="question-5">Question 5: How Is Client Isolation Handled?</h2>
+
+For agencies, this question is non-negotiable.
+
+Ask: "If one of my client's mailboxes gets blacklisted, does it affect any other clients on the platform?"
+
+**Good answer**: "No. Each client is in an isolated workspace with dedicated domains, dedicated IPs, and separate warmup pools. One client's issues cannot propagate to others."
+
+**Unacceptable answer**: Any version of "it depends" or inability to confirm complete isolation.
+
+**Follow-up**: "Can you show me the workspace architecture in your dashboard?" The answer to this question should be demonstrable in a product demo.
+
+---
+
+<h2 id="question-6">Question 6: What Sequencers Do You Integrate With?</h2>
+
+Ask: "Which sequencers do you natively integrate with, and how does the integration work — OAuth, SMTP/IMAP, or API?"
+
+**Good answer**: Native integrations with multiple major sequencers (Instantly, Smartlead, PlusVibe, Email Bison, or others depending on your stack) with SMTP/IMAP passthrough for any sequencer.
+
+**Red flag**: Integration with only one sequencer — locks you into that tool's pricing and roadmap.
+
+**Why it matters**: Your sequencer preferences may change. Your clients may use different sequencers. Infrastructure that's sequencer-agnostic is significantly more flexible.
+
+---
+
+<h2 id="question-7">Question 7: What Compliance Documentation Can You Provide?</h2>
+
+This matters more as you grow. Ask: "Do you have a SOC2 Type II report? Can you provide a Data Processing Agreement for GDPR compliance?"
+
+**For US teams**: SOC2 Type II is increasingly required for enterprise client approval processes.
+
+**For EU teams or EU-prospect outreach**: GDPR DPA is legally required when using a vendor to process personal data on your behalf.
+
+**For either**: Request documentation before you need it. A vendor that can't produce compliance documentation quickly may not have it.
+
+**Good answer**: "Yes, we have SOC2 Type II. DPA available upon request."
+
+**Red flag**: "We're working on it" or significant delay in producing documentation.
+
+---
+
+<h2 id="question-8">Question 8: What Happens to My Data If I Cancel?</h2>
+
+Ask: "If I cancel, can I export all my data — domains, mailbox settings, warmup history, client configurations? And how long do you retain my data after cancellation?"
+
+**Good answer**: "Full data export on request. Data retained for 30 days post-cancellation. Your Google Workspace accounts belong to you and are transferred cleanly."
+
+**Red flag**: 
+- No export capability
+- Platform retains control of domains (some platforms register domains under their account — you don't own them)
+- Ambiguous data retention policy
+
+**Why it matters**: Platform switching becomes much harder if you can't export your configuration and don't own your domains.
+
+---
+
+<h2 id="question-9">Question 9: What Does Onboarding Support Look Like?</h2>
+
+Ask: "Once we sign up, what does onboarding look like? Who helps us get set up, and how quickly?"
+
+**Good answer**: "A dedicated account manager walks you through initial setup. Migration support for existing infrastructure. Typical time to first sends: 48 hours for new infrastructure."
+
+**Red flag**: "There's a documentation library" with no human support option.
+
+**For agencies**: Ask specifically about white-label onboarding support — i.e., does the platform support you onboarding clients, or do you need to DIY every new client setup?
+
+---
+
+<h2 id="question-10">Question 10: What's the Pricing Model at Scale?</h2>
+
+Ask: "How does your pricing work when I have 200 mailboxes? 500 mailboxes? Is there a flat-fee tier or does it stay per-mailbox?"
+
+**Good structures for agencies**: Flat-fee tiers with generous mailbox limits at each tier. "Up to 200 mailboxes for $X/month" is more predictable than "$Y × 200/month."
+
+**Common issue**: Some platforms are cost-competitive at 30 mailboxes but expensive at 150. Do the math at your projected 12-month scale.
+
+**Calculate the full cost**: Ask about domains, dedicated IPs, warmup, monitoring, client workspaces — are these included or add-ons?
+
+---
+
+<h2 id="how-to-run-evaluation">How to Run a 2-Hour Vendor Evaluation</h2>
+
+**Hour 1: Demo + Q&A**
+- Request product demo focused on onboarding flow (domain registration → DNS → warmup → campaign connection)
+- Ask all 10 questions above as they're relevant
+- Request to see the client isolation architecture
+- Ask about migration process if you're moving from existing infrastructure
+
+**Hour 2: Trial Testing**
+- Register for trial account
+- Register 1 test domain
+- Configure DNS (note whether it's automated or manual, how long it takes)
+- Connect 1 test mailbox
+- Enable warmup on test mailbox
+- Check dashboard for health metrics
+- Test sequencer integration
+
+**Evaluation scorecard**: Rate each vendor on all 10 criteria. Choose the one that scores highest on the criteria most important for your use case.
+
+---
+
+<h2 id="vendor-comparison">Quick Vendor Comparison Framework</h2>
+
+<ComparisonTable
+  headers={["Criteria", "Weight", "Questions to verify"]}
+  rows={[
+    ["IP isolation model", "High", "Mailboxes per IP? Client cross-contamination possible?"],
+    ["Monitoring frequency", "High", "How often? Automated alerts? Auto-suspend?"],
+    ["DNS automation", "Medium", "Automated or manual? Verification included?"],
+    ["Warmup network quality", "Medium", "Real accounts? Network size? Engagement quality?"],
+    ["Client isolation", "High (agencies)", "Complete isolation? Demonstrable in dashboard?"],
+    ["Sequencer integrations", "Medium", "Which sequencers? Native or SMTP passthrough?"],
+    ["Compliance docs", "High (enterprise/EU)", "SOC2? GDPR DPA? CCPA?"],
+    ["Data portability", "Medium", "Export capability? Domain ownership?"],
+    ["Onboarding support", "Medium", "Human support? Migration help?"],
+    ["Scale pricing", "Medium", "Flat-fee tiers? Full-cost calculation at scale?"]
+  ]}
+/>
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- The 10 questions that matter most: IP isolation model, monitoring frequency, DNS automation, warmup network quality, client isolation, sequencer integrations, compliance documentation, data portability, onboarding support, and scale pricing
+- Run a 2-hour evaluation: demo + trial testing before committing
+- The most common expensive mistake: choosing based on per-mailbox price at small scale without modeling the cost at your 12-month projected scale
+- Domain ownership matters — ensure domains are registered under your account, not the vendor's
+
+For the full infrastructure comparison framework, see [Cold Email Infrastructure Buyers' Guide: How to Choose Between Providers](/blog/cold-email-infrastructure-buyers-guide). For specific pricing benchmarks, see [Cold Email Infrastructure Pricing: What Plans Actually Cost in 2026](/blog/cold-email-infrastructure-pricing).
+
+<ConversionCta
+  hook="coldBirds answers all 10 evaluation questions: per-mailbox isolated IPs, 6-hour monitoring, auto-DNS, complete client isolation, 4 native sequencer integrations, SOC2 documentation. Test free for 20 mailboxes."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

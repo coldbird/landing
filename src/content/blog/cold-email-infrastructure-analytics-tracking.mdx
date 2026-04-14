@@ -1,0 +1,209 @@
+# Cold Email Infrastructure Analytics: What to Track and Why Built-In Analytics Matter
+
+Most cold email teams are flying blind on infrastructure performance. They watch open rates, reply rates, and bounce rates in their sequencer — and assume declining numbers mean they need better copy.
+
+In 60–70% of cases, declining campaign metrics aren't a copy problem. They're an infrastructure problem that no amount of A/B testing will fix.
+
+Here's what infrastructure analytics actually measure, why the metrics matter, and how to use them to diagnose and prevent deliverability problems before they become campaign catastrophes.
+
+---
+
+<h2 id="two-metric-layers">Two Separate Analytics Layers</h2>
+
+Cold email performance data lives in two separate layers that most teams conflate:
+
+**Layer 1: Campaign Metrics (sequencer analytics)**
+- Open rate
+- Click rate
+- Reply rate
+- Bounce rate
+- Unsubscribe rate
+
+**Layer 2: Infrastructure Metrics (what you need to track separately)**
+- Domain reputation score
+- IP reputation score
+- Inbox placement rate (not delivery rate — inbox vs. spam)
+- Spam complaint rate
+- Authentication pass rate
+- Mailbox health score
+- Blacklist status
+
+Campaign metrics are downstream of infrastructure metrics. If Layer 2 is silently degrading, Layer 1 will follow — typically with a 3–7 day lag. By the time you see reply rates drop, infrastructure problems are already 4–10 days old.
+
+<StatCard value="3-7 days" label="the typical lag between infrastructure degradation and visible campaign metric decline — the window where early analytics can prevent campaign damage." />
+
+---
+
+<h2 id="domain-reputation">Domain Reputation Score: Your Most Important Infrastructure Metric</h2>
+
+Google Postmaster Tools provides a domain reputation score with four levels:
+- **High**: Excellent standing — emails reach inbox consistently
+- **Medium/Fair**: Minor issues present — some email may be filtered
+- **Low**: Significant issues — most email is being filtered or going to spam
+- **Bad**: Domain is under strong filtering — virtually no inbox placement
+
+**How to access it**: Sign up at [postmaster.google.com](https://postmaster.google.com), verify your sending domain (add a TXT record to DNS), and the dashboard populates within 24–48 hours of sending activity.
+
+**What domain reputation tracks**: Aggregate signals from Gmail users who interact with email from your domain — rates of mark-as-spam, deletions without reading, moves from spam to inbox.
+
+**Tracking cadence**: Check weekly minimum; daily for active high-volume campaigns.
+
+**Response thresholds:**
+- High → Medium: Investigate immediately. Review recent send patterns, copy quality, list quality.
+- Medium → Low: Pause campaigns on this domain. Diagnose root cause.
+- Low → Bad: Retire this domain from active sending. Begin recovery protocol.
+
+**Recovery**: High → Low changes typically take 3–6 weeks to recover with clean sending. Medium → recovery in 1–2 weeks of reduced volume + clean copy.
+
+---
+
+<h2 id="spam-rate">Spam Complaint Rate: The Leading Indicator</h2>
+
+Spam complaint rate (spam per email sent) is the single most predictive metric for upcoming domain damage. Google's threshold:
+
+- Below 0.08%: Healthy — no action required
+- 0.08–0.10%: Caution — review content and targeting
+- Above 0.10%: Action required — Google begins filtering
+- Above 0.30%: Emergency — Google blocks domain
+
+**Access via Google Postmaster**: Spam rate is shown per sending domain in the Spam Rate tab.
+
+**What causes high spam rates:**
+1. Emailing contacts who don't recognize your company and mark-as-spam
+2. List quality issues (outdated contacts, wrong personas)
+3. Aggressive subject lines that feel deceptive
+4. Email copy that feels like bulk promotion, not individual correspondence
+5. Insufficient personalization at high volume
+
+**Microsoft equivalent**: Microsoft SNDS (Smart Network Data Services) tracks complaint rates for Outlook/Exchange recipients. Available at [sendersupport.olc.protection.outlook.com](https://sendersupport.olc.protection.outlook.com).
+
+---
+
+<h2 id="inbox-placement-rate">Inbox Placement Rate: The Ground Truth Metric</h2>
+
+**Delivery rate** (sent emails that weren't hard bounced) is a misleading metric. An email can be "delivered" to a spam folder — it was technically accepted by the receiving server, just not placed in the inbox.
+
+**Inbox placement rate** answers the real question: what percentage of your emails are reaching the primary inbox vs. spam/promotions/junk?
+
+Industry estimates suggest the average cold email inbox placement rate is 40–60% for poorly maintained infrastructure and 80–95% for well-maintained infrastructure.
+
+**How to measure it**: You can't measure it directly from your sequencer (no visibility into where delivered emails landed). Use inbox placement testing tools:
+
+| Tool | What it does | Cost |
+|---|---|---|
+| GlockApps | Sends test emails to 100+ seed addresses, reports Gmail/Outlook/Yahoo inbox placement | $59–199/month |
+| Mail-Tester | SpamAssassin score + basic inbox test | Free (limited) |
+| MXToolbox Deliverability | DNS + authentication check with inbox placement indicator | $99/month |
+
+**Run inbox placement tests:**
+- Before every new campaign launch
+- Monthly health check
+- Immediately after any suspected deliverability issue
+
+---
+
+<h2 id="blacklist-monitoring">Blacklist Monitoring: Real-Time Alert vs. Weekly Check</h2>
+
+Over 100 IP and domain blacklists exist. The major ones (Spamhaus, SURBL, URIBL, Barracuda, Spamcop) affect inbox placement for large percentages of email recipients.
+
+**What a blacklisting means**: Your domain or IP is flagged as a spam source. Emails from blacklisted senders are blocked or heavily filtered by mail servers that reference that blacklist.
+
+**Manual monitoring**: Check [MXToolbox Blacklists](https://mxtoolbox.com/blacklists.aspx) — free check that queries 100+ blacklists. Check weekly minimum.
+
+**Automated monitoring**: Tools like MXToolbox Pro ($99/month) or platform-included monitoring send alerts within minutes of a new listing.
+
+**Response time matters enormously**:
+- Caught in 6 hours: Request delisting, most resolved in 24–48 hours, minimal campaign impact
+- Caught in 7 days (weekly check): 7 days of degraded deliverability before detection, 2–3 day delisting process = 10 days total
+
+For active campaigns, automated monitoring with fast alerts is operationally necessary.
+
+---
+
+<h2 id="authentication-analytics">Authentication Pass Rate</h2>
+
+DMARC aggregate reports (the reports sent to the email address in your `rua=` DMARC tag) tell you in detail whether SPF and DKIM are passing for your domain.
+
+**Set up DMARC reporting**: Your DMARC record includes `rua=mailto:youremail@yourdomain.com` — this address receives XML reports aggregating authentication results.
+
+**DMARC report services** (make XML readable):
+- dmarcian.com (free tier available)
+- MXToolbox DMARC Reporting ($99/month for full aggregation)
+- Postmark DMARC Digests (free)
+
+**What to look for in DMARC reports:**
+- Source IPs passing SPF/DKIM — confirm they're all legitimate sending sources
+- Unexpected sources (could indicate phishing attempting to use your domain)
+- Any IP you don't recognize — investigate and block at DMARC policy if needed
+
+---
+
+<h2 id="built-in-analytics">Why Built-In Infrastructure Analytics Matter**</h2>
+
+The traditional approach: check 5 different tools manually, compile data into a spreadsheet, review weekly. This works for 10 mailboxes. It breaks completely at 100.
+
+Infrastructure platforms with built-in analytics provide:
+
+**Unified Dashboard:**
+- All domains' reputation scores in one view
+- All mailboxes' health scores in one view
+- Blacklist status for all domains/IPs
+- Warmup progression for all active warmup processes
+- Alert history
+
+**Automated alerting:**
+- Slack/email notification when any domain drops from High to Medium
+- Instant alert on any blacklist detection
+- Warmup completion notification when a mailbox is campaign-ready
+- IP health degradation alert before campaign impact
+
+**Historical trending:**
+- Domain reputation trend graphs (are you improving or degrading over time?)
+- Per-mailbox health history (diagnose which specific mailboxes contributed to a campaign performance drop)
+
+**Cross-client comparison (for agencies):**
+- Which clients have the healthiest infrastructure?
+- Which clients need attention before they start affecting campaign results?
+- Onboarding status dashboard (which new clients are 7/28/28+ days into warmup?)
+
+---
+
+<h2 id="analytics-protocol">The Weekly Infrastructure Analytics Protocol</h2>
+
+For teams managing 20–100 mailboxes, this 30-minute weekly routine catches 90% of infrastructure problems before they affect campaign metrics:
+
+**Mondays (15 minutes):**
+- [ ] Google Postmaster: check reputation for all active sending domains
+- [ ] Spam rate check: any domains above 0.08% threshold?
+- [ ] Blacklist check: MXToolbox scan of all sending domains and IPs
+- [ ] Note any changes from last week
+
+**Campaign launch day (10 minutes):**
+- [ ] Run GlockApps inbox placement test for campaign domain/mailbox set
+- [ ] Confirm SPF/DKIM/DMARC passing for campaign domain
+- [ ] Verify Google Postmaster shows "High" for campaign domain
+
+**Monthly (30 minutes):**
+- [ ] Full DMARC report review for unexpected sources
+- [ ] Warmup completion review — which mailboxes finished, which need more time
+- [ ] Domain age review — any domains approaching 12–18 months warrants reputation audit
+- [ ] Infrastructure cost audit — are you paying for warmup/monitoring on inactive mailboxes?
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Campaign metrics (open rate, reply rate) are downstream of infrastructure metrics — track both separately
+- Domain reputation in Google Postmaster is the primary leading indicator; check weekly
+- Spam complaint rate above 0.10% triggers Google filtering — this is the critical threshold to watch
+- Inbox placement rate (not delivery rate) is the ground truth metric for deliverability quality
+- Built-in infrastructure analytics that aggregate all domains/mailboxes into one dashboard become essential at 20+ mailboxes
+- Automated blacklist monitoring with fast alerts is the difference between a 24-hour fix and a 10-day crisis
+
+For setting up infrastructure monitoring, see [How to Monitor and Optimize Cold Email Infrastructure Performance](/blog/monitor-optimize-cold-email-infrastructure). For the complete infrastructure stack, see [The Complete Cold Email Infrastructure Stack in 2026](/blog/complete-cold-email-infrastructure-stack).
+
+<ConversionCta
+  hook="coldBirds includes built-in analytics: domain reputation tracking, blacklist monitoring, warmup progression, and 6-hour health checks across all mailboxes — all in one dashboard."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

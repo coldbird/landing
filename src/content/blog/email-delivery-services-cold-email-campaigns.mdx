@@ -1,0 +1,201 @@
+# Top Email Delivery Services for Cold Email Campaigns (2026 Comparison)
+
+"Email delivery service" means different things depending on who you ask. Marketing teams think Mailchimp or SendGrid. Cold email teams need something entirely different — and using the wrong type of service is one of the most expensive infrastructure mistakes in outbound sales.
+
+Here's a clear breakdown of what options exist, why most popular email services don't work for cold email, and what to look for in the ones that do.
+
+---
+
+<h2 id="marketing-vs-cold-email">Marketing Email Services vs. Cold Email Infrastructure: Not the Same Thing</h2>
+
+The single most important distinction to understand before evaluating any "email sending service":
+
+| | Marketing Email (ESPs) | Cold Email Infrastructure |
+|---|---|---|
+| **Purpose** | Send to opt-in lists | Reach cold prospects |
+| **Examples** | Mailchimp, SendGrid, Klaviyo, Constant Contact | Google Workspace, Microsoft 365 |
+| **Sending model** | SMTP relay, shared IPs | Individual mailboxes with dedicated IPs |
+| **Volume** | 10,000–1M+ emails/send | 20–50 emails/mailbox/day |
+| **Recipient relationship** | Active subscribers who know you | Prospects who haven't heard from you |
+| **Terms of service** | Often prohibit cold email | Designed for business correspondence |
+| **Spam filter treatment** | Mass email filtering | Individual correspondence filtering |
+
+**Why you cannot use Mailchimp or SendGrid for cold email**:
+1. They prohibit it in their Terms of Service — your account will be suspended
+2. Their shared IP infrastructure is used for mass marketing emails — treated as bulk sender
+3. Gmail and Outlook filter differently based on the type of email infrastructure they detect
+
+<Callout type="warning">
+Using a marketing ESP (Mailchimp, Klaviyo, SendGrid) for cold prospecting email will get your account suspended and may carry legal risk. These platforms require opt-in lists and explicitly prohibit unsolicited commercial email.
+</Callout>
+
+---
+
+<h2 id="what-cold-email-needs">What Cold Email Actually Needs from an Email Delivery Service</h2>
+
+Cold email uses legitimate mailbox-to-mailbox delivery — the same way you'd send a real business email. Your cold email should look, smell, and behave exactly like a genuine individual business email.
+
+This means you need:
+1. **Real mailboxes** hosted on Google Workspace or Microsoft 365
+2. **Authenticated domains** with verified SPF, DKIM, and DMARC
+3. **Individual-volume sending** (20–50 emails/day per mailbox, not 50,000/hour)
+4. **Dedicated or isolated IP addresses** — not shared with bulk mailers
+
+The "service" that actually delivers your email is the underlying mail provider: Google Workspace or Microsoft 365. The sequencer tool (Instantly, Smartlead, etc.) is the campaign management layer on top.
+
+---
+
+<h2 id="google-workspace">Google Workspace as Cold Email Delivery Infrastructure</h2>
+
+Google Workspace (formerly G Suite) is the #1 underlying delivery infrastructure for cold email:
+
+**Why Google Workspace works:**
+- Gmail-to-Gmail delivery has the highest inbox placement rates for Google recipients
+- Google's business email infrastructure has excellent reputation across all inbox providers
+- Business Starter at $6/mailbox/month is cost-effective
+- Google Admin Console provides DNS/DKIM management
+- DMARC support is native
+
+**Technical specs:**
+- Daily send limit: 2,000 emails/day per mailbox (but keep at 40–50 for cold email safety)
+- SMTP server: `smtp.gmail.com` (port 587 or 465)
+- DKIM key: 2048-bit (Google Admin configures this)
+- SPF: `v=spf1 include:_spf.google.com ~all`
+
+**Who should use it:**
+- Everyone targeting Gmail recipients (consumer and business Gmail)
+- US-focused outreach
+- Most general B2B outreach (70%+ of business email globally is on Google)
+
+**Cost at scale:**
+- 50 mailboxes: $300/month (Business Starter)
+- 200 mailboxes: $1,200/month (Business Starter)
+- 500 mailboxes: $3,000/month (Business Starter)
+
+---
+
+<h2 id="microsoft-365">Microsoft 365 as Cold Email Delivery Infrastructure</h2>
+
+Microsoft 365 (formerly Office 365) is the second major delivery infrastructure used in cold email, often in combination with Google Workspace:
+
+**Why Microsoft 365 works:**
+- Exchange-to-Exchange delivery is critical for Fortune 500 companies (68% use Microsoft 365)
+- Microsoft's filtering treats Microsoft-originated email with higher built-in trust for Outlook/Exchange recipients
+- Business Basic at $6/mailbox/month matches Google Workspace pricing
+- Better deliverability to some enterprise recipients who receive more Google-based spam attempts
+
+**Technical specs:**
+- Daily send limit: 10,000 emails/day per mailbox (much higher, but keep at 40–50)
+- SMTP server: `smtp.office365.com` (port 587)
+- DKIM: Configured in Microsoft 365 Admin Center (1024-bit default; upgrade to 2048-bit recommended)
+- SPF: Added to DNS as TXT record
+
+**Who should use it:**
+- B2B teams targeting enterprise (Fortune 500, mid-market) with high Microsoft 365 prevalence
+- Teams pursuing U.S. federal contractors, defense, financial services, healthcare
+- As a component in a mixed Google + Microsoft infrastructure
+
+**Cost at scale:**
+- 50 mailboxes: $300/month (Business Basic)
+- 200 mailboxes: $1,200/month (Business Basic)
+
+---
+
+<h2 id="provider-mix">The Google + Microsoft Mix Strategy</h2>
+
+Advanced cold email teams run a deliberate mix of Google Workspace and Microsoft 365 mailboxes:
+
+**Why mix providers:**
+- Gmail processes Gmail → Gmail email differently from Microsoft → Gmail email
+- Microsoft processes Microsoft → Exchange email with higher native trust
+- Diversification reduces single-provider risk (if Google tightens filtering, Microsoft mailboxes maintain performance)
+- Following the destination mix of your prospect list: 60% Gmail recipients → lean Google; 70% Outlook recipients → lean Microsoft
+
+**Recommended starting mix for B2B outreach:**
+- 65% Google Workspace mailboxes
+- 35% Microsoft 365 mailboxes
+
+Adjust this ratio based on what your Google Postmaster Tools and Microsoft SNDS data tells you about comparative performance.
+
+<ProTip>
+Run the same email sequence from Google Workspace and Microsoft 365 mailboxes simultaneously to the same audience type for 2 weeks. Compare reply rates and inbox placement test results. This data will tell you the optimal provider mix for your specific ICP.
+</ProTip>
+
+---
+
+<h2 id="sequencers-as-delivery-layer">Sequencers: The Delivery Management Layer</h2>
+
+While Google Workspace and Microsoft 365 handle actual email delivery, you need a sequencer to manage campaigns. The sequencer connects to your mailboxes and sends on their behalf.
+
+**Key sequencer delivery settings:**
+
+| Setting | Recommendation |
+|---|---|
+| Daily send limit per mailbox | 40–50 (after warmup) |
+| Sending schedule | Business days, business hours (target timezone) |
+| Mailbox rotation | Enabled — distribute sends across all connected mailboxes |
+| Minimum delay between sends | 1–3 minutes (avoid burst sending patterns) |
+| Human-like send time variation | Enabled — randomize send times within window |
+| Bounce handling | Automatic hard bounce removal |
+
+**Top sequencers for cold email campaigns (2026):**
+
+| Sequencer | Best for | Price |
+|---|---|---|
+| Instantly | Most users, best community, includes warmup | $37/month |
+| Smartlead | Best rotation features, developer-friendly | $39/month |
+| PlusVibe | Growing platform, strong team features | $49/month |
+| Email Bison | Budget option, good for starting out | $19/month |
+| Outreach | Enterprise teams, deep Salesforce integration | $100+/user/month |
+
+---
+
+<h2 id="transactional-vs-cold">What About Transactional Email Services?</h2>
+
+Teams sometimes ask about using transactional email services (SendGrid API, Postmark, Amazon SES) for cold email. The answer is no, for three reasons:
+
+1. **Terms of service**: All major transactional email providers prohibit cold prospecting email in their terms
+2. **Infrastructure mismatch**: Transactional services are optimized for high-volume individual emails (like purchase confirmations), not structured cold outreach from specific identities
+3. **Filtering treatment**: Email from SendGrid's infrastructure is treated differently by inbox providers than email from Google Workspace or Microsoft 365 business mailboxes
+
+The one legitimate use case: if you're sending automated triggered emails to prospects who have already replied (e.g., a booking confirmation after a prospect booked a call), transactional email services are appropriate.
+
+---
+
+<h2 id="infrastructure-platform-delivery">Infrastructure Platforms as a Delivery Service**</h2>
+
+Managed infrastructure platforms (a growing category in 2025–2026) bundle the Google/Microsoft mailbox provisioning, DNS configuration, warmup, and monitoring into a single service:
+
+**What they provide:**
+- Provision and manage Google Workspace + Microsoft 365 accounts on your behalf
+- Configure and verify DNS records automatically
+- Run warmup programs
+- Monitor health and suspend degraded mailboxes automatically
+- Connect to your sequencer via native integration
+
+**Cost comparison vs. self-managed:**
+
+At 50 mailboxes:
+- Self-managed Google Workspace: $300 + warmup ($750) + monitoring ($59) = $1,109/month + 6+ hours management time
+- Full-stack infrastructure platform: $750–1,000/month, ~1 hour management time
+
+At 200 mailboxes, the time savings become the primary value driver.
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Marketing email services (Mailchimp, SendGrid, Klaviyo) are not for cold email — prohibited by ToS and wrong infrastructure type
+- Cold email delivery infrastructure is Google Workspace and/or Microsoft 365 mailboxes, not SMTP relay services
+- Run a deliberate Google + Microsoft mix for B2B outreach (65/35 is a solid starting point)
+- Sequencers (Instantly, Smartlead, etc.) manage campaigns but Google/Microsoft do the actual delivery
+- Infrastructure platforms bundle mailbox provisioning, DNS, warmup, and monitoring into full-stack delivery services
+- Total delivery infrastructure cost: $150–400/month for small operations; $1,500–5,000/month for agencies
+
+For a complete infrastructure breakdown, see [The Complete Cold Email Infrastructure Stack in 2026](/blog/complete-cold-email-infrastructure-stack). For detailed pricing, see [Cold Email Infrastructure Pricing: What Plans Actually Cost in 2026](/blog/cold-email-infrastructure-pricing).
+
+<ConversionCta
+  hook="Cold email delivery infrastructure built right: Google Workspace + Microsoft 365 mailboxes with dedicated IPs, automated DNS, and built-in warmup. Start with 20 free isolated mailboxes."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>
