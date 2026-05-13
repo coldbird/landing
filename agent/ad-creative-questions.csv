@@ -1,0 +1,706 @@
+Layer_Number,Layer_Name,Buyer_Persona,Question,Format
+1,Awareness,Agency Founder,"Why are my clients' emails landing in spam even when I do everything right?",Video
+1,Awareness,Agency Founder,"Is there actually a way to run 300+ mailboxes without burning them all out?",Poster
+1,Awareness,Agency Founder,"What's causing my deliverability to tank after scaling past 100 mailboxes?",Video
+1,Awareness,Agency Founder,"Why does every tool promise inbox placement but deliver junk folder?",Video
+1,Awareness,Agency Founder,"How are other agencies managing 500+ mailboxes without a full ops team?",Poster
+1,Awareness,Agency Founder,"Is the real bottleneck in my agency the email infrastructure — not the copy?",Video
+1,Awareness,Agency Founder,"Why do I keep losing clients when the copy is good but the emails don't get seen?",Video
+1,Awareness,Agency Founder,"What would it take to double my mailbox count without doubling my support headaches?",Poster
+1,Awareness,Agency Founder,"Can I actually scale cold email infrastructure predictably or is it always chaos?",Video
+1,Awareness,Agency Founder,"Why is managing DNS records still a manual nightmare in 2025?",Poster
+1,Awareness,Agency Founder,"What happens to my agency revenue when one domain gets blacklisted?",Video
+1,Awareness,Agency Founder,"Is there a platform built specifically for agencies running cold email at scale?",Poster
+1,Awareness,Agency Founder,"How much revenue am I losing every month to deliverability issues I can't see?",Video
+1,Awareness,Agency Founder,"What does 99% inbox placement actually look like in practice?",Video
+1,Awareness,Agency Founder,"Why do I need three different tools just to manage warmup, sending, and monitoring?",Poster
+1,Awareness,VP Sales,"Why are my SDRs booking fewer meetings despite sending more emails?",Video
+1,Awareness,VP Sales,"Is cold email even working for B2B anymore or are we wasting budget?",Video
+1,Awareness,VP Sales,"What's actually causing our reply rates to keep dropping quarter over quarter?",Poster
+1,Awareness,VP Sales,"Are we using the right infrastructure or just blaming the copy for bad results?",Video
+1,Awareness,VP Sales,"How much pipeline are we losing because our emails never reach the inbox?",Video
+1,Awareness,VP Sales,"What does a properly run cold email program look like at our scale?",Poster
+1,Awareness,VP Sales,"Why does our outbound feel broken even when we hire better SDRs?",Video
+1,Awareness,VP Sales,"Is there a way to fix our cold email results without a 6-month IT project?",Video
+1,Awareness,VP Sales,"What would 30% better inbox placement do for our pipeline numbers?",Poster
+1,Awareness,VP Sales,"Are we sending thousands of emails that nobody ever sees?",Video
+1,Awareness,VP Sales,"Why does our open rate look fine but booked meetings keep declining?",Poster
+1,Awareness,VP Sales,"What's the one thing most VP Sales get wrong about cold email infrastructure?",Video
+1,Awareness,VP Sales,"Is our email domain slowly getting blacklisted without us knowing?",Video
+1,Awareness,VP Sales,"How do companies with 5x our results manage their cold email infrastructure?",Poster
+1,Awareness,VP Sales,"What would it mean for quota attainment if every email actually landed in the inbox?",Video
+1,Awareness,SDR Director,"How do I give 25 SDRs a clean, separate sending environment without IT drama?",Video
+1,Awareness,SDR Director,"Why are my reps' emails going to spam even from our main domain?",Poster
+1,Awareness,SDR Director,"What's the safest way to scale SDR outreach without risking our brand domain?",Video
+1,Awareness,SDR Director,"Is there a tool my team can actually use without a 40-hour onboarding?",Video
+1,Awareness,SDR Director,"How do top SDR teams protect their sending reputation at scale?",Poster
+1,Awareness,SDR Director,"What does email deliverability monitoring look like for a 25-person SDR team?",Video
+1,Awareness,SDR Director,"Why do we keep burning through domains faster than we can set them up?",Video
+1,Awareness,SDR Director,"Is there a platform that gives me visibility across all my reps' mailboxes in one place?",Poster
+1,Awareness,SDR Director,"What's the real cost of an SDR whose emails never reach the decision maker?",Video
+1,Awareness,SDR Director,"How do I stop playing whack-a-mole with blacklists and DNS issues?",Poster
+1,Awareness,SDR Director,"What would a centralised cold email command center look like for my team?",Video
+1,Awareness,SDR Director,"Why are enterprise buyers finally talking about email infrastructure?",Poster
+1,Awareness,SDR Director,"Is it possible to onboard a new SDR to a clean sending environment in under an hour?",Video
+1,Awareness,SDR Director,"What are the signs our cold email infrastructure is silently killing our pipeline?",Both
+1,Awareness,SDR Director,"How do high-performing SDR teams set up domains and mailboxes?",Video
+1,Awareness,Solo Operator,"Why are my cold emails going to spam when I follow all the rules?",Video
+1,Awareness,Solo Operator,"Is there a way to set up professional cold email infrastructure without being a DNS expert?",Poster
+1,Awareness,Solo Operator,"How do I run 25 mailboxes solo without it becoming a second full-time job?",Video
+1,Awareness,Solo Operator,"What's the minimum setup I need to send cold emails that actually land in inbox?",Poster
+1,Awareness,Solo Operator,"Am I doing something wrong or is cold email just broken for solo operators?",Video
+1,Awareness,Solo Operator,"Why do I keep spending hours on setup only to get blacklisted a week later?",Video
+1,Awareness,Solo Operator,"Is there a platform that does the technical heavy lifting so I can focus on outreach?",Poster
+1,Awareness,Solo Operator,"What does a proper warmup actually do and why does everyone say it matters?",Video
+1,Awareness,Solo Operator,"Why am I paying for 5 different tools when other freelancers seem to use one?",Poster
+1,Awareness,Solo Operator,"How do I know if my emails are landing in inbox or spam right now?",Video
+1,Awareness,Solo Operator,"What's the cheapest way to run cold email professionally without sacrificing deliverability?",Poster
+1,Awareness,Solo Operator,"Is there an all-in-one cold email infrastructure tool that doesn't require an engineer?",Video
+1,Awareness,Solo Operator,"How do successful solo operators manage domain health across multiple clients?",Video
+1,Awareness,Solo Operator,"What is DMARC and why does everyone keep saying I need to set it up?",Poster
+1,Awareness,Solo Operator,"Why did my reply rates drop 60% overnight and what do I do about it?",Video
+1,Awareness,RevOps Manager,"Why doesn't my cold email stack talk to our Salesforce data properly?",Video
+1,Awareness,RevOps Manager,"What's the ROI of fixing cold email infrastructure vs. buying more leads?",Poster
+1,Awareness,RevOps Manager,"How do I get visibility into which mailboxes are underperforming across the whole team?",Video
+1,Awareness,RevOps Manager,"Is our current email infrastructure creating data silos that break our reporting?",Poster
+1,Awareness,RevOps Manager,"What's the cleanest way to integrate cold email infrastructure with our CRM stack?",Video
+1,Awareness,RevOps Manager,"How much of our pipeline data is inaccurate because of deliverability blind spots?",Video
+1,Awareness,RevOps Manager,"Why can't I get a single dashboard view of our entire cold outreach operation?",Poster
+1,Awareness,RevOps Manager,"What does best-in-class cold email infrastructure look like for a 150-person company?",Video
+1,Awareness,RevOps Manager,"How do other RevOps teams attribute pipeline to cold email accurately?",Poster
+1,Awareness,RevOps Manager,"Is there a way to automate mailbox provisioning so I stop doing it manually?",Video
+1,Awareness,RevOps Manager,"What happens to our sequence performance when email infrastructure is unreliable?",Video
+1,Awareness,RevOps Manager,"How do I explain cold email infrastructure ROI to the CFO in one slide?",Poster
+1,Awareness,RevOps Manager,"What are the hidden infrastructure costs killing our outbound efficiency?",Video
+1,Awareness,RevOps Manager,"Why does our Outreach/Apollo setup underperform even with good copy?",Poster
+1,Awareness,RevOps Manager,"Is there a modern cold email infrastructure platform built for ops teams?",Video
+1,Awareness,Compliance/InfoSec,"What are the data risks of running cold email on shared infrastructure?",Poster
+1,Awareness,Compliance/InfoSec,"Is our cold email vendor SOC2 certified and does it matter?",Video
+1,Awareness,Compliance/InfoSec,"How do I know if our outbound email practices are GDPR compliant?",Poster
+1,Awareness,Compliance/InfoSec,"What would a data breach via our cold email vendor cost us in fines?",Video
+1,Awareness,Compliance/InfoSec,"Can cold email infrastructure expose us to HIPAA liability?",Poster
+1,Awareness,Compliance/InfoSec,"What should I be asking our cold email vendor about security controls?",Video
+1,Awareness,Compliance/InfoSec,"Is cross-tenant data isolation standard or an enterprise add-on?",Poster
+1,Awareness,Compliance/InfoSec,"What's the vendor risk profile of most cold email infrastructure tools?",Video
+1,Awareness,Compliance/InfoSec,"How do compliant companies run cold outreach at scale without legal exposure?",Both
+1,Awareness,Compliance/InfoSec,"What audit trails should our email infrastructure tool provide?",Poster
+1,Awareness,Compliance/InfoSec,"Why is InfoSec suddenly being pulled into cold email vendor reviews?",Video
+1,Awareness,Compliance/InfoSec,"What does a DPA look like for a cold email infrastructure vendor?",Poster
+1,Awareness,Compliance/InfoSec,"Is our current email setup creating undisclosed third-party data exposure?",Video
+1,Awareness,Compliance/InfoSec,"How do I build a security case for replacing our cold email infrastructure?",Poster
+1,Awareness,Compliance/InfoSec,"What questions should legal ask before we renew our outbound email contract?",Video
+1,Awareness,Developer/CTO,"Is there a cold email infrastructure platform with a real API — not just webhooks?",Poster
+1,Awareness,Developer/CTO,"Can I programmatically provision mailboxes and domains without clicking through a UI?",Video
+1,Awareness,Developer/CTO,"What's the uptime SLA on most cold email infrastructure providers?",Poster
+1,Awareness,Developer/CTO,"Why do most email infrastructure tools treat API access as an afterthought?",Video
+1,Awareness,Developer/CTO,"How do I embed cold email infrastructure into our product without building it from scratch?",Video
+1,Awareness,Developer/CTO,"Is there a platform where I can spin up 500 mailboxes via API in under 5 minutes?",Poster
+1,Awareness,Developer/CTO,"What does white-label cold email infrastructure look like at the API level?",Video
+1,Awareness,Developer/CTO,"Why are we spending engineering cycles on email warmup instead of our core product?",Poster
+1,Awareness,Developer/CTO,"What's the rate limit and throughput ceiling of popular email infrastructure APIs?",Video
+1,Awareness,Developer/CTO,"Can I get webhook events for blacklist hits and deliverability drops in real time?",Poster
+2,Interest,Agency Founder,"What would my agency look like if deliverability wasn't a daily fire drill?",Video
+2,Interest,Agency Founder,"How much does one blacklisted domain actually cost an agency in client churn?",Poster
+2,Interest,Agency Founder,"What's the difference between agencies that scale past $2M ARR and those that stall?",Video
+2,Interest,Agency Founder,"How do top cold email agencies manage 1,000+ mailboxes without burning out their ops team?",Video
+2,Interest,Agency Founder,"What does a healthy cold email infrastructure audit look like?",Poster
+2,Interest,Agency Founder,"Can I see a real before/after of an agency that fixed their infrastructure?",Video
+2,Interest,Agency Founder,"What KPIs should I track to know if my email infrastructure is healthy?",Poster
+2,Interest,Agency Founder,"What would my client retention look like if deliverability was consistently above 95%?",Video
+2,Interest,Agency Founder,"How long does it actually take to set up and warm up a new client domain properly?",Video
+2,Interest,Agency Founder,"What's the fastest path from new domain to sending 500 emails per day safely?",Poster
+2,Interest,Agency Founder,"How does inbox isolation work when I have 30 clients on the same platform?",Video
+2,Interest,Agency Founder,"What do agencies who run 10+ clients simultaneously use for infrastructure?",Both
+2,Interest,Agency Founder,"What's the ROI of switching infrastructure platforms for a 320-mailbox agency?",Poster
+2,Interest,Agency Founder,"How do I know if my current warmup tool is actually working?",Video
+2,Interest,Agency Founder,"What would happen to my agency if I could onboard a new client domain in 24 hours?",Video
+2,Interest,VP Sales,"What would our pipeline look like if we fixed the infrastructure and not just the copy?",Video
+2,Interest,VP Sales,"How much money are we wasting on SDR salaries if their emails never land?",Poster
+2,Interest,VP Sales,"Can I see proof that fixing email deliverability actually moves booked meetings?",Video
+2,Interest,VP Sales,"What does the best-run outbound motion look like at a Series B company?",Video
+2,Interest,VP Sales,"How do I explain infrastructure ROI to my CFO without getting technical?",Poster
+2,Interest,VP Sales,"What does a $50K/mo pipeline improvement look like from better deliverability?",Video
+2,Interest,VP Sales,"Which companies like ours have fixed their cold email results with infrastructure changes?",Both
+2,Interest,VP Sales,"What's the fastest way to improve booked meetings without hiring more SDRs?",Video
+2,Interest,VP Sales,"How do I benchmark our current cold email performance against industry standards?",Poster
+2,Interest,VP Sales,"What does a 3x improvement in reply rate actually look like in booked demos?",Video
+2,Interest,VP Sales,"If my emails had 90% inbox placement, what would change about our outbound?",Poster
+2,Interest,VP Sales,"What's the minimum viable cold email infrastructure for a 12-person SDR team?",Video
+2,Interest,VP Sales,"How do companies with twice our headcount get 5x the meetings from cold email?",Video
+2,Interest,VP Sales,"Is there a success story from a company at our exact stage?",Both
+2,Interest,VP Sales,"What would my board think if I showed them pipeline generated by fixing infrastructure?",Poster
+2,Interest,SDR Director,"What does a world-class SDR email setup look like from the ops side?",Video
+2,Interest,SDR Director,"How do I give each SDR a clean, protected sending environment without building it myself?",Poster
+2,Interest,SDR Director,"What's the average time wasted per week on infrastructure issues per SDR?",Video
+2,Interest,SDR Director,"Can I see a walkthrough of how a 25-person SDR team manages their domains?",Video
+2,Interest,SDR Director,"What's the difference between shared and dedicated IP infrastructure for SDR teams?",Poster
+2,Interest,SDR Director,"How do I monitor 150+ mailboxes without spending 3 hours a day on dashboards?",Video
+2,Interest,SDR Director,"What happens to SDR morale when their emails are invisible to prospects?",Video
+2,Interest,SDR Director,"Is there a tool that auto-detects when a mailbox is underperforming?",Poster
+2,Interest,SDR Director,"What does a smooth domain rotation strategy look like for outbound SDR teams?",Video
+2,Interest,SDR Director,"How quickly can I spin up a new SDR with a clean sending identity?",Both
+2,Interest,SDR Director,"What's the cost of one misdelivered campaign across 25 SDRs?",Poster
+2,Interest,SDR Director,"Can I see how other SDR directors manage DNS and warming in bulk?",Video
+2,Interest,SDR Director,"What would a centralised dashboard for all my SDRs' domain health look like?",Video
+2,Interest,SDR Director,"How do I protect the company's primary domain while running aggressive outbound?",Poster
+2,Interest,SDR Director,"What's the fastest way to spot a blacklist hit before it kills the whole team's quota?",Video
+2,Interest,Solo Operator,"What would my freelance business look like if I never had a deliverability problem again?",Video
+2,Interest,Solo Operator,"How do other solo operators running 20+ clients manage all their domains?",Video
+2,Interest,Solo Operator,"Is there a way to charge clients more because my infrastructure is provably better?",Poster
+2,Interest,Solo Operator,"What does a healthy warmup curve actually look like for a new domain?",Video
+2,Interest,Solo Operator,"How long until a new domain is ready to send at full volume?",Poster
+2,Interest,Solo Operator,"Can I see a real example of someone scaling from 5 to 25 mailboxes?",Video
+2,Interest,Solo Operator,"What's the cheapest way to run cold email that still delivers professional results?",Poster
+2,Interest,Solo Operator,"How do I know if my DNS setup is correct without hiring an expert?",Video
+2,Interest,Solo Operator,"What does good vs bad inbox placement look like in practice?",Both
+2,Interest,Solo Operator,"Is there a tool that tells me exactly what's wrong with my domain health?",Poster
+2,Interest,Solo Operator,"What would happen to my revenue if I stopped losing clients to deliverability issues?",Video
+2,Interest,Solo Operator,"How do top freelancers set up new client domains in hours, not days?",Video
+2,Interest,Solo Operator,"What's the minimum I need to spend to get professional cold email infrastructure?",Poster
+2,Interest,Solo Operator,"What are the most common mistakes solo operators make with email setup?",Video
+2,Interest,Solo Operator,"How do I show clients proof that their emails are reaching the inbox?",Both
+2,Interest,RevOps Manager,"What does a fully integrated cold email infrastructure look like in a RevOps stack?",Video
+2,Interest,RevOps Manager,"How do companies with best-in-class outbound connect their email data to their CRM?",Poster
+2,Interest,RevOps Manager,"What's the data model behind a well-instrumented cold email operation?",Video
+2,Interest,RevOps Manager,"Can I see how infrastructure changes translate to pipeline metrics?",Video
+2,Interest,RevOps Manager,"What would it mean for our forecasting if email deliverability was a tracked metric?",Poster
+2,Interest,RevOps Manager,"How do RevOps teams at 150-person companies handle mailbox provisioning at scale?",Video
+2,Interest,RevOps Manager,"What integrations does a modern cold email platform need to fit into an existing stack?",Poster
+2,Interest,RevOps Manager,"Can I see a walkthrough of API-based mailbox provisioning?",Video
+2,Interest,RevOps Manager,"What does sequence performance look like with reliable vs unreliable infrastructure?",Both
+2,Interest,RevOps Manager,"How do I get attribution data from cold email into Salesforce automatically?",Video
+2,Interest,RevOps Manager,"What does a cold email infrastructure audit checklist look like for RevOps?",Poster
+2,Interest,RevOps Manager,"How do I build a business case for infrastructure investment using pipeline data?",Video
+2,Interest,RevOps Manager,"What metrics should RevOps track to measure email infrastructure health?",Poster
+2,Interest,RevOps Manager,"Is there a platform that gives me programmatic control over the whole cold email stack?",Video
+2,Interest,RevOps Manager,"How do I prevent infrastructure changes from breaking our existing sequences?",Both
+2,Interest,Compliance/InfoSec,"What does a SOC2 Type II report actually say about email infrastructure vendors?",Poster
+2,Interest,Compliance/InfoSec,"Can I see a sample DPA from a cold email infrastructure provider?",Video
+2,Interest,Compliance/InfoSec,"What does cross-tenant data isolation look like under the hood?",Poster
+2,Interest,Compliance/InfoSec,"How do compliant healthcare-adjacent companies run cold outreach without legal risk?",Video
+2,Interest,Compliance/InfoSec,"What's the standard vendor security questionnaire response for cold email tools?",Poster
+2,Interest,Compliance/InfoSec,"Is there a cold email platform with a documented audit trail for every email sent?",Video
+2,Interest,Compliance/InfoSec,"What would a data breach from our email vendor look like in terms of liability?",Both
+2,Interest,Compliance/InfoSec,"How do I validate that a vendor's encryption claims are real and auditable?",Poster
+2,Interest,Compliance/InfoSec,"What compliance artifacts should I request before signing a cold email vendor contract?",Video
+2,Interest,Compliance/InfoSec,"How do GDPR-compliant companies manage prospect data in their email infrastructure?",Poster
+2,Interest,Compliance/InfoSec,"What's the difference between GDPR compliance and GDPR readiness in email tools?",Video
+2,Interest,Compliance/InfoSec,"Can I see a live demo of the security controls inside the platform?",Video
+2,Interest,Compliance/InfoSec,"What does a vendor security review timeline look like for cold email tools?",Poster
+2,Interest,Compliance/InfoSec,"How do companies balance aggressive cold email with data privacy obligations?",Video
+2,Interest,Compliance/InfoSec,"What should my CISO know about cold email infrastructure before we sign?",Both
+2,Interest,Developer/CTO,"What does a full API reference look like for cold email infrastructure provisioning?",Poster
+2,Interest,Developer/CTO,"Can I see a live demo of spinning up 100 mailboxes via API?",Video
+2,Interest,Developer/CTO,"What's the architecture for embedding cold email infrastructure into a SaaS product?",Both
+2,Interest,Developer/CTO,"How do other technical founders use cold email infra as a product layer?",Video
+2,Interest,Developer/CTO,"What's the latency on mailbox provisioning API calls?",Poster
+2,Interest,Developer/CTO,"Is there SDK support or only raw REST API?",Video
+2,Interest,Developer/CTO,"What webhook events fire when a domain hits a blacklist?",Poster
+2,Interest,Developer/CTO,"How does the platform handle rate limiting and queue management at scale?",Video
+2,Interest,Developer/CTO,"What does the uptime history look like for the API endpoints?",Poster
+2,Interest,Developer/CTO,"Can I get a sandbox environment to test provisioning before going live?",Video
+3,Click,Agency Founder,"What makes coldBirds different from Instantly or Smartlead for agency scale?",Video
+3,Click,Agency Founder,"Can I see the pricing before I have to talk to sales?",Poster
+3,Click,Agency Founder,"What does 'managed infrastructure' actually mean — what am I not doing anymore?",Video
+3,Click,Agency Founder,"How many mailboxes can I run per client account and is there a cap?",Poster
+3,Click,Agency Founder,"If I click 'See Demo', will I see a real product or a sales pitch?",Video
+3,Click,Agency Founder,"What do I get in the free trial — full access or a stripped version?",Poster
+3,Click,Agency Founder,"Does coldBirds replace my current setup or sit alongside it?",Video
+3,Click,Agency Founder,"Who is coldBirds actually built for — agencies or in-house teams?",Poster
+3,Click,Agency Founder,"How long does it take to migrate my existing mailboxes over?",Video
+3,Click,Agency Founder,"Is there a case study from an agency at my exact scale?",Both
+3,Click,Agency Founder,"What's the catch? Why isn't everyone using this?",Video
+3,Click,Agency Founder,"If I book a demo, will I get a pushy sales call or an actual product walkthrough?",Poster
+3,Click,Agency Founder,"Can I see the dashboard before signing up?",Video
+3,Click,Agency Founder,"What happens if I sign up and it doesn't work — can I get my money back?",Poster
+3,Click,Agency Founder,"How is coldBirds priced — per mailbox, per seat, or flat rate?",Video
+3,Click,VP Sales,"Does this fix the actual problem or just add another tool to manage?",Video
+3,Click,VP Sales,"Can I show this to my CFO with a 1-page ROI summary?",Poster
+3,Click,VP Sales,"How long until we see results after switching?",Video
+3,Click,VP Sales,"Do I need IT involved to get started?",Poster
+3,Click,VP Sales,"Is there a version for companies our size or is this built for agencies?",Video
+3,Click,VP Sales,"What does 'book a demo' actually look like — call with a SE or recorded walkthrough?",Poster
+3,Click,VP Sales,"If I click through, will I be in a 45-minute discovery call or see the product immediately?",Video
+3,Click,VP Sales,"Is there customer evidence from a company like ours?",Both
+3,Click,VP Sales,"What's the contract structure — monthly or annual commitment?",Poster
+3,Click,VP Sales,"What would my SDRs' day look like 30 days after switching?",Video
+3,Click,VP Sales,"Is this a replacement for our sequencer or infrastructure underneath it?",Poster
+3,Click,VP Sales,"Can I pilot this with one SDR before rolling it out to the team?",Video
+3,Click,VP Sales,"What's the simplest way to explain this to my team lead?",Poster
+3,Click,VP Sales,"Does this require changing our current sequences or just the infrastructure?",Video
+3,Click,VP Sales,"What's the fastest path from signup to first email sent?",Both
+3,Click,SDR Director,"Is this compatible with Outreach/Apollo/Salesloft or does it replace them?",Poster
+3,Click,SDR Director,"Can I see a dashboard with all 25 of my SDRs' domain health at once?",Video
+3,Click,SDR Director,"What does onboarding look like for a 25-person team?",Video
+3,Click,SDR Director,"Will there be a dedicated person helping me set this up?",Poster
+3,Click,SDR Director,"How quickly can I spin up new mailboxes for a new SDR hire?",Video
+3,Click,SDR Director,"Is there SSO and role-based access for my team?",Poster
+3,Click,SDR Director,"What do other SDR Directors say about the implementation?",Both
+3,Click,SDR Director,"Does this come with documentation or do I need to rely on support?",Video
+3,Click,SDR Director,"What's the SLA for support response when something breaks mid-campaign?",Poster
+3,Click,SDR Director,"Can I book a technical deep-dive instead of a generic demo?",Video
+3,Click,SDR Director,"Is there a trial period with real mailboxes — not just a sandbox?",Both
+3,Click,SDR Director,"What's the implementation timeline for a company our size?",Poster
+3,Click,SDR Director,"Will we need an IT ticket to get started or can I self-serve?",Video
+3,Click,SDR Director,"Do you manage the DNS setup or do I have to do that myself?",Poster
+3,Click,SDR Director,"What happens to my existing warmup progress if we switch?",Video
+3,Click,Solo Operator,"What's the actual price — not 'contact us', real numbers?",Poster
+3,Click,Solo Operator,"Can I start with 5 mailboxes and scale later without a penalty?",Video
+3,Click,Solo Operator,"Is this something I can set up by myself or will I need help?",Poster
+3,Click,Solo Operator,"What's included vs. what costs extra?",Video
+3,Click,Solo Operator,"Is there a monthly plan or annual only?",Poster
+3,Click,Solo Operator,"Does this work with my current email provider — Google Workspace, Namecheap, etc.?",Video
+3,Click,Solo Operator,"If I click the CTA, will I be pressured into an annual plan immediately?",Poster
+3,Click,Solo Operator,"Is there a free tier or money-back guarantee?",Video
+3,Click,Solo Operator,"What's the simplest way to get started this week?",Poster
+3,Click,Solo Operator,"Can I see what the dashboard actually looks like before signing up?",Video
+3,Click,Solo Operator,"What do other freelancers like me say about it?",Both
+3,Click,Solo Operator,"How long does the initial setup actually take?",Poster
+3,Click,Solo Operator,"Is this better value than what I'm currently using?",Video
+3,Click,Solo Operator,"Can I manage multiple clients from one login?",Poster
+3,Click,Solo Operator,"What does 'book a call' actually mean — is this a sales call or onboarding?",Video
+3,Click,RevOps Manager,"Does coldBirds have a Salesforce integration out of the box?",Poster
+3,Click,RevOps Manager,"What does the API documentation look like?",Video
+3,Click,RevOps Manager,"Can I provision mailboxes programmatically or only through the UI?",Poster
+3,Click,RevOps Manager,"Is there a data export for our BI tools?",Video
+3,Click,RevOps Manager,"What events does the webhook system fire?",Poster
+3,Click,RevOps Manager,"Is there a native integration with Outreach or Salesloft?",Video
+3,Click,RevOps Manager,"Does the platform give me data I can pipe into our pipeline reporting?",Both
+3,Click,RevOps Manager,"How do other RevOps managers use coldBirds alongside their sequencer?",Video
+3,Click,RevOps Manager,"What does implementation look like — do I need dev resources?",Poster
+3,Click,RevOps Manager,"Is there a sandbox environment for testing before production rollout?",Video
+3,Click,RevOps Manager,"What's the data retention policy on email logs?",Poster
+3,Click,RevOps Manager,"Can I get a technical demo focused on integrations rather than the product UI?",Video
+3,Click,RevOps Manager,"What does a typical RevOps team use coldBirds for day-to-day?",Both
+3,Click,RevOps Manager,"Does coldBirds have multi-environment support (dev/staging/prod)?",Poster
+3,Click,RevOps Manager,"Is there SSO and audit logs for our IT team?",Video
+3,Click,Compliance/InfoSec,"Is there a security page with SOC2 report and penetration test results?",Poster
+3,Click,Compliance/InfoSec,"Where is my data stored — US, EU, or multi-region?",Video
+3,Click,Compliance/InfoSec,"Can I get a DPA signed before starting a trial?",Poster
+3,Click,Compliance/InfoSec,"Is cross-tenant isolation enforced at the infrastructure level?",Video
+3,Click,Compliance/InfoSec,"What does your incident response SLA look like?",Poster
+3,Click,Compliance/InfoSec,"Can I fill out our vendor security questionnaire before the sales call?",Video
+3,Click,Compliance/InfoSec,"Is there an audit log for all emails sent through the platform?",Poster
+3,Click,Compliance/InfoSec,"Do you have a named DPO and a published privacy policy?",Video
+3,Click,Compliance/InfoSec,"What's the process for a data breach notification?",Poster
+3,Click,Compliance/InfoSec,"Can I see your subprocessor list?",Video
+3,Click,Compliance/InfoSec,"Is encryption at rest and in transit documented and auditable?",Poster
+3,Click,Compliance/InfoSec,"Can I get a technical security briefing with your infosec team?",Video
+3,Click,Compliance/InfoSec,"Is there role-based access control with detailed audit trails?",Poster
+3,Click,Compliance/InfoSec,"Do you support SAML SSO for enterprise access management?",Video
+3,Click,Compliance/InfoSec,"Can I get a copy of your last pentest report under NDA?",Both
+3,Click,Developer/CTO,"Is there a developer docs page I can read right now without signing up?",Poster
+3,Click,Developer/CTO,"What's the API authentication method — OAuth2, API key, or JWT?",Video
+3,Click,Developer/CTO,"Is there a Postman collection or OpenAPI spec available?",Poster
+3,Click,Developer/CTO,"Can I see real code examples for mailbox provisioning?",Video
+3,Click,Developer/CTO,"What's the rate limit per minute on API calls?",Poster
+3,Click,Developer/CTO,"Does your API support idempotency keys?",Video
+3,Click,Developer/CTO,"Is there a changelog for API version updates?",Poster
+3,Click,Developer/CTO,"Do you have an uptime status page I can check right now?",Video
+3,Click,Developer/CTO,"Can I get a dedicated sandbox without a sales call?",Poster
+3,Click,Developer/CTO,"Is there a developer Slack community or Discord?",Both
+4,Engagement,Agency Founder,"Does this page show me exactly how coldBirds handles multi-client isolation?",Video
+4,Engagement,Agency Founder,"Is there a live product demo I can watch without scheduling a call?",Video
+4,Engagement,Agency Founder,"Does the page answer the question: how is this different from Smartlead?",Poster
+4,Engagement,Agency Founder,"Can I see real numbers from agencies currently using this?",Both
+4,Engagement,Agency Founder,"Is there a comparison chart between coldBirds and my current tool?",Poster
+4,Engagement,Agency Founder,"Does the page make me feel like this was built for agency owners specifically?",Video
+4,Engagement,Agency Founder,"Can I see a case study from an agency at $1M+ ARR?",Both
+4,Engagement,Agency Founder,"Is the pricing immediately visible or do I have to scroll or click?",Poster
+4,Engagement,Agency Founder,"Does the page explain what happens to my current setup when I migrate?",Video
+4,Engagement,Agency Founder,"Is there a 'how it works' section that doesn't require a PhD to understand?",Video
+4,Engagement,Agency Founder,"Can I see testimonials from people who sound like me — agency founders, not SDRs?",Both
+4,Engagement,Agency Founder,"Does the hero section tell me what this is in under 5 seconds?",Poster
+4,Engagement,Agency Founder,"Is there a comparison table against competitor tools I already use?",Poster
+4,Engagement,Agency Founder,"Does the page have a clear, single CTA or does it scatter my attention?",Video
+4,Engagement,Agency Founder,"Can I see what 'inbox isolation' actually means in a visual format?",Video
+4,Engagement,VP Sales,"Does this landing page speak to me or does it feel like it's for technical people?",Video
+4,Engagement,VP Sales,"Can I find a 1-line ROI summary in the first scroll of the page?",Poster
+4,Engagement,VP Sales,"Is there a customer quote from a VP Sales or revenue leader?",Both
+4,Engagement,VP Sales,"Does the page show business outcomes (meetings booked) or just technical features?",Video
+4,Engagement,VP Sales,"Is there a simple diagram showing how this fits into our current process?",Poster
+4,Engagement,VP Sales,"Can I find a CFO-ready stat in the first 3 seconds on the page?",Poster
+4,Engagement,VP Sales,"Does the page explain what I have to DO to get started or just what the product does?",Video
+4,Engagement,VP Sales,"Is there social proof from companies our size and stage?",Both
+4,Engagement,VP Sales,"Does the page load fast enough that I don't close it before reading anything?",Video
+4,Engagement,VP Sales,"Can I find the CTA without scrolling on mobile?",Poster
+4,Engagement,VP Sales,"Is there a short explainer video I can watch instead of reading the page?",Video
+4,Engagement,VP Sales,"Does the page address the 'is this just another tool' objection?",Both
+4,Engagement,VP Sales,"Can I see real company logos using the product?",Poster
+4,Engagement,VP Sales,"Is there a '3 steps to get started' section that makes this feel achievable?",Video
+4,Engagement,VP Sales,"Does the page feel credible enough to share with my CFO right now?",Both
+4,Engagement,SDR Director,"Is there a section specifically about SDR team management and visibility?",Video
+4,Engagement,SDR Director,"Can I see how the team dashboard actually looks — real screenshots?",Poster
+4,Engagement,SDR Director,"Does the page explain the difference between this and our current sequencer?",Video
+4,Engagement,SDR Director,"Is there content about onboarding a team of 20+ SDRs?",Both
+4,Engagement,SDR Director,"Can I find a feature list for team management without talking to sales?",Poster
+4,Engagement,SDR Director,"Does the page have a section for 'in-house SDR teams' vs 'agencies'?",Video
+4,Engagement,SDR Director,"Is there a walkthrough of the onboarding flow for enterprise teams?",Video
+4,Engagement,SDR Director,"Can I find information about SSO and user roles on the page?",Poster
+4,Engagement,SDR Director,"Does the page explain how DNS setup is handled — manual or automated?",Both
+4,Engagement,SDR Director,"Is there a support or SLA section I can find without hunting?",Poster
+4,Engagement,SDR Director,"Does the page have a FAQ that addresses my specific concerns?",Video
+4,Engagement,SDR Director,"Can I see a team-specific pricing tier?",Poster
+4,Engagement,SDR Director,"Is there a section about integration with Outreach/Apollo/Salesloft?",Video
+4,Engagement,SDR Director,"Does the page make it clear that IT doesn't need to be involved for basic setup?",Both
+4,Engagement,SDR Director,"Can I find a demo video specifically for team-level management?",Video
+4,Engagement,Solo Operator,"Does the pricing page have a 'starter' or 'solo' plan I can afford?",Poster
+4,Engagement,Solo Operator,"Is the setup guide written for non-technical people?",Video
+4,Engagement,Solo Operator,"Can I find testimonials from freelancers, not just agencies?",Both
+4,Engagement,Solo Operator,"Is there a step-by-step setup walkthrough I can follow on my own?",Video
+4,Engagement,Solo Operator,"Does the page explain what DNS records I actually need to set up?",Poster
+4,Engagement,Solo Operator,"Can I find information about the free trial without giving my credit card?",Video
+4,Engagement,Solo Operator,"Is there a 'how long does warmup take' explanation I can find quickly?",Poster
+4,Engagement,Solo Operator,"Does the FAQ address the question 'can I manage multiple clients'?",Both
+4,Engagement,Solo Operator,"Can I find a comparison with cheaper alternatives like Mailreach or TrulyInbox?",Poster
+4,Engagement,Solo Operator,"Is there a 'getting started' video I can watch in under 5 minutes?",Video
+4,Engagement,Solo Operator,"Does the page feel like it's for big companies only or also for small operators?",Both
+4,Engagement,Solo Operator,"Can I see what the product looks like inside before I sign up?",Video
+4,Engagement,Solo Operator,"Is there a money-back guarantee prominently displayed?",Poster
+4,Engagement,Solo Operator,"Does the page load quickly on my phone?",Video
+4,Engagement,Solo Operator,"Can I find customer support options (chat, email, call) quickly?",Poster
+4,Engagement,RevOps Manager,"Is there a dedicated integrations page with full connector details?",Poster
+4,Engagement,RevOps Manager,"Can I find a technical architecture diagram on the page?",Video
+4,Engagement,RevOps Manager,"Is there API documentation linked directly from the landing page?",Poster
+4,Engagement,RevOps Manager,"Does the page explain how data flows from coldBirds into our CRM?",Video
+4,Engagement,RevOps Manager,"Can I find webhook documentation without signing up?",Poster
+4,Engagement,RevOps Manager,"Does the page have a 'for RevOps teams' section or use case?",Video
+4,Engagement,RevOps Manager,"Is there a section on reporting and analytics capabilities?",Both
+4,Engagement,RevOps Manager,"Can I see a sample data schema or API response format?",Poster
+4,Engagement,RevOps Manager,"Does the page address how existing sequences are affected during migration?",Video
+4,Engagement,RevOps Manager,"Is there a changelog or product roadmap visible to evaluate maturity?",Poster
+4,Engagement,RevOps Manager,"Can I find customer evidence from RevOps or operations professionals?",Both
+4,Engagement,RevOps Manager,"Does the page explain the difference between UI and API access?",Video
+4,Engagement,RevOps Manager,"Is there a section on data ownership and export capabilities?",Poster
+4,Engagement,RevOps Manager,"Can I find SLA and uptime commitments without going to the pricing page?",Video
+4,Engagement,RevOps Manager,"Does the page have a live status indicator or link to a status page?",Both
+4,Engagement,Compliance/InfoSec,"Is there a dedicated security page linked from the footer?",Poster
+4,Engagement,Compliance/InfoSec,"Can I find SOC2 certification evidence without requesting it from sales?",Video
+4,Engagement,Compliance/InfoSec,"Is GDPR/DPA information visible on the main page?",Poster
+4,Engagement,Compliance/InfoSec,"Does the page have a trust center or security documentation hub?",Video
+4,Engagement,Compliance/InfoSec,"Can I find the subprocessor list easily?",Poster
+4,Engagement,Compliance/InfoSec,"Is there a privacy policy that addresses cold email data handling specifically?",Video
+4,Engagement,Compliance/InfoSec,"Does the page mention data residency options?",Poster
+4,Engagement,Compliance/InfoSec,"Can I find information about encryption standards without asking sales?",Video
+4,Engagement,Compliance/InfoSec,"Is there a section for enterprise compliance needs?",Both
+4,Engagement,Compliance/InfoSec,"Does the page have customer logos from regulated industries?",Poster
+4,Engagement,Compliance/InfoSec,"Can I find information about incident response and data breach notification?",Video
+4,Engagement,Compliance/InfoSec,"Is there a visible 'request security documentation' CTA?",Poster
+4,Engagement,Compliance/InfoSec,"Does the page explain how cross-tenant isolation works technically?",Both
+4,Engagement,Compliance/InfoSec,"Can I find the DPO contact information on the page?",Poster
+4,Engagement,Compliance/InfoSec,"Is there a compliance checklist or readiness guide available to download?",Video
+4,Engagement,Developer/CTO,"Is there a link to API docs in the main navigation?",Poster
+4,Engagement,Developer/CTO,"Can I find a 'for developers' section or use case on the homepage?",Video
+4,Engagement,Developer/CTO,"Does the page show a code snippet or API example above the fold?",Both
+4,Engagement,Developer/CTO,"Is there a link to a GitHub repo, SDK, or developer hub?",Poster
+4,Engagement,Developer/CTO,"Can I find the tech stack and infrastructure details?",Video
+4,Engagement,Developer/CTO,"Does the page explain how white-label embedding works technically?",Both
+4,Engagement,Developer/CTO,"Is there a status page or uptime dashboard visible from the landing page?",Poster
+4,Engagement,Developer/CTO,"Can I find rate limits and throughput specs without contacting sales?",Video
+4,Engagement,Developer/CTO,"Does the page have a 'build vs buy' framing that speaks to technical founders?",Both
+4,Engagement,Developer/CTO,"Is there a sandbox signup that doesn't require a sales call?",Video
+5,Intent,Agency Founder,"I've visited the pricing page — why am I hesitating on the per-mailbox cost?",Video
+5,Intent,Agency Founder,"I've seen the demo — what's stopping me from starting the migration now?",Poster
+5,Intent,Agency Founder,"I visited the case studies page — am I seeing agencies at MY scale?",Video
+5,Intent,Agency Founder,"I started filling out the signup form — what question tripped me up?",Both
+5,Intent,Agency Founder,"I've been on the pricing page twice — is there a plan that fits 320 mailboxes?",Poster
+5,Intent,Agency Founder,"I've watched the demo — will my existing client data migrate cleanly?",Video
+5,Intent,Agency Founder,"I've been comparing coldBirds vs Smartlead for two weeks — what's the real deciding factor?",Both
+5,Intent,Agency Founder,"I know I have a deliverability problem — what's the risk of NOT switching?",Video
+5,Intent,Agency Founder,"I want to sign up but I'm worried about the migration disrupting active campaigns",Poster
+5,Intent,Agency Founder,"Is there a pilot or limited trial so I can test it with one client before committing?",Video
+5,Intent,Agency Founder,"I've seen the social proof — but do they have anyone from my specific niche?",Both
+5,Intent,Agency Founder,"I need to show my co-founder the ROI — is there a calculator I can use?",Poster
+5,Intent,Agency Founder,"I'm ready to buy but the contract length is making me nervous",Video
+5,Intent,Agency Founder,"I've tried three other platforms — what makes this one actually different?",Both
+5,Intent,Agency Founder,"I'm worried about downtime during the transition — what's the migration process?",Video
+5,Intent,VP Sales,"I've been on the pricing page — how do I justify this to my CFO this quarter?",Poster
+5,Intent,VP Sales,"I've booked a demo — will the AE understand my non-technical perspective?",Video
+5,Intent,VP Sales,"I've seen the ROI numbers — how do I know they're real and not cherry-picked?",Both
+5,Intent,VP Sales,"I showed my CFO — they want a 3-month ROI projection. Can you help?",Poster
+5,Intent,VP Sales,"I've compared it to our current tool — but switching feels risky. What's the downside?",Video
+5,Intent,VP Sales,"I need to see evidence from a company at our exact stage — Series B, 80 mailboxes",Both
+5,Intent,VP Sales,"I've visited twice — what's the best incentive to commit before end of quarter?",Poster
+5,Intent,VP Sales,"I've seen the product — what's the implementation risk if something goes wrong?",Video
+5,Intent,VP Sales,"I need my Head of Ops to approve this — can I get a technical spec document?",Poster
+5,Intent,VP Sales,"I liked the demo but I'm still not sure this isn't just another tool with the same problems",Video
+5,Intent,VP Sales,"I'm ready to pilot — is there a 30-day no-commitment option?",Both
+5,Intent,VP Sales,"I need a reference call from someone at a similar company before I can approve",Poster
+5,Intent,VP Sales,"I've visited the case studies — can I talk to the VP Sales directly?",Video
+5,Intent,VP Sales,"My IT team has questions about security — can I get a security brief before we sign?",Poster
+5,Intent,VP Sales,"I'm 90% in — what does onboarding week 1 actually look like?",Video
+5,Intent,SDR Director,"I've seen the dashboard demo — how long does it take to onboard 25 SDRs?",Video
+5,Intent,SDR Director,"I need IT sign-off before I can proceed — what should I give them?",Poster
+5,Intent,SDR Director,"I've tried two other tools — how do I know this will actually work this time?",Video
+5,Intent,SDR Director,"I've been on the pricing page three times — is there a volume discount?",Poster
+5,Intent,SDR Director,"I liked the demo but our sequencer team has questions about compatibility",Video
+5,Intent,SDR Director,"I'm worried my SDRs will resist switching tools — is there change management support?",Both
+5,Intent,SDR Director,"I've started the signup form but I don't know what my IT will say about DNS access",Poster
+5,Intent,SDR Director,"Can I start with a pilot of 5 SDRs before rolling out to the full team?",Video
+5,Intent,SDR Director,"I've seen competitor comparisons — but what about our specific sequencer?",Both
+5,Intent,SDR Director,"I need to present this to my VP Sales — can I get a one-pager?",Poster
+5,Intent,SDR Director,"I've visited the case studies — is there one from a SaaS company with an SDR team?",Video
+5,Intent,SDR Director,"I'm almost ready but I need to understand the SLA before committing",Poster
+5,Intent,SDR Director,"What happens to my warmup pools if we switch mid-campaign?",Video
+5,Intent,SDR Director,"I need to know the support response time before I take the risk",Both
+5,Intent,SDR Director,"I've seen enough — what's the fastest way to get us live without disrupting Q2 pipeline?",Video
+5,Intent,Solo Operator,"I've been on the pricing page — is there a discount for solo operators?",Poster
+5,Intent,Solo Operator,"I've watched the setup video — but what if I get stuck and there's no one to help?",Video
+5,Intent,Solo Operator,"I've tried signing up twice — I'm not sure I can afford this consistently",Poster
+5,Intent,Solo Operator,"I've read the FAQ — but I still don't know if my Google Workspace domains are compatible",Video
+5,Intent,Solo Operator,"I want to buy — but is there a money-back guarantee if it doesn't work?",Poster
+5,Intent,Solo Operator,"I've compared with my current tool — the price is higher but is the ROI provable?",Video
+5,Intent,Solo Operator,"I've visited three times — is there a special offer for people who came back?",Both
+5,Intent,Solo Operator,"I need to know if I can do the whole setup myself without any technical help",Poster
+5,Intent,Solo Operator,"I've read a review — but can I talk to a solo operator who uses this?",Video
+5,Intent,Solo Operator,"I'm on the fence about the annual plan — is there a month-to-month option?",Poster
+5,Intent,Solo Operator,"I've watched the walkthrough — it looks great but my last platform promised the same thing",Video
+5,Intent,Solo Operator,"I need to see inbox placement proof before I cancel my current tool",Both
+5,Intent,Solo Operator,"I've added to cart — what's stopping me? The fear of wasting another $200/mo",Poster
+5,Intent,Solo Operator,"Can I get a 7-day trial with real sending — not just the warmup simulator?",Video
+5,Intent,Solo Operator,"I've been burned before — what makes me trust this platform over the others?",Both
+5,Intent,RevOps Manager,"I've visited the integrations page — I need a Salesforce native integration, not just Zapier",Poster
+5,Intent,RevOps Manager,"I've started the enterprise evaluation — how long does implementation take?",Video
+5,Intent,RevOps Manager,"I've seen the API docs — is there a dedicated implementation engineer?",Both
+5,Intent,RevOps Manager,"I've been comparing platforms — is there a migration support team?",Poster
+5,Intent,RevOps Manager,"I'm ready to pilot — can I get a sandbox environment with our real data schema?",Video
+5,Intent,RevOps Manager,"I need to present this to the CTO — can I get an architecture document?",Poster
+5,Intent,RevOps Manager,"I've visited the pricing page — is there an enterprise tier with SLA guarantees?",Video
+5,Intent,RevOps Manager,"I've been on the case studies page — is there a RevOps-specific one?",Both
+5,Intent,RevOps Manager,"I need to know what happens to our data if we cancel",Poster
+5,Intent,RevOps Manager,"I'm 80% ready — what's the contract length and exit clause?",Video
+5,Intent,RevOps Manager,"I need my dev team to review the API before we sign — can I get early access?",Both
+5,Intent,RevOps Manager,"I've started a vendor review — what's the compliance package?",Poster
+5,Intent,RevOps Manager,"I'm ready to pilot with one team before enterprise rollout — is that possible?",Video
+5,Intent,RevOps Manager,"I need uptime guarantees in writing before my CTO will approve",Poster
+5,Intent,RevOps Manager,"I've built the internal business case — I just need a vendor champion quote",Video
+5,Intent,Compliance/InfoSec,"I've reviewed your security page — I still need the SOC2 Type II report",Poster
+5,Intent,Compliance/InfoSec,"I've started our vendor assessment — how long does it take to get a signed DPA?",Video
+5,Intent,Compliance/InfoSec,"My legal team has questions about data residency — do you have EU servers?",Poster
+5,Intent,Compliance/InfoSec,"I've sent the security questionnaire — when can I expect a response?",Video
+5,Intent,Compliance/InfoSec,"I've seen your trust center — can I get a pentest report under NDA?",Both
+5,Intent,Compliance/InfoSec,"I'm almost done with my review — I need your subprocessor list finalized",Poster
+5,Intent,Compliance/InfoSec,"My CISO needs a call with your security team before we can approve",Video
+5,Intent,Compliance/InfoSec,"I've reviewed the DPA — one clause about data retention needs clarification",Both
+5,Intent,Compliance/InfoSec,"I need written confirmation about incident response timelines",Poster
+5,Intent,Compliance/InfoSec,"I've completed the vendor risk assessment — I'm waiting on one more artifact",Video
+5,Intent,Compliance/InfoSec,"I need to know if you've had any breaches in the last 24 months",Poster
+5,Intent,Compliance/InfoSec,"My legal team wants a custom DPA — is that possible?",Video
+5,Intent,Compliance/InfoSec,"I'm ready to approve but I need to confirm HIPAA-adjacent data handling first",Both
+5,Intent,Compliance/InfoSec,"I've been in vendor review for 3 weeks — what can you do to accelerate this?",Poster
+5,Intent,Compliance/InfoSec,"I'm satisfied with security but I need the commercial terms reviewed by legal",Video
+5,Intent,Developer/CTO,"I've tested the sandbox API — I found a rate limiting issue I need addressed",Poster
+5,Intent,Developer/CTO,"I've reviewed the docs — can I get a dedicated implementation engineer?",Video
+5,Intent,Developer/CTO,"I've built a test integration — I need to discuss production deployment",Both
+5,Intent,Developer/CTO,"I've been evaluating the API for 2 weeks — I need to discuss enterprise pricing",Poster
+5,Intent,Developer/CTO,"I've seen the uptime history — I need a 99.99% SLA in writing",Video
+5,Intent,Developer/CTO,"My team has reviewed the API — we need custom webhook retry policies",Both
+5,Intent,Developer/CTO,"I've built a POC — I need to discuss embedding this into our product commercially",Poster
+5,Intent,Developer/CTO,"I'm ready to move to production — I need a migration runbook",Video
+5,Intent,Developer/CTO,"I've seen the API limits — I need a discussion about custom throughput for our volume",Poster
+5,Intent,Developer/CTO,"I need a dedicated Slack channel with your engineering team before I sign",Video
+6,Conversion,Agency Founder,"The signup form has too many fields — can I just start with email and company name?",Video
+6,Conversion,Agency Founder,"I'm on the checkout page — why is annual pricing the only option shown first?",Poster
+6,Conversion,Agency Founder,"I've entered my card details — what happens exactly after I click submit?",Video
+6,Conversion,Agency Founder,"The onboarding looks complex — is there a guided setup wizard?",Both
+6,Conversion,Agency Founder,"I'm hesitating at checkout — is there a 30-day guarantee?",Poster
+6,Conversion,Agency Founder,"Is there a free migration service included in my plan?",Video
+6,Conversion,Agency Founder,"The pricing page shows three tiers — which one is right for my exact scale?",Poster
+6,Conversion,Agency Founder,"I want to start today but I need to cancel my current tool first — is there overlap?",Video
+6,Conversion,Agency Founder,"There's a promo code field — is there a code for new customers?",Both
+6,Conversion,Agency Founder,"I'm about to sign up — can I lock in this pricing before a potential increase?",Poster
+6,Conversion,Agency Founder,"I want to start but my team isn't ready — can I pay now and go live in 2 weeks?",Video
+6,Conversion,Agency Founder,"The checkout page doesn't show all the features I care about — can I re-confirm what's included?",Poster
+6,Conversion,Agency Founder,"Can I add more mailboxes mid-month without re-signing a contract?",Video
+6,Conversion,Agency Founder,"I need an invoice for my accountant — is that automatic?",Poster
+6,Conversion,Agency Founder,"I'm signing up — what's the first thing I should do on day 1?",Both
+6,Conversion,VP Sales,"The form asks for company size — will a small answer get me a worse demo?",Video
+6,Conversion,VP Sales,"I'm about to submit — what happens after I click 'Book a Demo'?",Poster
+6,Conversion,VP Sales,"The demo calendar is 2 weeks out — is there a faster path to talk to someone?",Video
+6,Conversion,VP Sales,"I've filled out the form — can I get a pricing estimate via email before the call?",Poster
+6,Conversion,VP Sales,"I'm ready to pilot but I need a PO number — do you accept purchase orders?",Video
+6,Conversion,VP Sales,"The contract has a 12-month minimum — is there a 3-month pilot option?",Both
+6,Conversion,VP Sales,"I need to sign by end of quarter — can you expedite the contract review?",Poster
+6,Conversion,VP Sales,"I need a signature from our legal team — what's your standard contract review SLA?",Video
+6,Conversion,VP Sales,"I need a credit card, but we're a company that pays by wire — is that an option?",Poster
+6,Conversion,VP Sales,"I'm signing up but my CFO wants to see the security documentation first",Video
+6,Conversion,VP Sales,"The CTA says 'Start Free Trial' but the form asks for payment — which is it?",Both
+6,Conversion,VP Sales,"I'm about to sign — what does cancellation look like if this doesn't work out?",Poster
+6,Conversion,VP Sales,"I need to get this approved through procurement — do you have a vendor form?",Video
+6,Conversion,VP Sales,"The checkout is confusing — is there a simpler path for enterprise buyers?",Poster
+6,Conversion,VP Sales,"I'm ready to commit but my CFO needs a signed order form — can you send one?",Both
+6,Conversion,SDR Director,"The signup requires admin access I don't have — who should I loop in?",Poster
+6,Conversion,SDR Director,"I'm about to sign up — does the free trial include team seats or just one user?",Video
+6,Conversion,SDR Director,"The pricing shows per-mailbox — do team seats cost extra?",Poster
+6,Conversion,SDR Director,"I'm ready to pilot with 5 SDRs — is there a team starter plan?",Video
+6,Conversion,SDR Director,"I'm signing up but the form asks for technical details I don't have",Both
+6,Conversion,SDR Director,"Can I invite my IT contact to complete the setup without giving them billing access?",Poster
+6,Conversion,SDR Director,"I need to provision 25 user accounts on day 1 — is that supported in self-serve?",Video
+6,Conversion,SDR Director,"The checkout page doesn't mention SSO — is that available on the plan I'm choosing?",Poster
+6,Conversion,SDR Director,"I need to start before my current contract expires — can I do a parallel setup?",Video
+6,Conversion,SDR Director,"I want to pay by invoice — is that an option for teams?",Both
+6,Conversion,SDR Director,"Can I get a welcome package with a setup guide for my whole team?",Poster
+6,Conversion,SDR Director,"I'm signing up — do I need to set up DNS before or after account creation?",Video
+6,Conversion,SDR Director,"I need my manager to countersign the contract — how do I add a second signer?",Poster
+6,Conversion,SDR Director,"The plan I want says 'contact sales' — is there a self-serve option?",Video
+6,Conversion,SDR Director,"I've completed signup — what's step 1 on day 1 for onboarding my team?",Both
+6,Conversion,Solo Operator,"I'm about to enter my card — is there really no free tier at all?",Poster
+6,Conversion,Solo Operator,"The monthly plan is $X — can I start and downgrade if I can't afford it?",Video
+6,Conversion,Solo Operator,"I want to sign up but I'm scared this will be another wasted subscription",Poster
+6,Conversion,Solo Operator,"The checkout doesn't show a money-back guarantee — where is it?",Video
+6,Conversion,Solo Operator,"I've entered everything — what happens to my data if I cancel?",Poster
+6,Conversion,Solo Operator,"I signed up — when can I start sending and what do I set up first?",Video
+6,Conversion,Solo Operator,"The plan page shows 'up to 25 mailboxes' — does that include warmup mailboxes?",Poster
+6,Conversion,Solo Operator,"I've clicked submit — will I get any guidance on DNS setup or am I on my own?",Video
+6,Conversion,Solo Operator,"There's no live chat on the checkout page — who do I ask if I get stuck?",Both
+6,Conversion,Solo Operator,"I want to pay monthly but the annual plan shows a big discount — is it worth it?",Poster
+6,Conversion,Solo Operator,"I'm nervous about setting up DNS wrong — is there a setup guarantee?",Video
+6,Conversion,Solo Operator,"The page says 'onboarding call included' — when can I book that?",Poster
+6,Conversion,Solo Operator,"I've signed up — what exactly does my first 7 days look like?",Both
+6,Conversion,Solo Operator,"I want to start today — is there instant access after signup?",Video
+6,Conversion,Solo Operator,"I need to cancel my current tool — how do I migrate without downtime?",Poster
+6,Conversion,RevOps Manager,"The enterprise tier says 'custom pricing' — can I get a quote today without a call?",Poster
+6,Conversion,RevOps Manager,"I need to complete a vendor intake form before we can process payment",Video
+6,Conversion,RevOps Manager,"The checkout has a credit card field — we require ACH or wire. Is that available?",Poster
+6,Conversion,RevOps Manager,"I need a W-9 and vendor registration form before our AP team can process",Video
+6,Conversion,RevOps Manager,"The contract has auto-renew — I need a 60-day cancellation notice clause",Poster
+6,Conversion,RevOps Manager,"I need a Master Service Agreement reviewed by our legal team",Video
+6,Conversion,RevOps Manager,"I'm ready to sign — how long does legal review typically take from your side?",Both
+6,Conversion,RevOps Manager,"I need to add a data processing addendum as an exhibit to the contract",Poster
+6,Conversion,RevOps Manager,"The subscription starts on billing date — can we align to our fiscal quarter?",Video
+6,Conversion,RevOps Manager,"I've signed — what does implementation kickoff look like in week 1?",Both
+6,Conversion,RevOps Manager,"I need to assign admin access to 3 different team members — is that in self-serve?",Poster
+6,Conversion,RevOps Manager,"The onboarding guide mentions API keys — when are those provisioned?",Video
+6,Conversion,RevOps Manager,"I'm ready to start — what's the fastest path to first API call in production?",Both
+6,Conversion,RevOps Manager,"I need the implementation timeline in writing for my project plan",Poster
+6,Conversion,RevOps Manager,"We need a dedicated Slack channel with your team for the first 90 days",Video
+6,Conversion,Compliance/InfoSec,"I've signed the DPA — what are the next steps before go-live?",Poster
+6,Conversion,Compliance/InfoSec,"We need the SOC2 report counter-signed as an exhibit before legal will approve",Video
+6,Conversion,Compliance/InfoSec,"The contract doesn't mention breach notification timelines — can we add an SLA?",Poster
+6,Conversion,Compliance/InfoSec,"I need to see proof of last pentest before our CISO approves the PO",Video
+6,Conversion,Compliance/InfoSec,"We require a Business Associate Agreement — do you offer one?",Both
+6,Conversion,Compliance/InfoSec,"The DPA has a sub-processor clause my legal doesn't like — can we negotiate?",Poster
+6,Conversion,Compliance/InfoSec,"My CISO approved — what's the fastest path to getting contracts signed?",Video
+6,Conversion,Compliance/InfoSec,"We need data deletion SLA in the contract — what's your standard?",Poster
+6,Conversion,Compliance/InfoSec,"I'm ready to sign but I need EU data residency confirmed in writing",Video
+6,Conversion,Compliance/InfoSec,"The infosec review is complete — who do I talk to on commercial terms?",Both
+6,Conversion,Compliance/InfoSec,"We need annual penetration testing evidence as a contract condition",Poster
+6,Conversion,Compliance/InfoSec,"I need an executed copy of the DPA before we go to our board for approval",Video
+6,Conversion,Compliance/InfoSec,"Can we add a right-to-audit clause to the MSA?",Poster
+6,Conversion,Compliance/InfoSec,"We want a quarterly security review call built into the contract",Video
+6,Conversion,Compliance/InfoSec,"I'm fully approved — what's the fastest way to get contracts executed today?",Both
+6,Conversion,Developer/CTO,"I've tested the API — ready to go to production. What's the upgrade path?",Video
+6,Conversion,Developer/CTO,"I need a dedicated IP range for our production sending — is that included?",Poster
+6,Conversion,Developer/CTO,"The standard plan has rate limits — I need higher limits for our volume. Is there an enterprise tier?",Video
+6,Conversion,Developer/CTO,"I want to embed this in our product — do I need a separate white-label agreement?",Both
+6,Conversion,Developer/CTO,"I need 99.99% SLA in the contract, not just on the website",Poster
+6,Conversion,Developer/CTO,"Can I get a dedicated implementation engineer for the first 30 days?",Video
+6,Conversion,Developer/CTO,"The API key expires — I need non-expiring keys for our production systems",Poster
+6,Conversion,Developer/CTO,"I need a custom domain for the API endpoint — is that available?",Video
+6,Conversion,Developer/CTO,"I'm ready to move 500 mailboxes into production — what does that migration look like?",Both
+6,Conversion,Developer/CTO,"Can I get a private Slack with your engineering team for the first 90 days?",Poster
+7,Retention,Agency Founder,"Now that I'm a customer — what's the fastest way to scale from 320 to 500 mailboxes?",Video
+7,Retention,Agency Founder,"Are there advanced features I haven't unlocked yet that could help my biggest clients?",Both
+7,Retention,Agency Founder,"Is there a customer community where I can share what's working with other agency owners?",Video
+7,Retention,Agency Founder,"I've been on the platform 30 days — what should my deliverability benchmarks look like?",Poster
+7,Retention,Agency Founder,"Are there any new features dropping this quarter I should know about?",Video
+7,Retention,Agency Founder,"Is there a training or certification program that would help my team get more out of this?",Both
+7,Retention,Agency Founder,"My biggest client wants to add 50 more mailboxes — what's the fastest path to provision?",Video
+7,Retention,Agency Founder,"Can I get a quarterly business review to understand if I'm getting maximum value?",Poster
+7,Retention,Agency Founder,"Is there a referral program where I earn credits for referring other agencies?",Video
+7,Retention,Agency Founder,"I'm ready to upgrade my plan — is there a loyalty discount for annual renewals?",Poster
+7,Retention,Agency Founder,"Are there case studies from customers like me that I can share with prospects?",Both
+7,Retention,Agency Founder,"I want to offer deliverability reports to my clients as a value-add — does the platform support that?",Video
+7,Retention,Agency Founder,"Is there a white-label version of the dashboard I can show clients?",Poster
+7,Retention,Agency Founder,"What's the upsell path from my current plan to the enterprise tier?",Video
+7,Retention,Agency Founder,"Can I get early access to beta features as a power user?",Both
+7,Retention,VP Sales,"30 days in — how do I show my CFO that switching paid off?",Poster
+7,Retention,VP Sales,"Is there a reporting export I can use for our board presentation?",Video
+7,Retention,VP Sales,"What's the ROI dashboard I can share with my leadership team?",Both
+7,Retention,VP Sales,"My team loves it — how do I get a case study published with my company?",Poster
+7,Retention,VP Sales,"Can I expand from 80 to 150 mailboxes without a new contract?",Video
+7,Retention,VP Sales,"Is there an executive briefing available for my CRO about the platform roadmap?",Poster
+7,Retention,VP Sales,"I've referred two other VP Sales contacts — is there a formal referral program?",Both
+7,Retention,VP Sales,"Are there customer-only webinars on advanced outbound strategy?",Video
+7,Retention,VP Sales,"My renewal is coming up — what incentives are available for early renewal?",Poster
+7,Retention,VP Sales,"Is there a Slack community with other revenue leaders who use coldBirds?",Video
+7,Retention,VP Sales,"Can I get a dedicated CSM for our account?",Both
+7,Retention,VP Sales,"Are there add-ons that would help me track deliverability performance week-over-week?",Poster
+7,Retention,VP Sales,"How do I get my SDR team enrolled in advanced training for the platform?",Video
+7,Retention,VP Sales,"Can I get a custom SLA added to my contract at renewal?",Poster
+7,Retention,VP Sales,"Is there a customer advisory board I can join to influence the product roadmap?",Both
+7,Retention,SDR Director,"My team is fully onboarded — what advanced features should we unlock next?",Video
+7,Retention,SDR Director,"Is there a team training available for SDRs who just joined and haven't used this before?",Poster
+7,Retention,SDR Director,"Can I get monthly health reports for all team mailboxes automatically?",Video
+7,Retention,SDR Director,"I want to expand to 50 mailboxes — does pricing scale linearly or are there breaks?",Both
+7,Retention,SDR Director,"Is there a way to set automated alerts for team mailboxes that drop below threshold?",Poster
+7,Retention,SDR Director,"My team lead wants a weekly deliverability report — can I set that up automatically?",Video
+7,Retention,SDR Director,"Is there a customer Slack channel where SDR Directors share best practices?",Both
+7,Retention,SDR Director,"Can I get an annual review of our team's infrastructure performance?",Poster
+7,Retention,SDR Director,"Are there new integrations coming with the sequencers we use?",Video
+7,Retention,SDR Director,"I've been a customer 6 months — is there a loyalty discount on my renewal?",Poster
+7,Retention,SDR Director,"Can I white-label any of the reporting for my internal stakeholders?",Video
+7,Retention,SDR Director,"Is there a certification or badge for teams that master the platform?",Both
+7,Retention,SDR Director,"My VP wants to add 3 more SDRs this month — what's the fastest provisioning path?",Poster
+7,Retention,SDR Director,"Are there templates for new SDR onboarding checklists within the platform?",Video
+7,Retention,SDR Director,"Can I request a product roadmap call with the team to discuss our future needs?",Both
+7,Retention,Solo Operator,"I've been a customer 3 months — am I using all the features I'm paying for?",Video
+7,Retention,Solo Operator,"Is there a way to earn credits by referring other freelancers?",Poster
+7,Retention,Solo Operator,"Can I get a health check call to make sure my setup is optimized?",Video
+7,Retention,Solo Operator,"I want to scale from 5 to 15 mailboxes — what does that look like on my plan?",Poster
+7,Retention,Solo Operator,"Are there tutorials on advanced warmup strategies I'm not using yet?",Video
+7,Retention,Solo Operator,"Is there a community of solo operators sharing what's working?",Both
+7,Retention,Solo Operator,"Can I get a discount on my next 3 months if I commit to an annual plan now?",Poster
+7,Retention,Solo Operator,"Is there a feature that lets me generate deliverability reports for my clients?",Video
+7,Retention,Solo Operator,"I've been happy with the platform — can I get a testimonial form to share my experience?",Both
+7,Retention,Solo Operator,"Are there any hidden features in the dashboard I haven't discovered?",Video
+7,Retention,Solo Operator,"Is there a newsletter with tips for solo cold email operators?",Poster
+7,Retention,Solo Operator,"Can I get early access to new features before they launch publicly?",Video
+7,Retention,Solo Operator,"I want to add a new client domain this week — is there a faster setup flow now?",Poster
+7,Retention,Solo Operator,"Is there a partner program where I get revenue share for referring clients?",Both
+7,Retention,Solo Operator,"Can I get a one-on-one strategy call with a deliverability expert as a customer benefit?",Video
+7,Retention,RevOps Manager,"6 months in — can I get an ROI analysis of what we've gotten from the platform?",Poster
+7,Retention,RevOps Manager,"Are there new integrations available that I should be aware of?",Video
+7,Retention,RevOps Manager,"Can I get a technical review call to make sure our setup is fully optimized?",Both
+7,Retention,RevOps Manager,"Is there a product roadmap call available for enterprise customers?",Poster
+7,Retention,RevOps Manager,"I want to expand to 3 new teams — what's the fastest provisioning path?",Video
+7,Retention,RevOps Manager,"Are there advanced API features I'm not currently using?",Poster
+7,Retention,RevOps Manager,"Can I get a custom webhook for a new CRM integration my team built?",Video
+7,Retention,RevOps Manager,"Is there a customer-only technical blog or changelog I should be subscribed to?",Both
+7,Retention,RevOps Manager,"My dev team wants to contribute to the integration — is there a partner API program?",Poster
+7,Retention,RevOps Manager,"Can I get a dedicated Slack channel with your engineering team for ongoing support?",Video
+7,Retention,RevOps Manager,"Is there an enterprise renewal incentive for customers with >100 mailboxes?",Both
+7,Retention,RevOps Manager,"I want to build a custom analytics dashboard on top of your data — what APIs support that?",Poster
+7,Retention,RevOps Manager,"Are there audit log exports for our compliance team's quarterly review?",Video
+7,Retention,RevOps Manager,"Is there a customer advisory board for RevOps professionals?",Both
+7,Retention,RevOps Manager,"My renewal is in 60 days — is there a multi-year deal with a better rate?",Poster
+7,Retention,Compliance/InfoSec,"My annual security review is coming — can I get an updated SOC2 report?",Poster
+7,Retention,Compliance/InfoSec,"Are there any new subprocessors I should know about since we signed?",Video
+7,Retention,Compliance/InfoSec,"Can I get an annual security briefing as part of our contract renewal?",Both
+7,Retention,Compliance/InfoSec,"We had a new hire join InfoSec — can they get access to your security documentation?",Poster
+7,Retention,Compliance/InfoSec,"Is there a way to get automated notifications about your security posture changes?",Video
+7,Retention,Compliance/InfoSec,"Our legal team wants to renegotiate the DPA at renewal — is that possible?",Poster
+7,Retention,Compliance/InfoSec,"Can I get a copy of this year's penetration test results for our files?",Video
+7,Retention,Compliance/InfoSec,"We're expanding to a new region — do you have data residency options for that region?",Both
+7,Retention,Compliance/InfoSec,"Is there a customer-facing audit log dashboard we can use for our own compliance reporting?",Poster
+7,Retention,Compliance/InfoSec,"My CISO wants a recurring security review cadence — is that available for enterprise accounts?",Video
+7,Retention,Compliance/InfoSec,"We need to add a new exhibit to our MSA covering AI usage — do you have a standard one?",Poster
+7,Retention,Compliance/InfoSec,"Can I get your latest business continuity plan for our vendor file?",Video
+7,Retention,Compliance/InfoSec,"We're going through a new compliance certification — can I get a letter of support?",Both
+7,Retention,Compliance/InfoSec,"Are there new GDPR or data privacy regulations that affect how we use the platform?",Poster
+7,Retention,Compliance/InfoSec,"I'm happy and want to renew early — can we lock in the current rate for 2 years?",Video
+7,Retention,Developer/CTO,"Are there new API endpoints I should integrate before our next product sprint?",Poster
+7,Retention,Developer/CTO,"Is there a changelog webhook I can subscribe to for API updates?",Video
+7,Retention,Developer/CTO,"We're launching a new product feature — can I get a higher rate limit for launch week?",Both
+7,Retention,Developer/CTO,"Is there a dedicated engineering contact for enterprise API customers?",Poster
+7,Retention,Developer/CTO,"Can I get early access to new API features before public release?",Video
+7,Retention,Developer/CTO,"We've built something interesting on top of your API — is there a partner showcase?",Both
+7,Retention,Developer/CTO,"Is there a private developer community for API customers?",Poster
+7,Retention,Developer/CTO,"We're scaling 10x next quarter — how do I proactively upgrade my throughput limits?",Video
+7,Retention,Developer/CTO,"Can I get a custom SLA addendum for our next contract renewal?",Both
+7,Retention,Developer/CTO,"Is there a technical account manager for API-first customers?",Poster
+7,Retention,Developer/CTO,"We want to co-publish a case study with coldBirds — who do I talk to?",Video
+7,Retention,Developer/CTO,"Is there an SDK available now that wasn't there when we first integrated?",Poster
+7,Retention,Developer/CTO,"Can I get a call with your CTO about the 2-year product roadmap?",Video
+7,Retention,Developer/CTO,"We're ready to white-label the full platform for our clients — what's the commercial model?",Both
+7,Retention,Developer/CTO,"I want to lock in pricing before our next funding round — can we do a 3-year deal?",Poster

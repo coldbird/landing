@@ -122,6 +122,18 @@ export function Footer(): React.JSX.Element {
               © 2026 <span className="text-brand">Elitale Software</span>. All rights reserved.
             </p>
             <div className="flex items-center gap-4">
+              <Link
+                href="/privacy"
+                className="text-xs text-gray-400 transition hover:text-brand"
+              >
+                Privacy
+              </Link>
+              <Link
+                href="/terms"
+                className="text-xs text-gray-400 transition hover:text-brand"
+              >
+                Terms
+              </Link>
               <a
                 href="/llms.txt"
                 className="text-xs text-gray-400 transition hover:text-brand"
