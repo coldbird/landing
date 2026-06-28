@@ -8,7 +8,14 @@ export interface NavLink {
 }
 
 // ── Buttons ──
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "sales";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "sales"
+  | "glow"
+  | "glass";
 export type ButtonSize = "sm" | "md" | "lg" | "nav";
 
 interface ButtonBase {

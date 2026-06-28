@@ -22,6 +22,11 @@ export const CTA_LINKS = {
   login: "https://app.coldbirds.com/auth/login",
   claimFree: "https://app.coldbirds.com/auth/signup?trial=20",
   exploreProviders: "#providers",
+  // ── Sequencer (home /) ──
+  startTrial: "https://sequencer.coldbirds.com/signup",
+  sequencerLogin: "https://sequencer.coldbirds.com/login",
+  bookDemo: "https://cal.com/elitale/coldbirds",
+  apiDocs: "https://sequencer.coldbirds.com/api/docs",
 } as const;
 
 export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [

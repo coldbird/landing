@@ -3,7 +3,7 @@ import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { HERO_CONTENT } from "@/config/content";
 import { CTA_LINKS } from "@/config/site";
-import { MessageSquareText, Shield, Users } from "lucide-react";
+import { MessageSquareText, Users } from "lucide-react";
 
 export function HeroSection(): React.JSX.Element {
   return (

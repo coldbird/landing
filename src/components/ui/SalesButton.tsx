@@ -15,6 +15,10 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   ghost: "text-brand hover:text-brand-dark hover:underline",
   sales:
     "bg-[#2A812D] text-white hover:bg-[#236f26] shadow-none !font-normal text-lg",
+  glow:
+    "bg-brand text-white shadow-[0_0_30px_rgba(48,124,174,0.45)] hover:bg-brand-light hover:shadow-[0_0_44px_rgba(66,147,201,0.6)] !font-medium",
+  glass:
+    "bg-white/10 text-white border border-white/20 backdrop-blur hover:bg-white/20 !font-medium",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

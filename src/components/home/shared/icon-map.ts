@@ -1,0 +1,71 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  Activity,
+  Ban,
+  BarChart3,
+  Bot,
+  CalendarDays,
+  Check,
+  Clock,
+  Eye,
+  Filter,
+  Gauge,
+  Globe,
+  Inbox,
+  Link2,
+  ListFilter,
+  Mails,
+  MessagesSquare,
+  Pause,
+  PenLine,
+  Plug,
+  RefreshCw,
+  Rocket,
+  Server,
+  ShieldCheck,
+  Shuffle,
+  Sparkles,
+  Split,
+  Target,
+  TrendingUp,
+  Users,
+} from "lucide-react";
+
+import type { OutcomeIconName } from "@/types/home";
+
+/**
+ * Resolves config-held `iconName` strings to lucide components.
+ * Keeps icon (UI) dependencies out of the content data layer.
+ * Typed as a total record so a missing icon is a compile error.
+ */
+export const OUTCOME_ICON_MAP: Record<OutcomeIconName, LucideIcon> = {
+  rocket: Rocket,
+  sparkles: Sparkles,
+  "shield-check": ShieldCheck,
+  inbox: Inbox,
+  mails: Mails,
+  "list-filter": ListFilter,
+  "bar-chart": BarChart3,
+  target: Target,
+  check: Check,
+  split: Split,
+  calendar: CalendarDays,
+  globe: Globe,
+  bot: Bot,
+  "pen-line": PenLine,
+  plug: Plug,
+  gauge: Gauge,
+  refresh: RefreshCw,
+  shuffle: Shuffle,
+  "trending-up": TrendingUp,
+  activity: Activity,
+  server: Server,
+  clock: Clock,
+  "messages-square": MessagesSquare,
+  pause: Pause,
+  filter: Filter,
+  users: Users,
+  ban: Ban,
+  eye: Eye,
+  link: Link2,
+};
