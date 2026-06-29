@@ -23,21 +23,26 @@ import uniboxShot from "@/assets/dashboard/reply.png";
 import hygieneShot from "@/assets/dashboard/customer.png";
 import analyticsShot from "@/assets/dashboard/warmup-analytics.png";
 import googleLogo from "@/assets/providers/google.png";
-import outlookLogo from "@/assets/providers/outlook.png";
+import m365Logo from "@/assets/providers/m365.png";
+import zohoLogo from "@/assets/providers/zoho.png";
+import protonLogo from "@/assets/providers/proton.png";
+import icloudLogo from "@/assets/providers/icloud.png";
+import yahooLogo from "@/assets/providers/yahoo.png";
+import azureLogo from "@/assets/providers/azure.png";
 
 // ── 1 · Hero ──────────────────────────────────────────────────────────────
 export const HERO_CONTENT: HeroContent = {
-  eyebrow: "Powered by coldBirds isolated infrastructure",
-  title: "Cold email that lands —",
+  eyebrow: "AI-native cold-email sequencer for agencies & operators",
+  title: "Cold email that lands -",
   highlight: "and replies you'll actually see.",
   subtitle:
-    "Build multi-step sequences, send safely from your own mailboxes, and catch every reply in one inbox. We provision the dedicated IP and DNS — you never touch SPF, DKIM or DMARC.",
+    "Bird, your AI assistant, researches a site and writes the whole sequence — then sends safely and catches every reply in one inbox. Bring mailboxes you own or buy them from any provider inside coldBirds — we handle SPF, DKIM and DMARC so you never touch DNS.",
   microcopy:
-    "15-day free trial · No credit card · Connect Google, Microsoft 365 or SMTP",
+    "15-day free trial · No credit card · Connect or buy Google, Microsoft 365, Zoho, Proton & SMTP",
   primaryCta: "Start 15-day free trial",
   secondaryCta: "Book a demo",
   chips: [
-    "1 dedicated IP : 3 mailboxes",
+    "AI writes your sequences (Bird)",
     "15-minute reply detection",
     "$20/mo — everything included",
   ],
@@ -49,14 +54,19 @@ export const HERO_CONTENT: HeroContent = {
 
 // ── 2 · Provider / trust strip ──────────────────────────────────────────────
 export const PROVIDER_STRIP_CONTENT: ProviderStripContent = {
-  title: "Connect the mailboxes you already own",
+  title: "Connect what you own — or buy fresh",
   subtitle:
-    "Google Workspace, Microsoft 365 or any SMTP — or run on coldBirds' isolated infrastructure. Built by the team behind coldBirds deliverability.",
+    "Google, Microsoft 365, Zoho, Proton, iCloud, Yahoo, Azure or any SMTP. One sequencer, every provider — no lock-in to a single rented pool.",
   zeroDns:
-    "Zero DNS setup — we provision the dedicated IP and configure SPF, DKIM & DMARC for you.",
+    "Zero DNS setup — we configure SPF, DKIM & DMARC for you.",
   providers: [
-    { name: "Google Workspace", src: googleLogo },
-    { name: "Microsoft 365", src: outlookLogo },
+    { name: "Google", src: googleLogo },
+    { name: "Microsoft 365", src: m365Logo },
+    { name: "Zoho", src: zohoLogo },
+    { name: "Proton", src: protonLogo },
+    { name: "iCloud", src: icloudLogo },
+    { name: "Yahoo", src: yahooLogo },
+    { name: "Azure", src: azureLogo },
   ],
 };
 
@@ -169,12 +179,12 @@ export const HOME_PILLARS: readonly FeaturePillarData[] = [
   },
   {
     id: "deliverability",
-    eyebrow: "Deliverability · the moat",
+    eyebrow: "Deliverability",
     iconName: "inbox",
     title: "Land in the inbox,",
     highlight: "not in spam",
     description:
-      "Adaptive warmup plus coldBirds' isolated infrastructure — 1 dedicated IP for every 3 mailboxes — keeps your reputation clean.",
+      "Adaptive warmup, smart throttling and real placement analytics protect the reputation of whatever mailboxes you bring or buy.",
     outcome: "I hit the primary inbox, not spam",
     subBenefits: [
       {
@@ -185,9 +195,9 @@ export const HOME_PILLARS: readonly FeaturePillarData[] = [
       },
       {
         iconName: "server",
-        title: "Isolated infrastructure",
+        title: "Protects the mailboxes you bring",
         description:
-          "1 workspace, 1 domain and 1 dedicated IP per 3 mailboxes — no noisy shared pools.",
+          "Per-mailbox reputation tracking and velocity throttling keep the boxes you own — or buy — out of spam.",
       },
       {
         iconName: "activity",
@@ -325,9 +335,9 @@ export const HOW_IT_WORKS_STEPS: readonly HowItWorksStep[] = [
   {
     step: "01",
     iconName: "plug",
-    title: "Connect your mailboxes",
+    title: "Connect or buy mailboxes",
     description:
-      "Connect Google Workspace, Microsoft 365 or SMTP — or spin up coldBirds isolated mailboxes. We handle the dedicated IP and DNS.",
+      "Connect mailboxes you own or buy them from any provider — Google, M365, Zoho, Proton, SMTP. We configure SPF, DKIM & DMARC for you, no DNS work.",
   },
   {
     step: "02",
@@ -355,9 +365,9 @@ export const HOW_IT_WORKS_STEPS: readonly HowItWorksStep[] = [
 // ── 12 · Differentiator table ───────────────────────────────────────────────
 export const DIFF_ROWS: readonly DiffRow[] = [
   {
-    capability: "Infrastructure",
-    coldbirds: "Isolated — 1 dedicated IP per 3 mailboxes, auto-DNS",
-    typical: "Shared IP pools; you wire up DNS yourself",
+    capability: "Mailboxes",
+    coldbirds: "Buy or connect from any provider (Google, M365, Zoho, Proton…) in one place",
+    typical: "Locked to one rented pool",
   },
   {
     capability: "Reply detection",
@@ -400,16 +410,16 @@ export const DIFF_ROWS: readonly DiffRow[] = [
 // ── 13 · Pre-launch trust ───────────────────────────────────────────────────
 export const TRUST_CONTENT: TrustContent = {
   eyebrow: "Why you can trust a brand-new tool",
-  title: "Built by the team behind",
-  highlight: "coldBirds infrastructure",
+  title: "Built by people who live and breathe",
+  highlight: "deliverability",
   subtitle:
-    "We're the deliverability people. We already run isolated mailboxes, dedicated IPs and 24/7 health monitoring at scale — the sequencer is that expertise, in your hands.",
+    "We've spent years keeping cold email out of spam. The sequencer is that expertise in your hands — with the mailboxes you bring or buy, monitored 24/7.",
   points: [
     {
       iconName: "server",
       title: "Deliverability is our day job",
       description:
-        "coldBirds already provisions isolated infrastructure and monitors inbox placement. This sequencer runs on the same rails.",
+        "We monitor inbox placement and pace every send. Bring your boxes or buy them from any provider — we keep them healthy.",
     },
     {
       iconName: "plug",
@@ -419,7 +429,7 @@ export const TRUST_CONTENT: TrustContent = {
     },
     {
       iconName: "shield-check",
-      title: "Isolation by design",
+      title: "Your data, isolated",
       description:
         "Per-user isolation, idempotent sending and audited admin actions — the boring guarantees that keep your data safe.",
     },
@@ -452,8 +462,8 @@ export const PRICING_PLAN: PricingPlan = {
     "Contact import validation, global dedupe & suppression",
     "MPP-aware opens, per-mailbox reports & custom tracking domains",
     "REST API, webhooks, public OpenAPI & MCP server",
-    "Connect Google Workspace, Microsoft 365 or SMTP",
-    "Powered by coldBirds isolated infrastructure",
+    "Connect or buy Google, Microsoft 365, Zoho, Proton, iCloud or SMTP",
+    "Buy or connect mailboxes from any provider + deliverability monitoring",
   ],
   footnotes: [
     "Why $20? One simple plan — no per-inbox fees, no feature gates. We'd rather you scale than nickel-and-dime your mailboxes.",
@@ -469,12 +479,12 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "Do I have to bring my own mailboxes?",
     answer:
-      "You can connect mailboxes you already own via Google Workspace, Microsoft 365 or SMTP — or run on coldBirds' isolated infrastructure (1 dedicated IP per 3 mailboxes). Your call.",
+      "Bring mailboxes you already own — Google, Microsoft 365, Zoho, Proton, SMTP — or buy fresh ones from any provider right inside coldBirds. No lock-in to a single rented pool. Your call.",
   },
   {
     question: "Do I need to touch DNS?",
     answer:
-      "No. On coldBirds infrastructure we provision the dedicated IP and configure SPF, DKIM and DMARC automatically. Bring-your-own mailboxes keep their existing setup.",
+      "No. For mailboxes you buy through coldBirds we configure SPF, DKIM and DMARC automatically. Bring-your-own mailboxes keep their existing setup.",
   },
   {
     question: "Is $20/month really everything?",
@@ -499,7 +509,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "Who's behind coldBirds sequence?",
     answer:
-      "It's built by the team behind coldBirds' cold-email infrastructure — the people who already run isolated mailboxes, dedicated IPs and deliverability monitoring at scale.",
+      "It's built by people who've spent years on cold-email deliverability — connecting mailboxes across every major provider and keeping them out of spam at scale.",
   },
 ];
 
@@ -508,7 +518,7 @@ export const FINAL_CTA_CONTENT: FinalCtaContent = {
   title: "Start sending cold email",
   highlight: "that actually lands",
   subtitle:
-    "Spin up your first sequence today. Connect the mailboxes you already own and let coldBirds handle deliverability.",
+    "Spin up your first sequence today. Connect mailboxes you own or buy them from any provider — we handle deliverability.",
   primaryCta: "Start 15-day free trial",
   secondaryCta: "Book a demo",
   microcopy:

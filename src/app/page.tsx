@@ -25,20 +25,20 @@ export const metadata: Metadata = {
       "coldBirds sequence — Cold email that lands, with replies you'll actually see",
   },
   description:
-    "Build multi-step cold email sequences, send safely from your own mailboxes, and catch every reply in one inbox. AI-assisted, API-first, and powered by coldBirds' isolated infrastructure. One plan, $20/mo, 15-day free trial.",
+    "Build multi-step cold email sequences, send safely, and catch every reply in one inbox. Buy or connect mailboxes from any provider, AI-assisted and API-first. One plan, $20/mo, 15-day free trial.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "https://www.coldbirds.com/",
     title: "coldBirds sequence — Cold email that lands",
     description:
-      "Multi-step sequences, safe sending, real-time reply detection and a unified inbox — powered by coldBirds' isolated infrastructure. $20/mo, 15-day free trial.",
+      "Multi-step sequences, safe sending, real-time reply detection and a unified inbox — buy or connect mailboxes from any provider. $20/mo, 15-day free trial.",
   },
   twitter: {
     card: "summary_large_image",
     title: "coldBirds sequence — Cold email that lands",
     description:
-      "Sequences, safe sending, reply detection and a unified inbox — on deliverability-grade infrastructure. $20/mo, 15-day free trial.",
+      "Sequences, safe sending, reply detection and a unified inbox — buy or connect mailboxes from any provider. $20/mo, 15-day free trial.",
   },
 };
 
