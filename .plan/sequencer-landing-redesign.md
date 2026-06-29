@@ -69,7 +69,7 @@ No customers yet, so build trust honestly:
 - Provider logos (Google Workspace / M365 / SMTP) — legitimate, not implied endorsements.
 
 ### 3.4 Hero directions (pick at build; default = A)
-- **A — Outcome + moat (recommended):** H1 *"Cold email that lands — and replies you'll actually see."* Sub: *"Build multi-step sequences, send safely from your own mailboxes, and catch every reply in one inbox. Powered by coldBirds' isolated infrastructure."*
+- **A — Outcome + moat (recommended):** H1 *"Cold email that lands - and replies you'll actually see."* Sub: *"Build multi-step sequences, send safely from your own mailboxes, and catch every reply in one inbox. Powered by coldBirds' isolated infrastructure."*
 - **B — AI-forward:** H1 *"Your AI runs the outreach. You close the deals."* Sub: *"Bird builds, sends, and triages your sequences — on infrastructure built for deliverability."*
 - **C — Simplicity/price:** H1 *"Every cold-email feature. One plan. $20/month."*
 
