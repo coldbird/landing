@@ -48,7 +48,7 @@ export function GET(request: NextRequest): ImageResponse {
             Cold Email Tools
           </span>
           <span style={{ fontSize: "24px", color: "rgba(255,255,255,0.7)", marginTop: "16px", textAlign: "center" }}>
-            20 tools for deliverability, DNS, ROI, compliance & more
+            {TOOLS.length} tools for deliverability, DNS, ROI, compliance & more
           </span>
           <div style={{ display: "flex", marginTop: "40px", padding: "10px 28px", borderRadius: "999px", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)" }}>
             <span style={{ fontSize: "18px", color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>www.coldbirds.com/tools</span>

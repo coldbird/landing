@@ -8,13 +8,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Cold Email Tools — Deliverability, DNS, ROI & More",
-  description:
-    "20 tools for cold email professionals — check domain health, generate DNS records, calculate ROI, analyze subject lines, test inbox placement, and more. No signup required.",
+  description: `${TOOLS.length} tools for cold email professionals — check domain health, generate DNS records, calculate ROI, analyze subject lines, test inbox placement, and more. No signup required.`,
   alternates: { canonical: "/tools" },
   openGraph: {
     title: "Cold Email Tools | coldBirds",
-    description:
-      "20 cold email tools — domain health checker, DNS generator, ROI calculator, subject line analyzer, inbox placement tester, and more.",
+    description: `${TOOLS.length} cold email tools — domain health checker, DNS generator, ROI calculator, subject line analyzer, inbox placement tester, and more.`,
     url: "https://www.coldbirds.com/tools",
     type: "website",
     siteName: "coldBirds",
@@ -30,8 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Cold Email Tools | coldBirds",
-    description:
-      "20 cold email tools — domain health checker, DNS generator, ROI calculator, subject line analyzer, inbox placement tester, and more.",
+    description: `${TOOLS.length} cold email tools — domain health checker, DNS generator, ROI calculator, subject line analyzer, inbox placement tester, and more.`,
     images: [
       {
         url: "https://www.coldbirds.com/tools/og",
@@ -47,8 +44,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Cold Email Tools — coldBirds",
-  description:
-    "20 tools for cold email professionals — deliverability, DNS, ROI, compliance, and more.",
+  description: `${TOOLS.length} tools for cold email professionals — deliverability, DNS, ROI, compliance, and more.`,
   url: "https://www.coldbirds.com/tools",
   isPartOf: { "@type": "WebSite", name: "coldBirds", url: "https://www.coldbirds.com" },
   mainEntity: {
@@ -149,7 +145,7 @@ export default function ToolsIndexPage(): React.JSX.Element {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm text-white/80">
-              <Wrench size={16} /> 20 Tools — No Signup Required
+              <Wrench size={16} /> {TOOLS.length} Tools — No Signup Required
             </div>
             <h1 className="mb-5 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
               Cold Email Tools

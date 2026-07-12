@@ -151,6 +151,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.coldbirds.com/tools/icp-finder</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.coldbirds.com/blog/what-is-cold-email-infrastructure</loc>
     <lastmod>2026-04-15</lastmod>
     <changefreq>monthly</changefreq>

@@ -380,3 +380,44 @@ html {
   border-color: rgba(66, 147, 201, 0.45);
   transform: translateY(-4px);
 }
+
+/* ── Print-to-PDF: isolate #icp-report (ICP Finder tool) ── */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #icp-report,
+  #icp-report * {
+    visibility: visible !important;
+  }
+
+  #icp-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Avoid awkward page breaks */
+  #icp-report h3 {
+    break-after: avoid;
+  }
+
+  #icp-report .rounded-xl,
+  #icp-report tr {
+    break-inside: avoid;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+}

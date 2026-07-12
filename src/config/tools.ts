@@ -19,6 +19,7 @@ import {
   Gauge,
   Target,
   ShieldQuestion,
+  Crosshair,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -185,9 +186,9 @@ export const TOOLS: readonly ToolDefinition[] = [
     ctaText: "Calculate Your ROI with coldBirds →",
     ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
     relatedTools: [
+      "icp-finder",
       "mailbox-calculator",
       "infrastructure-cost-calculator",
-      "agency-profit-calculator",
     ],
   },
   {
@@ -546,7 +547,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       "Now you know the numbers. coldBirds provisions the exact infrastructure — mailboxes, domains, IPs, DNS, warmup — so you can focus on closing deals.",
     ctaText: "Provision Your Infrastructure →",
     ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
-    relatedTools: ["mailbox-calculator", "cold-email-roi-calculator", "agency-profit-calculator"],
+    relatedTools: ["icp-finder", "mailbox-calculator", "cold-email-roi-calculator"],
   },
   {
     slug: "gdpr-cold-email-checker",
@@ -572,6 +573,36 @@ export const TOOLS: readonly ToolDefinition[] = [
     ctaText: "Get GDPR-Ready Infrastructure →",
     ctaHref: "https://www.coldbirds.com/book-a-demo",
     relatedTools: ["compliance-checker", "vendor-security-comparison", "sender-reputation-checker"],
+  },
+  {
+    slug: "icp-finder",
+    name: "ICP Finder — Ideal Customer Profile Builder",
+    shortName: "ICP Finder",
+    description:
+      "A guided 7-step consultant framework: define the value you create, list and score candidate segments across 10 weighted criteria, then auto-build a ranked Ideal Customer Profile with buyer personas, a go-to-market plan, key risks, and a 90-day action plan — all downloadable as a PDF report.",
+    shortDescription:
+      "Score your customer segments and build a downloadable Ideal Customer Profile with buyer personas, a GTM plan, and a 90-day action plan.",
+    icon: Crosshair,
+    category: "analysis",
+    priority: 21,
+    seoKeywords: [
+      "ICP finder",
+      "ideal customer profile template",
+      "how to build an ICP",
+      "ICP generator",
+      "customer segment scoring",
+      "B2B ideal customer profile",
+      "ICP builder",
+    ],
+    conversionHook:
+      "Now you know exactly who to target. coldBirds gives you the cold email infrastructure — isolated mailboxes, automatic warmup, and 95%+ inbox placement — to actually reach every decision-maker in your ICP at scale.",
+    ctaText: "Reach Your ICP with coldBirds →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    relatedTools: [
+      "lead-volume-capacity-planner",
+      "cold-email-roi-calculator",
+      "subject-line-analyzer",
+    ],
   },
 ];
 
