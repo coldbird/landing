@@ -4,14 +4,8 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollRevealProvider } from "@/components/ScrollRevealProvider";
 import { HomeHero } from "@/components/home/HomeHero";
 import { ProviderStrip } from "@/components/home/ProviderStrip";
-import { SequencesSection } from "@/components/home/SequencesSection";
-import { AiSection } from "@/components/home/AiSection";
-import { SafeSendingSection } from "@/components/home/SafeSendingSection";
-import { DeliverabilitySection } from "@/components/home/DeliverabilitySection";
-import { UniboxSection } from "@/components/home/UniboxSection";
-import { ListHygieneSection } from "@/components/home/ListHygieneSection";
-import { AnalyticsSection } from "@/components/home/AnalyticsSection";
-import { DevPlatformSection } from "@/components/home/DevPlatformSection";
+import { FeatureShowcaseSection } from "@/components/home/FeatureShowcaseSection";
+import { CapabilitiesSection } from "@/components/home/CapabilitiesSection";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
 import { DifferentiatorSection } from "@/components/home/DifferentiatorSection";
 import { TrustSection } from "@/components/home/TrustSection";
@@ -50,14 +44,8 @@ export default function Home(): React.JSX.Element {
         <main className="bg-surface-deep">
           <HomeHero />
           <ProviderStrip />
-          <SequencesSection />
-          <AiSection />
-          <SafeSendingSection />
-          <DeliverabilitySection />
-          <UniboxSection />
-          <ListHygieneSection />
-          <AnalyticsSection />
-          <DevPlatformSection />
+          <FeatureShowcaseSection />
+          <CapabilitiesSection />
           <HowItWorksSection />
           <DifferentiatorSection />
           <TrustSection />

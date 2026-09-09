@@ -11,6 +11,16 @@ export function FinalCtaSection(): React.JSX.Element {
 
   return (
     <section className="bg-gradient-hero relative overflow-hidden py-20 md:py-28">
+      {/* Ambient backdrop — drifting light blobs */}
+      <div
+        aria-hidden="true"
+        className="animate-blob pointer-events-none absolute -left-20 top-0 z-0 h-72 w-72 rounded-full bg-brand/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-blob-slow pointer-events-none absolute -right-16 bottom-0 z-0 h-80 w-80 rounded-full bg-brand-light/20 blur-3xl"
+      />
+
       <Container className="relative z-10">
         <div className="glass-card glow-blue mx-auto max-w-4xl rounded-3xl px-6 py-14 text-center md:px-12">
           <h2 className="reveal text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">

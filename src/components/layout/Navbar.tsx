@@ -17,8 +17,6 @@ interface NavbarProps {
 export function Navbar({ theme = "light" }: NavbarProps): React.JSX.Element {
   const isDark = theme === "dark";
 
-  console.log({theme})
-
   const headerClass = isDark
     ? "sticky top-0 z-40 border-b border-white/10 bg-[#081325]/80 backdrop-blur-md"
     : "top-0 z-40 border-b border-surface backdrop-blur-md";

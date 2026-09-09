@@ -12,6 +12,20 @@ export function HomeHero(): React.JSX.Element {
 
   return (
     <section className="bg-gradient-hero relative overflow-hidden">
+      {/* Ambient backdrop — subtle grid + drifting light blobs */}
+      <div
+        aria-hidden="true"
+        className="bg-grid pointer-events-none absolute inset-0 z-0"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-blob pointer-events-none absolute -left-24 top-4 z-0 h-72 w-72 rounded-full bg-brand/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-blob-slow pointer-events-none absolute -right-16 top-32 z-0 h-80 w-80 rounded-full bg-brand-light/20 blur-3xl"
+      />
+
       <Container className="relative z-10 py-20 md:py-28 lg:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <span className="reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-medium text-brand-light">
