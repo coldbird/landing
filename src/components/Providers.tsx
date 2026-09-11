@@ -9,6 +9,7 @@ import {
 } from "@/components/booking";
 import type { ReactNode } from "react";
 import FaceBookPixel from "@/marketing/facebook";
+import HubspotTracking from "@/marketing/hubspot";
 
 interface ProvidersProps {
   readonly children: ReactNode;
@@ -30,6 +31,7 @@ export function Providers({ children }: ProvidersProps): React.JSX.Element {
       <GoogleAnalytics gaId="G-E1ZSYYP1NT" />
       <GoogleTagManager gtmId="G-E1ZSYYP1NT"/>
       <FaceBookPixel />
+      <HubspotTracking />
     </PostHogProvider>
   );
 }
