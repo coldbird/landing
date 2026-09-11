@@ -8,6 +8,7 @@ import {
   BookingFormPopup,
 } from "@/components/booking";
 import type { ReactNode } from "react";
+import FaceBookPixel from "@/marketing/facebook";
 
 interface ProvidersProps {
   readonly children: ReactNode;
@@ -28,6 +29,7 @@ export function Providers({ children }: ProvidersProps): React.JSX.Element {
       </StrategyCallProvider>
       <GoogleAnalytics gaId="G-E1ZSYYP1NT" />
       <GoogleTagManager gtmId="G-E1ZSYYP1NT"/>
+      <FaceBookPixel />
     </PostHogProvider>
   );
 }
