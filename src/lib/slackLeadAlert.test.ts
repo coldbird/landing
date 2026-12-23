@@ -35,17 +35,24 @@ describe("slackLeadAlert", () => {
       },
       attribution: { utm_source: "google", landing_page: "/pricing" },
     });
-    expect(text).toContain("Demo form completed");
+    expect(text).toContain("demo form completed");
+    for (const heading of ["*Who they are*", "*Meeting*", "*How they found us*", "*Where they are from*"]) {
+      expect(text).toContain(heading);
+    }
+    expect(text).toContain("*Preferred date (from the form):* 2026-12-30");
     expect(text).toContain("*Phone:* +15550100");
     expect(text).toContain("*Source:* google");
-    expect(text).toContain("*Landing page:* /pricing");
-    expect(text).toContain("<https://app-na2.hubspot.com/contacts/244251384/record/0-1/12345|Open contact in HubSpot>");
+    expect(text).toContain("*First page seen:* /pricing");
+    expect(text).toContain("<https://app-na2.hubspot.com/contacts/244251384/record/0-1/12345|Open this contact in HubSpot>");
   });
 
   it("marks partial leads and skips empty fields", async () => {
     const { buildLeadAlertText } = await import("./slackLeadAlert");
     const text = buildLeadAlertText({ stage: "new", contactId: "9", details: { fullName: "Only Name" } });
-    expect(text).toContain("partial data");
+    expect(text).toContain("has not finished");
+    expect(text).toContain("No call date yet");
+    expect(text).toContain("Direct or unknown");
+    expect(text).not.toContain("*Where they are from*");
     expect(text).toContain("*Name:* Only Name");
     expect(text).not.toContain("*Email:*");
   });

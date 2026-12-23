@@ -60,38 +60,58 @@ export function hubspotContactUrl(contactId: string | undefined): string | null 
   return `${HUBSPOT_APP_HOST}/contacts/${HUBSPOT_PORTAL_ID}/record/0-1/${contactId}`;
 }
 
+function section(title: string, rows: Array<string | null>): string | null {
+  const present = rows.filter((row): row is string => row !== null);
+  return present.length > 0 ? [`*${title}*`, ...present].join("\n") : null;
+}
+
 export function buildLeadAlertText(alert: LeadAlert): string {
   const { stage, details: d, attribution: a } = alert;
   const phone = d.phoneNumber ? `${d.countryCode ?? ""}${d.phoneNumber}` : undefined;
   const title =
     stage === "submitted"
-      ? ":white_check_mark: *Demo form completed*"
-      : ":eyes: *New lead started the demo form (partial data)*";
+      ? ":white_check_mark: *New lead: demo form completed*"
+      : ":eyes: *New lead: started the demo form but has not finished*";
 
-  const rows = [
+  const who = section("Who they are", [
     line("Name", d.fullName),
     line("Email", d.email),
     line("Phone", phone),
-    line("Country", d.country),
-    line("Timezone", d.timezone),
     line("Business type", d.segment),
     line("Mailboxes", d.mailbox_count),
     line("Monthly email volume", d.monthly_email_volume),
     line("Main pain", d.primary_pain),
     line("Current tool", d.current_tool),
-    line("Preferred call date", d.preferredDate),
+  ]);
+
+  const meeting = section("Meeting", [
+    stage === "submitted"
+      ? line("Preferred date (from the form)", d.preferredDate ?? "none chosen")
+      : "No call date yet (form not finished)",
+  ]);
+
+  const hasSource = a && Object.values(a).some((v) => typeof v === "string" && v.trim());
+  const how = section("How they found us", [
     line("Source", a?.utm_source),
     line("Medium", a?.utm_medium),
     line("Campaign", a?.utm_campaign),
-    line("Referrer", a?.first_referrer),
-    line("Landing page", a?.landing_page),
-    line("Time (UTC)", new Date().toISOString().replace("T", " ").slice(0, 16)),
-  ].filter((row): row is string => row !== null);
+    line("Came from", a?.first_referrer),
+    line("First page seen", a?.landing_page),
+    hasSource ? null : "Direct or unknown (no source captured)",
+  ]);
+
+  const where = section("Where they are from", [
+    line("Country", d.country),
+    line("Timezone", d.timezone),
+  ]);
 
   const url = hubspotContactUrl(alert.contactId);
-  const link = url ? `<${url}|Open contact in HubSpot>` : "_HubSpot contact link not available_";
+  const link = url ? `<${url}|Open this contact in HubSpot>` : "_HubSpot contact link not available_";
+  const time = `_${new Date().toISOString().replace("T", " ").slice(0, 16)} UTC_`;
 
-  return [title, ...rows, link].join("\n");
+  return [title, who, meeting, how, where, link, time]
+    .filter((part): part is string => part !== null)
+    .join("\n\n");
 }
 
 function webhookUrls(): string[] {
