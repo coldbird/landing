@@ -1506,6 +1506,46 @@ export const BLOGS: readonly BlogDefinition[] = [
       { id: "key-takeaways", label: "Key Takeaways", level: 2 },
     ],
   },
+
+  {
+    slug: "cold-email-send-timing-business-days-timezones",
+    title: "Cold Email Send Timing: Business-Day Delays and Recipient Timezones",
+    excerpt:
+      "Stop follow-ups landing on weekends at 3 a.m. Learn how to count delays in business days, send by the recipient's timezone and test timing without fooling yourself.",
+    category: "guides",
+    author: "soni",
+    publishDate: "2026-12-23",
+    updatedDate: "2026-12-23",
+    readingTime: 5,
+    wordCount: 950,
+    seoKeywords: [
+      "cold email send time",
+      "business day delay cold email",
+      "cold email timezone",
+      "cold email follow-up timing",
+      "cold email sending window",
+    ],
+    featuredImage: "/blog/cold-email-send-timing-business-days-timezones.jpg",
+    relatedBlogs: [
+      "apple-mail-privacy-protection-cold-email",
+      "email-warmup-cold-email-guide",
+      "monitor-optimize-cold-email-infrastructure",
+    ],
+    conversionHook:
+      "coldBirds sequences include business-day-aware delays and timezone-correct sending, so a 3-day wait means 3 working days and each prospect gets your email at their local hour.",
+    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    icpRelevance: ["mike", "raj", "sarah"],
+    tableOfContents: [
+      { id: "calendar-days-vs-business-days", label: "Calendar Days vs Business Days", level: 2 },
+      { id: "recipient-timezone", label: "Send by the Recipient's Timezone", level: 2 },
+      { id: "windows-and-volume", label: "Sending Windows and Daily Volume", level: 2 },
+      { id: "follow-up-spacing", label: "How Long to Wait Between Steps", level: 2 },
+      { id: "testing-timing", label: "How to Test Timing Without Fooling Yourself", level: 2 },
+      { id: "checklist", label: "Timing Checklist", level: 2 },
+      { id: "key-takeaways", label: "Key Takeaways", level: 2 },
+    ],
+  },
 ];
 
 // ── Helpers ──
