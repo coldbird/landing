@@ -28,6 +28,9 @@ export interface ToolDefinition {
   readonly name: string;
   readonly shortName: string;
   readonly description: string;
+  /** Optional search-result overrides; fall back to `name` / `description`. */
+  readonly seoTitle?: string;
+  readonly seoDescription?: string;
   readonly shortDescription: string;
   readonly icon: LucideIcon;
   readonly category: ToolCategory;
@@ -376,8 +379,11 @@ export const TOOLS: readonly ToolDefinition[] = [
   },
   {
     slug: "sender-reputation-checker",
-    name: "IP & Domain Reputation Lookup",
+    name: "Check Domain Reputation: Sender & IP Lookup",
     shortName: "Reputation Lookup",
+    seoTitle: "Check Domain Reputation — Sender & IP Sources",
+    seoDescription:
+      "Check your domain or IP reputation: see a demo score preview and open Google Postmaster, Microsoft SNDS, Talos, SenderScore and Barracuda for live data.",
     description:
       "Enter a domain or IP to check reputation across Google Postmaster, Microsoft SNDS, Talos Intelligence, SenderScore, and Barracuda. See reputation score, spam rate, and authentication rate.",
     shortDescription:
