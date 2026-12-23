@@ -122,6 +122,7 @@ coldBirds provides 21 tools for cold email professionals:
 - **How to Monitor and Optimize Cold Email Infrastructure Performance** (https://www.coldbirds.com/blog/monitor-optimize-cold-email-infrastructure): What to monitor across your cold email infrastructure stack — domain reputation, IP reputation, blacklist status, inbox placement, DNS authentication.
 - **Apple Mail Privacy Protection and Cold Email: What Open Rates Still Tell You** (https://www.coldbirds.com/blog/apple-mail-privacy-protection-cold-email): Apple Mail Privacy Protection preloads tracking pixels, so many cold email opens are not human. Learn how to spot MPP opens and which metrics to trust instead.
 - **Cold Email Send Timing: Business-Day Delays and Recipient Timezones** (https://www.coldbirds.com/blog/cold-email-send-timing-business-days-timezones): Stop follow-ups landing on weekends at 3 a.m. Learn how to count delays in business days, send by the recipient's timezone and test timing without fooling yourself.
+- **Unified Inbox for Cold Email: How to Manage Replies Across Many Mailboxes** (https://www.coldbirds.com/blog/unified-inbox-cold-email-reply-management): A unified inbox puts replies from every mailbox in one view. Learn what to look for, how to stop follow-ups after a reply and a workflow that keeps leads from going cold.
 
 All tools are available with no sign-up required. Browse all 21 tools at https://www.coldbirds.com/tools
 

@@ -1546,6 +1546,45 @@ export const BLOGS: readonly BlogDefinition[] = [
       { id: "key-takeaways", label: "Key Takeaways", level: 2 },
     ],
   },
+
+  {
+    slug: "unified-inbox-cold-email-reply-management",
+    title: "Unified Inbox for Cold Email: How to Manage Replies Across Many Mailboxes",
+    excerpt:
+      "A unified inbox puts replies from every mailbox in one view. Learn what to look for, how to stop follow-ups after a reply and a workflow that keeps leads from going cold.",
+    category: "guides",
+    author: "soni",
+    publishDate: "2026-12-23",
+    updatedDate: "2026-12-23",
+    readingTime: 5,
+    wordCount: 900,
+    seoKeywords: [
+      "unified inbox cold email",
+      "cold email master inbox",
+      "unibox cold email",
+      "cold email reply management",
+      "pause sequence on reply",
+    ],
+    featuredImage: "/blog/unified-inbox-cold-email-reply-management.jpg",
+    relatedBlogs: [
+      "cold-email-send-timing-business-days-timezones",
+      "apple-mail-privacy-protection-cold-email",
+      "monitor-optimize-cold-email-infrastructure",
+    ],
+    conversionHook:
+      "coldBirds' Unibox scans connected mailboxes every 15 minutes, matches replies by thread and pauses the sequence the moment a prospect replies.",
+    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    icpRelevance: ["mike", "raj", "sarah"],
+    tableOfContents: [
+      { id: "what-is-a-unified-inbox", label: "What Is a Unified Inbox?", level: 2 },
+      { id: "problems-it-solves", label: "The Problems It Solves", level: 2 },
+      { id: "what-to-look-for", label: "What to Look for in a Unified Inbox", level: 2 },
+      { id: "reply-workflow", label: "A Reply Workflow That Works", level: 2 },
+      { id: "shared-inbox-vs-unibox", label: "Shared Inbox, Mailbox Logins or a Sequencer's Unibox?", level: 2 },
+      { id: "key-takeaways", label: "Key Takeaways", level: 2 },
+    ],
+  },
 ];
 
 // ── Helpers ──
