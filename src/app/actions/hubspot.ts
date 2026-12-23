@@ -1,5 +1,7 @@
 "use server";
 
+import { ATTRIBUTION_KEYS, sanitizeAttribution, type Attribution } from "@/lib/attribution";
+
 interface FormData {
   fullName: string;
   countryCode: string;
@@ -45,14 +47,45 @@ async function hubspotFetch(
   method: string,
   body?: unknown,
 ): Promise<Response> {
-  return fetch(url, {
-    method,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${HUBSPOT_ACCESS_TOKEN}`,
-    },
-    ...(body ? { body: JSON.stringify(body) } : {}),
-  });
+  const send = (payload?: unknown) =>
+    fetch(url, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${HUBSPOT_ACCESS_TOKEN}`,
+      },
+      ...(payload ? { body: JSON.stringify(payload) } : {}),
+    });
+
+  const res = await send(body);
+  // Retry once without attribution only when HubSpot's 400 names an attribution
+  // property (e.g. it is missing), so the lead is never lost. Any other 400
+  // (bad email, etc.) is returned unchanged.
+  if (res.status === 400 && hasAttributionProps(body) && (await namesAttributionKey(res))) {
+    console.error("HubSpot rejected attribution properties; retrying without them");
+    return send(withoutAttribution(body));
+  }
+  return res;
+}
+
+async function namesAttributionKey(res: Response): Promise<boolean> {
+  try {
+    const text = await res.clone().text();
+    return ATTRIBUTION_KEYS.some((key) => text.includes(key));
+  } catch {
+    return false;
+  }
+}
+
+function hasAttributionProps(body: unknown): body is { properties: Record<string, string> } {
+  const props = (body as { properties?: Record<string, string> } | undefined)?.properties;
+  return !!props && ATTRIBUTION_KEYS.some((key) => key in props);
+}
+
+function withoutAttribution(body: { properties: Record<string, string> }) {
+  const properties = { ...body.properties };
+  for (const key of ATTRIBUTION_KEYS) delete properties[key];
+  return { ...body, properties };
 }
 
 /**
@@ -127,6 +160,7 @@ function parseHubSpotError(err: HubSpotErrorResponse, fallback: string): string 
 export async function savePartialLeadToHubSpot(
   data: PartialFormData,
   existingContactId?: string,
+  attribution?: Attribution,
 ): Promise<HubSpotResult> {
   if (!HUBSPOT_ACCESS_TOKEN) {
     console.error("HUBSPOT_ACCESS_TOKEN environment variable is not set");
@@ -152,6 +186,8 @@ export async function savePartialLeadToHubSpot(
     // Always mark as lead
     properties.lifecyclestage = "lead";
     properties.hs_lead_status = "NEW";
+    // First-touch source (sanitised; contact properties only, never in HTML bodies)
+    Object.assign(properties, sanitizeAttribution(attribution));
 
     let contactId = existingContactId;
 
@@ -230,6 +266,7 @@ export async function submitLeadToHubSpot(
   data: FormData,
   preferredDate: string | null,
   existingContactId?: string,
+  attribution?: Attribution,
 ): Promise<HubSpotResult> {
   if (!HUBSPOT_ACCESS_TOKEN) {
     console.error("HUBSPOT_ACCESS_TOKEN environment variable is not set");
@@ -263,6 +300,8 @@ export async function submitLeadToHubSpot(
       phone: `${data.countryCode}${data.phoneNumber}`,
       lifecyclestage: "opportunity",
       hs_lead_status: "NEW",
+      // First-touch source (sanitised; contact properties only, never in HTML bodies)
+      ...sanitizeAttribution(attribution),
     };
 
     // Resolve or create contact — reuse existingContactId from partial saves
