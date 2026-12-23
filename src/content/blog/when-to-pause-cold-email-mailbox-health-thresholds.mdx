@@ -1,0 +1,104 @@
+# When to Pause a Cold Email Mailbox: Health Signals and Thresholds
+
+One mailbox starts landing in spam. You keep sending because the campaign is "working" on the other nine. Two weeks later the domain is flagged and all ten mailboxes are hurt. The fix is not better copy. It is a rule that says, in advance, when a mailbox stops sending.
+
+This guide gives you the signals to watch, a way to set a pause threshold, and a simple process for deciding when to pause a mailbox and when to pause the whole domain.
+
+---
+
+<h2 id="why-rules-beat-judgment">Why You Need a Rule Before the Problem</h2>
+
+When results dip, it is tempting to wait a day and see. Waiting is how a single weak mailbox becomes a domain problem. A written rule removes the debate: if a mailbox crosses the line, it pauses, and someone looks at why.
+
+A pause is cheap and reversible. A damaged sender reputation is slow to repair.
+
+---
+
+<h2 id="signals-to-watch">The Signals to Watch Per Mailbox</h2>
+
+<ComparisonTable
+  headers={["Signal", "What it tells you", "Caveat"]}
+  rows={[
+    ["Inbox placement rate", "Share of test emails that reach the inbox rather than spam or another tab", "Needs a placement test with seed mailboxes. Small test sizes are noisy."],
+    ["Spam rate", "Share of test emails that land in spam", "Use the same seed list each time so results compare."],
+    ["Bounce rate", "Bad addresses or rejected mail", "Often a list problem or a DNS problem, not the mailbox itself."],
+    ["Replies", "Real engagement from real people", "A drop across one mailbox only is a useful signal. A drop everywhere is usually the offer or list."],
+    ["Provider warmup score and account status", "How the sending tool or provider rates the account, and whether it is active, limited or disabled", "Scores are provider-specific. Compare a mailbox with its own history."],
+    ["Daily send limit", "A falling limit can mean the provider is throttling the account", "Check it weekly."],
+  ]}
+/>
+
+Do not decide on one data point. Look at the trend over several days for each mailbox.
+
+---
+
+<h2 id="setting-a-threshold">Setting a Pause Threshold</h2>
+
+Choose a minimum inbox placement rate. Anything below it triggers a pause. Treat the number as a starting point you adjust with your own data, not an industry standard.
+
+- **Strict (for example 90%).** Pauses early. It suits new domains and high-value lists, but it will also pause mailboxes for small test samples that dipped by chance.
+- **Looser (for example 80%).** Fewer false alarms, but problems get more time to spread.
+- **Always use a minimum sample.** A mailbox measured on three test emails can swing from 100% to 67% on one message. Require a reasonable number of test results before you act.
+
+<Callout type="info">
+coldBirds ships with a default inbox-rate threshold of 90%, and you can change it in your health settings. That is a default, not a promise that 90% is right for every sender.
+</Callout>
+
+---
+
+<h2 id="mailbox-vs-domain">Mailbox Problem or Domain Problem?</h2>
+
+The pause scope matters.
+
+- **One mailbox bad, others fine.** Pause that mailbox. Look at its volume, its content and the list it was sending to.
+- **Several mailboxes on one domain bad.** Treat it as a domain problem: check DNS authentication, the domain's reputation and whether the same list or copy went to all of them.
+- **A high share of a domain's mailboxes degraded.** Pause the domain. In coldBirds a domain is marked degraded when at least 75% of its mailboxes are degraded by default.
+
+For DNS checks, see [How to Configure SPF, DKIM & DMARC for Cold Email](/blog/configure-spf-dkim-cold-email).
+
+---
+
+<h2 id="pause-process">A Pause Process That Works</h2>
+
+1. **Pause the sending, not the investigation.** Stop new sends from the mailbox. Keep warmup running if your tool supports it.
+2. **Find the cause.** Check, in order: DNS authentication, recent changes in volume, bounce spikes, the content of the last campaign, and the quality of the list.
+3. **Fix one thing at a time** so you know what worked.
+4. **Resume gradually.** Restart at a lower daily volume and raise it as placement recovers. See [Email Warmup for Cold Email](/blog/email-warmup-cold-email-guide).
+5. **Write it down.** Date, mailbox, symptom, cause, fix. Patterns show up quickly.
+
+<ProTip>
+Decide in advance who gets the alert and who restarts the mailbox. A rule nobody owns is a rule nobody follows.
+</ProTip>
+
+---
+
+<h2 id="manual-vs-automatic">Manual or Automatic Pausing?</h2>
+
+<ComparisonTable
+  headers={["Approach", "Works well when", "Watch out for"]}
+  rows={[
+    ["Manual review", "You run a few mailboxes", "You must check often. Alerts get missed."],
+    ["Automatic pause on threshold", "You run many mailboxes", "A threshold set too tight, or a small sample, can pause healthy mailboxes."],
+  ]}
+/>
+
+Automatic pausing is only as good as its threshold and its sample size. If your tool offers it, check whether it is on by default. In coldBirds, auto-suspend is off until you enable it in your health settings.
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Write the pause rule before you need it.
+- Watch inbox placement, spam rate, bounces, replies and the provider's account status per mailbox, and look at trends.
+- Pick a threshold as a starting point, require a minimum sample, and adjust with your own data.
+- Decide whether the problem is the mailbox or the domain before you act.
+- Pause, find one cause, fix it, then resume at lower volume.
+- Automatic pausing saves time at scale, but only with a sensible threshold.
+
+For the wider monitoring picture, see [Monitor and Optimize Cold Email Infrastructure](/blog/monitor-optimize-cold-email-infrastructure). To see how a domain looks today, try the [Sender Reputation Checker](/tools/sender-reputation-checker) (a demo score preview).
+
+<ConversionCta
+  hook="coldBirds tracks inbox rate, spam rate and replies per mailbox, lets you set your own inbox-rate threshold, and can auto-suspend degraded mailboxes once you switch that on."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>
