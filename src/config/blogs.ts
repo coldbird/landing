@@ -1585,6 +1585,46 @@ export const BLOGS: readonly BlogDefinition[] = [
       { id: "key-takeaways", label: "Key Takeaways", level: 2 },
     ],
   },
+
+  {
+    slug: "when-to-pause-cold-email-mailbox-health-thresholds",
+    title: "When to Pause a Cold Email Mailbox: Health Signals and Thresholds",
+    excerpt:
+      "Write the pause rule before the problem. Learn which signals to watch per mailbox, how to set an inbox-rate threshold, and how to tell a mailbox problem from a domain problem.",
+    category: "deliverability",
+    author: "soni",
+    publishDate: "2026-12-23",
+    updatedDate: "2026-12-23",
+    readingTime: 5,
+    wordCount: 950,
+    seoKeywords: [
+      "cold email deliverability monitoring",
+      "when to pause a mailbox",
+      "inbox placement threshold",
+      "cold email mailbox health",
+      "pause cold email domain",
+    ],
+    featuredImage: "/blog/when-to-pause-cold-email-mailbox-health-thresholds.jpg",
+    relatedBlogs: [
+      "monitor-optimize-cold-email-infrastructure",
+      "configure-spf-dkim-cold-email",
+      "email-warmup-cold-email-guide",
+    ],
+    conversionHook:
+      "coldBirds tracks inbox rate, spam rate and replies per mailbox, lets you set your own inbox-rate threshold, and can auto-suspend degraded mailboxes once you switch that on.",
+    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    icpRelevance: ["mike", "raj", "sarah"],
+    tableOfContents: [
+      { id: "why-rules-beat-judgment", label: "Why You Need a Rule Before the Problem", level: 2 },
+      { id: "signals-to-watch", label: "The Signals to Watch Per Mailbox", level: 2 },
+      { id: "setting-a-threshold", label: "Setting a Pause Threshold", level: 2 },
+      { id: "mailbox-vs-domain", label: "Mailbox Problem or Domain Problem?", level: 2 },
+      { id: "pause-process", label: "A Pause Process That Works", level: 2 },
+      { id: "manual-vs-automatic", label: "Manual or Automatic Pausing?", level: 2 },
+      { id: "key-takeaways", label: "Key Takeaways", level: 2 },
+    ],
+  },
 ];
 
 // ── Helpers ──
