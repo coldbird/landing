@@ -1,4 +1,4 @@
-import { act, render } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { BookingFormPopup } from "./BookingFormPopup";
 import { StrategyCallProvider, useStrategyCall } from "./StrategyCallContext";
 
@@ -26,10 +26,9 @@ const COMPLETE_DATA = {
   country: "",
 };
 
-let openForm: () => void = () => {};
-function Opener(): null {
-  openForm = useStrategyCall().openFormPopupDirect;
-  return null;
+function Opener(): React.JSX.Element {
+  const { openFormPopupDirect } = useStrategyCall();
+  return <button onClick={openFormPopupDirect}>open form</button>;
 }
 
 describe("BookingFormPopup with already-complete saved answers", () => {
@@ -55,7 +54,7 @@ describe("BookingFormPopup with already-complete saved answers", () => {
       await Promise.resolve();
     });
 
-    act(() => openForm());
+    fireEvent.click(screen.getByText("open form"));
     await act(async () => {
       jest.advanceTimersByTime(500);
       await Promise.resolve();
