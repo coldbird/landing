@@ -489,6 +489,8 @@ export function BookingFormPopup(): React.JSX.Element | null {
       setIsSaving(false);
     }
 
+    posthog.capture("form_step_completed", { step: 1, step_name: "contact" });
+
     // Check if all remaining steps are already answered
     const allAnswered = formData.segment && formData.mailbox_count && 
                        formData.monthly_email_volume && formData.primary_pain && 
@@ -527,6 +529,13 @@ export function BookingFormPopup(): React.JSX.Element | null {
       setIsSaving(false);
     }
 
+    posthog.capture("form_step_completed", {
+      step: 2,
+      step_name: questionId,
+      question_number: currentQuestionIndex + 1,
+      question_total: ICP_QUESTIONS.length,
+    });
+
     if (currentQuestionIndex < ICP_QUESTIONS.length - 1) {
       setCurrentQuestionIndex((prev) => prev + 1);
     } else {
@@ -538,6 +547,12 @@ export function BookingFormPopup(): React.JSX.Element | null {
   const openCalPopup = async (name: string, email: string) => {
     if (calOpenedRef.current) return;
     calOpenedRef.current = true;
+
+    posthog.capture("cal_booking_popup_opened", {
+      source: "demo_form",
+      device: window.innerWidth >= 1024 ? "desktop" : "mobile",
+      url: window.location.href,
+    });
 
     const cal = await getCalApi();
     cal("modal", {
