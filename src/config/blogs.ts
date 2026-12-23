@@ -1466,6 +1466,46 @@ export const BLOGS: readonly BlogDefinition[] = [
       { id: "key-takeaways", label: "Key Takeaways", level: 2 },
     ],
   },
+
+  {
+    slug: "apple-mail-privacy-protection-cold-email",
+    title: "Apple Mail Privacy Protection and Cold Email: What Open Rates Still Tell You",
+    excerpt:
+      "Apple Mail Privacy Protection preloads tracking pixels, so many cold email opens are not human. Learn how to spot MPP opens and which metrics to trust instead.",
+    category: "deliverability",
+    author: "soni",
+    publishDate: "2026-12-23",
+    updatedDate: "2026-12-23",
+    readingTime: 5,
+    wordCount: 1000,
+    seoKeywords: [
+      "apple mail privacy protection cold email",
+      "mpp open rates",
+      "mpp aware analytics",
+      "cold email open rate accuracy",
+      "apple mpp email tracking",
+    ],
+    featuredImage: "/blog/apple-mail-privacy-protection-cold-email.jpg",
+    relatedBlogs: [
+      "cold-email-infrastructure-analytics-tracking",
+      "monitor-optimize-cold-email-infrastructure",
+      "cold-email-deliverability-guide",
+    ],
+    conversionHook:
+      "coldBirds analytics flag Apple-proxied opens and report per sequence and per mailbox, so you can see replies and engagement side by side.",
+    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    icpRelevance: ["mike", "raj", "sarah"],
+    tableOfContents: [
+      { id: "what-is-mpp", label: "What Is Apple Mail Privacy Protection?", level: 2 },
+      { id: "why-it-matters-for-cold-email", label: "Why It Matters More for Cold Email", level: 2 },
+      { id: "how-to-spot-mpp-opens", label: "How to Spot MPP Opens in Your Own Data", level: 2 },
+      { id: "what-to-measure-instead", label: "What to Measure Instead", level: 2 },
+      { id: "practical-setup", label: "A Practical Setup for Cold Email Teams", level: 2 },
+      { id: "what-about-deliverability", label: "Does MPP Hurt Deliverability?", level: 2 },
+      { id: "key-takeaways", label: "Key Takeaways", level: 2 },
+    ],
+  },
 ];
 
 // ── Helpers ──
