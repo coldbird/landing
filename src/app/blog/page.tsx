@@ -123,7 +123,7 @@ export default function BlogIndexPage(): React.JSX.Element {
             6-hour health monitoring — so your cold emails actually land.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button href="https://app.coldbirds.com/auth/signup?trial=20" variant="secondary" size="lg" external>
+            <Button href="https://sequencer.coldbirds.com/signup?trial=20" variant="secondary" size="lg" external>
               Start Free — 20 Mailboxes
             </Button>
             <Button href="/book-a-demo" variant="outline" size="lg">

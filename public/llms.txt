@@ -52,7 +52,7 @@ Free trial available: 20 mailboxes for 14 days, no credit card required.
 - Email: contact@coldbirds.com
 - Support: support@coldbirds.com
 - Book a demo: https://www.coldbirds.com/book-a-demo
-- Sign up: https://app.coldbirds.com/auth/signup
+- Sign up: https://sequencer.coldbirds.com/signup
 
 ## Tools
 

@@ -200,7 +200,7 @@ export default function ToolsIndexPage(): React.JSX.Element {
             free dedicated VA. Start with 20 free mailboxes — no credit card required.
           </p>
           <Button
-            href="https://app.coldbirds.com/auth/signup?trial=20"
+            href="https://sequencer.coldbirds.com/signup?trial=20"
             variant="secondary"
             size="lg"
             external

@@ -227,7 +227,7 @@ export function DashboardSection(): React.JSX.Element {
                 <span className="h-3 w-3 rounded-full bg-green-400" />
               </div>
               <div className="ml-3 flex-1 rounded-md bg-white px-3 py-1 text-xs text-gray-400">
-                app.coldbirds.com/dashboard
+                sequencer.coldbirds.com/dashboard
               </div>
             </div>
 

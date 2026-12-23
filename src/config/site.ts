@@ -18,9 +18,9 @@ export const NAV_LINKS: readonly NavLink[] = [
 
 export const CTA_LINKS = {
   chatWithSales: "https://cal.com/elitale/coldbirds",
-  startNow: "https://app.coldbirds.com/auth/signup",
-  login: "https://app.coldbirds.com/auth/login",
-  claimFree: "https://app.coldbirds.com/auth/signup?trial=20",
+  startNow: "https://sequencer.coldbirds.com/signup",
+  login: "https://sequencer.coldbirds.com/login",
+  claimFree: "https://sequencer.coldbirds.com/signup?trial=20",
   exploreProviders: "#providers",
   // ── Sequencer (home /) ──
   startTrial: "https://sequencer.coldbirds.com/signup",

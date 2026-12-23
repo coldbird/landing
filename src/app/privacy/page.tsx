@@ -49,9 +49,7 @@ export default function PrivacyPage(): React.JSX.Element {
         Bikaner, Rajasthan, India (&quot;Company&quot;, &quot;coldBirds&quot;,
         &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), operates the
         website <a href="https://www.coldbirds.com">https://www.coldbirds.com</a>,
-        the coldBirds web application at{" "}
-        <a href="https://app.coldbirds.com">https://app.coldbirds.com</a>, and
-        the coldBirds Sequencer at{" "}
+        and the coldBirds web application (Sequencer) at{" "}
         <a href="https://sequencer.coldbirds.com">https://sequencer.coldbirds.com</a>{" "}
         (collectively, the &quot;Platform&quot;). coldBirds is a product
         operated by Elitale Softwares Private Limited.

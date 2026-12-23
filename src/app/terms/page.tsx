@@ -45,9 +45,7 @@ export default function TermsPage(): React.JSX.Element {
       <p>
         These Terms govern your access to and use of the website{" "}
         <a href="https://www.coldbirds.com">https://www.coldbirds.com</a>, the
-        coldBirds web application available at{" "}
-        <a href="https://app.coldbirds.com">https://app.coldbirds.com</a>, the
-        coldBirds Sequencer at{" "}
+        coldBirds web application (Sequencer) available at{" "}
         <a href="https://sequencer.coldbirds.com">https://sequencer.coldbirds.com</a>,
         the APIs, and all related services, features, content, and tools
         provided by the Company (collectively, the &quot;Platform&quot; and
