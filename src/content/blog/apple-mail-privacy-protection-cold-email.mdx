@@ -1,0 +1,99 @@
+# Apple Mail Privacy Protection and Cold Email: What Open Rates Still Tell You
+
+You check your campaign report and see a 70% open rate. Replies are flat. Something does not add up, and the usual cause is Apple Mail Privacy Protection (MPP), which makes many opens in your report meaningless.
+
+This guide explains what MPP does, why it breaks open tracking for cold email, and which numbers to trust instead.
+
+---
+
+<h2 id="what-is-mpp">What Is Apple Mail Privacy Protection?</h2>
+
+Mail Privacy Protection is a setting in Apple's Mail app, introduced with iOS 15 in September 2021. When a user turns it on, Apple loads the remote content of every incoming email, including the tiny tracking image your sequencer adds, through Apple's own proxy servers. It does this in the background, whether or not the person ever opens the message.
+
+Open tracking works by embedding a one-pixel image in the email. When the image loads, the sender's tool records an "open". With MPP, the image loads when the email arrives, not when a human reads it.
+
+<Callout type="info">
+Apple does not publish how many of your recipients use MPP. You cannot know the exact share from the outside, but you can measure the effect inside your own campaigns (see below).
+</Callout>
+
+---
+
+<h2 id="why-it-matters-for-cold-email">Why It Matters More for Cold Email</h2>
+
+In a newsletter, inflated opens are annoying. In cold email, they make you decide wrongly:
+
+- **You call a subject line a winner** because Apple prefetched it, not because people preferred it.
+- **You keep a sequence step that gets zero replies**, because its open rate looks healthy.
+- **You misdiagnose deliverability.** An email in spam folders is usually not prefetched, so a high open count can hide the fact that part of your list never saw the message, and a low open count can hide the opposite.
+- **You trigger the wrong follow-ups** if your rules say "send step 2 only if step 1 was opened".
+
+---
+
+<h2 id="how-to-spot-mpp-opens">How to Spot MPP Opens in Your Own Data</h2>
+
+You do not need a special tool for a first check. Look for these patterns:
+
+- **Opens seconds after delivery.** A human rarely opens a cold email within a few seconds of it arriving. Prefetch does.
+- **Opens with no clicks and no replies** across a large share of a segment.
+- **Open rates that look the same across very different subject lines.** If everything sits near the same high number, the number is mostly prefetch.
+- **A big gap between opens and replies** compared with your older campaigns from before September 2021 or with recipients on non-Apple mail clients.
+
+Some sequencers identify Apple's proxy by network address or client signature and flag those opens. Ask your tool whether it does, and what it does with the flagged opens: hide them, label them, or leave them in the total.
+
+---
+
+<h2 id="what-to-measure-instead">What to Measure Instead</h2>
+
+<ComparisonTable
+  headers={["Metric", "Affected by MPP?", "How to use it"]}
+  rows={[
+    ["Reply rate (per delivered email)", "No", "Your main metric. Track it per sequence step and per mailbox."],
+    ["Positive reply rate", "No", "Replies that show interest. Tag them by hand; it is the number that predicts meetings."],
+    ["Bounce rate", "No", "A health signal for list quality and DNS setup. Keep it low and watch it per mailbox."],
+    ["Spam complaints / Postmaster data", "No", "Check Google Postmaster Tools for domain reputation trends."],
+    ["Link clicks", "Partly", "Security scanners can click links automatically, so treat clicks as a weak signal."],
+    ["Open rate", "Yes", "Only a rough trend. Compare like with like and never use it alone."],
+  ]}
+/>
+
+<StatCard value="Replies" label="are the one engagement signal that a mail client cannot fake or prefetch." />
+
+---
+
+<h2 id="practical-setup">A Practical Setup for Cold Email Teams</h2>
+
+1. **Make replies the success metric.** Judge subject lines and copy by reply rate over enough sends to matter. Small samples are noise; a handful of replies does not prove a winner.
+2. **Stop branching sequences on opens.** Branch on replies and on delivery status instead.
+3. **Consider turning open tracking off for plain-text, first-touch emails.** Fewer tracking pixels also means a more personal-looking message. Test it on one segment before changing everything.
+4. **Use a tracking domain you control** if you do track clicks or opens, so your links do not share a reputation with strangers.
+5. **Separate "opens" from "likely human opens"** in your reports if your tool supports it, and report both.
+6. **Watch deliverability with signals that are not opens**: bounces, Postmaster Tools, and seed or inbox placement tests. See [Cold Email Infrastructure Analytics & Tracking](/blog/cold-email-infrastructure-analytics-tracking).
+
+<ProTip>
+Before you trust any open-rate comparison, check how many of the opens happened within a few seconds of delivery. If it is most of them, the number is mostly prefetching.
+</ProTip>
+
+---
+
+<h2 id="what-about-deliverability">Does MPP Hurt Deliverability?</h2>
+
+Not directly. MPP changes what your tracking records, not whether your email is accepted or where it lands. Inbox providers judge you on authentication, sending patterns, bounces, complaints and recipient behaviour such as replies and deletes. If your DNS is wrong or your volume ramps too fast, MPP is not the problem. Start with [How to Configure SPF, DKIM & DMARC for Cold Email](/blog/configure-spf-dkim-cold-email) and [Email Warmup for Cold Email](/blog/email-warmup-cold-email-guide).
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- Apple Mail Privacy Protection, introduced with iOS 15 in September 2021, preloads email images through Apple's proxy, so an "open" can be recorded without a human reading the email.
+- Cold email teams should treat open rate as a rough trend, not a result.
+- Use reply rate, positive reply rate, bounce rate and Postmaster data as the main numbers.
+- Look for opens seconds after delivery as a sign of prefetching.
+- Do not trigger follow-ups on opens. Use replies and delivery status.
+- Ask your sequencer whether it flags Apple-proxied opens, and how.
+
+For the wider monitoring picture, see [Monitor and Optimize Cold Email Infrastructure](/blog/monitor-optimize-cold-email-infrastructure).
+
+<ConversionCta
+  hook="coldBirds analytics flag Apple-proxied opens and report per sequence and per mailbox, so you can see replies and engagement side by side."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>

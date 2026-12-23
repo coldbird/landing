@@ -120,6 +120,7 @@ coldBirds provides 21 tools for cold email professionals:
 - **Cold Email Infrastructure Compliance for US Outreach: CAN-SPAM and Beyond** (https://www.coldbirds.com/blog/cold-email-infrastructure-compliance-us): US cold email compliance is more than CAN-SPAM — CAN-SPAM requirements, GDPR crossover for US senders, opt-out infrastructure.
 - **SMTP Servers for Cold Email: Step-by-Step Configuration Guide** (https://www.coldbirds.com/blog/smtp-servers-cold-email-guide): How to configure SMTP servers for cold email campaigns — Google Workspace and Microsoft 365 setup, OAuth vs App Password, DKIM integration, troubleshooting.
 - **How to Monitor and Optimize Cold Email Infrastructure Performance** (https://www.coldbirds.com/blog/monitor-optimize-cold-email-infrastructure): What to monitor across your cold email infrastructure stack — domain reputation, IP reputation, blacklist status, inbox placement, DNS authentication.
+- **Apple Mail Privacy Protection and Cold Email: What Open Rates Still Tell You** (https://www.coldbirds.com/blog/apple-mail-privacy-protection-cold-email): Apple Mail Privacy Protection preloads tracking pixels, so many cold email opens are not human. Learn how to spot MPP opens and which metrics to trust instead.
 
 All tools are available with no sign-up required. Browse all 21 tools at https://www.coldbirds.com/tools
 
