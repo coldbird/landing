@@ -7,6 +7,7 @@ import { useStrategyCall } from "./StrategyCallContext";
 import { submitLeadToHubSpot, savePartialLeadToHubSpot } from "@/app/actions/hubspot";
 import posthog from "posthog-js";
 import { CTA_LINKS } from "@/config/site";
+import { captureFirstTouchAttribution, getAttribution } from "@/lib/attribution";
 
 const CAL_LINK = "elitale/coldbirds";
 
@@ -346,6 +347,11 @@ export function BookingFormPopup(): React.JSX.Element | null {
   const [saveError, setSaveError] = useState<string | null>(null);
   const calOpenedRef = useRef(false);
 
+  // Remember where the visitor came from (first touch, once per browser)
+  useEffect(() => {
+    captureFirstTouchAttribution();
+  }, []);
+
   // Initialize Cal.com
   useEffect(() => {
     void (async () => {
@@ -469,6 +475,7 @@ export function BookingFormPopup(): React.JSX.Element | null {
       const res = await savePartialLeadToHubSpot(
         { fullName: formData.fullName, countryCode: formData.countryCode, phoneNumber: formData.phoneNumber, timezone: formData.timezone, country: formData.country },
         hubspotContactId,
+        getAttribution(),
       );
       if (!res.success) {
         setSaveError(res.error ?? "Something went wrong. Please try again.");
@@ -506,6 +513,7 @@ export function BookingFormPopup(): React.JSX.Element | null {
       const res = await savePartialLeadToHubSpot(
         updatedData,
         hubspotContactId,
+        getAttribution(),
       );
       if (!res.success) {
         setSaveError(res.error ?? "Something went wrong. Please try again.");
@@ -559,6 +567,7 @@ export function BookingFormPopup(): React.JSX.Element | null {
       finalData, 
       selectedDate?.toISOString() ?? null,
       hubspotContactId,
+      getAttribution(),
     );
 
     setIsSubmitting(false);
@@ -745,6 +754,7 @@ export function BookingFormPopup(): React.JSX.Element | null {
                             const res = await savePartialLeadToHubSpot(
                               { fullName: formData.fullName, countryCode: formData.countryCode, phoneNumber: formData.phoneNumber, email: formData.email, timezone: formData.timezone, country: formData.country },
                               hubspotContactId,
+                              getAttribution(),
                             );
                             if (!res.success) {
                               setSaveError(res.error ?? "Something went wrong. Please try again.");
