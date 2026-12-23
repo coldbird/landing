@@ -87,7 +87,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "You can't fix deliverability with better copy — it starts with infrastructure. coldBirds' 1:1:1:3 isolation model, 6-hour health scanning, and auto-suspend protect your sender reputation before problems compound.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "raj"],
     tableOfContents: [
       { id: "what-is-deliverability", label: "What Is Email Deliverability?", level: 2 },
@@ -130,7 +130,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Building cold email infrastructure manually takes weeks and requires ongoing management. coldBirds provisions fully isolated, warmed, and DNS-authenticated mailboxes automatically.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah", "jessica", "priya", "emma", "lena"],
     tableOfContents: [
       { id: "what-is-cold-email-infrastructure", label: "What Is Cold Email Infrastructure?", level: 2 },
@@ -170,7 +170,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Not all infrastructure providers are equal. coldBirds' 1:1:1:3 isolation model, auto DNS, and 6-hour health scanning set a new standard for what managed cold email infrastructure should look like.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "david", "marcus", "sarah", "jessica"],
     tableOfContents: [
       { id: "what-to-evaluate", label: "What to Evaluate in a Provider", level: 2 },
@@ -209,7 +209,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Instead of managing 8 separate tools across your cold email infrastructure stack, coldBirds unifies domains, mailboxes, DNS, warmup, and monitoring into a single platform.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sofia", "priya", "sarah"],
     tableOfContents: [
       { id: "why-tools-matter", label: "Why Tool Selection Affects Deliverability", level: 2 },
@@ -247,7 +247,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "A real cold email infrastructure service does more than provision mailboxes. coldBirds includes dedicated VA support, 6-hour health scanning, and auto-DNS configuration — not just account provisioning.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "jessica", "david", "marcus", "emma"],
     tableOfContents: [
       { id: "what-services-include", label: "What Cold Email Infrastructure Services Include", level: 2 },
@@ -282,7 +282,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "coldBirds was built for agencies — per-client isolation, instant provisioning, bulk warmup, and a unified dashboard across all client accounts. Scale without sacrificing deliverability.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "david", "marcus"],
     tableOfContents: [
       { id: "agency-infrastructure-challenge", label: "The Agency Infrastructure Challenge", level: 2 },
@@ -319,7 +319,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "The best cold email infrastructure isolates every client, automates DNS, and monitors mailbox health continuously. coldBirds delivers all three at a price that scales with your growth.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "sarah", "jessica", "lena"],
     tableOfContents: [
       { id: "what-makes-best", label: "What Makes Cold Email Infrastructure 'Best'?", level: 2 },
@@ -357,7 +357,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Once you know what to evaluate, the right provider stands out clearly. coldBirds offers the isolation depth, automation, and monitoring that meet every criterion on this checklist.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "jessica", "marcus", "emma", "lena"],
     tableOfContents: [
       { id: "why-provider-choice-matters", label: "Why Choosing Right the First Time Matters", level: 2 },
@@ -395,7 +395,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Armed with this buyer's guide, you'll recognize the right infrastructure instantly. Start with coldBirds' free trial — 20 mailboxes, fully isolated, no sales call required.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "jessica", "marcus", "sarah", "emma", "lena"],
     tableOfContents: [
       { id: "before-you-buy", label: "Before You Buy: Clarify Your Requirements", level: 2 },
@@ -433,7 +433,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Scaling without the right foundation creates exponential problems. coldBirds' isolation model scales cleanly — each new mailbox gets its own IP and domain allocation, protecting the full pool.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "marcus", "sofia", "priya"],
     tableOfContents: [
       { id: "scaling-challenges", label: "Why Cold Email Scaling Fails", level: 2 },
@@ -470,7 +470,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Manual DNS configuration is error-prone and time-consuming — especially at scale. coldBirds auto-configures SPF, DKIM, and DMARC the moment you register a domain.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sofia", "raj", "emma", "lena"],
     tableOfContents: [
       { id: "what-is-spf", label: "What Is SPF?", level: 2 },
@@ -508,7 +508,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Building a B2B cold email tool stack from scratch takes weeks and costs $2,100+/month. coldBirds consolidates the full infrastructure stack into one managed platform.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "priya", "sofia", "raj"],
     tableOfContents: [
       { id: "b2b-specific-requirements", label: "B2B-Specific Infrastructure Requirements", level: 2 },
@@ -546,7 +546,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Infrastructure is the foundation of deliverability. coldBirds' 1:1:1:3 isolation and 6-hour health scanning address the most impactful deliverability factors automatically.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "raj", "emma", "lena"],
     tableOfContents: [
       { id: "deliverability-success-rate", label: "What Does 'Improved Deliverability' Actually Mean?", level: 2 },
@@ -582,7 +582,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Manual warmup takes 28 days per mailbox. coldBirds applies bulk warmup simultaneously across all mailboxes using a real Google Workspace and Microsoft 365 network.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah", "jessica"],
     tableOfContents: [
       { id: "what-is-warmup", label: "What Is Email Warmup?", level: 2 },
@@ -621,7 +621,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "The right sending service is only part of the equation. coldBirds provisions Google Workspace and Microsoft 365 mailboxes with 1:1:1:3 isolation so reputation events stay contained.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "sarah", "jessica", "lena"],
     tableOfContents: [
       { id: "why-service-choice-matters", label: "Why Your Sending Service Affects Deliverability", level: 2 },
@@ -657,7 +657,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Warmup network quality determines warmup outcomes. coldBirds uses only real Google Workspace and Microsoft 365 accounts — never bot networks or seed addresses.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "carlos", "sarah"],
     tableOfContents: [
       { id: "warmup-tool-types", label: "Types of Warmup Tools", level: 2 },
@@ -693,7 +693,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "The hardest mistakes to fix are the architectural ones. coldBirds' 1:1:1:3 isolation model was designed from the ground up so every mailbox starts with the right architecture.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sofia", "priya", "marcus"],
     tableOfContents: [
       { id: "why-plan-first", label: "Why Planning Before Setup Matters", level: 2 },
@@ -730,7 +730,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "You don't need to understand every technical detail to launch with great deliverability. coldBirds handles the infrastructure while you focus on the campaigns.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["raj", "jessica", "sarah"],
     tableOfContents: [
       { id: "what-you-need-to-know", label: "What You Actually Need to Know", level: 2 },
@@ -767,7 +767,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "coldBirds was built specifically for agency scaling — per-client isolation, bulk provisioning, and unified dashboard management across all client accounts.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "david", "marcus"],
     tableOfContents: [
       { id: "agency-scaling-problem", label: "The Agency Scaling Problem", level: 2 },
@@ -803,7 +803,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "The trends favoring isolation, automation, and compliance all point to infrastructure platforms like coldBirds as the foundation for sustainable cold email in 2026.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "marcus", "lena", "emma", "sofia"],
     tableOfContents: [
       { id: "trend-1", label: "Trend 1: Isolation as Default", level: 2 },
@@ -841,7 +841,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Managing 8 infrastructure layers manually across dozens of clients is unsustainable. coldBirds unifies all 8 layers into a single managed platform.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sofia", "priya", "marcus", "carlos"],
     tableOfContents: [
       { id: "layer-1-domains", label: "Layer 1: Sending Domains", level: 2 },
@@ -879,7 +879,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Once you account for all hidden costs, managed platforms often cost less than DIY at scale. coldBirds includes VA support, warmup, monitoring, and DNS automation in one predictable price.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "jessica", "carlos"],
     tableOfContents: [
       { id: "diy-costs", label: "DIY Stack: Total Cost Breakdown", level: 2 },
@@ -914,7 +914,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Instead of evaluating 5 separate software categories, cold email infrastructure platforms like coldBirds unify them — with better integration and lower total cost.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "priya", "jessica", "sofia"],
     tableOfContents: [
       { id: "category-1", label: "Category 1: Domain Management Software", level: 2 },
@@ -950,7 +950,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Every use case benefits from proper isolation and automated monitoring. coldBirds adjusts to your scale — from 20 mailboxes to 5,000+.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah", "jessica", "sofia", "marcus", "lena"],
     tableOfContents: [
       { id: "decision-framework", label: "Decision Framework: Which Setup Is Right?", level: 2 },
@@ -988,7 +988,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Run these 10 questions against any infrastructure vendor. coldBirds publishes transparent answers to all of them because the infrastructure holds up to scrutiny.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["marcus", "emma", "jessica", "lena", "david"],
     tableOfContents: [
       { id: "why-vendor-eval", label: "Why Vendor Evaluation Protects You", level: 2 },
@@ -1024,7 +1024,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "B2B deliverability is harder than consumer — but fixable with the right infrastructure. coldBirds' 1:1:1:3 isolation and dedicated IPs address enterprise spam filter challenges directly.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "priya", "marcus", "sofia"],
     tableOfContents: [
       { id: "b2b-infrastructure-difference", label: "Why B2B Infrastructure Is Different", level: 2 },
@@ -1060,7 +1060,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Lead generation at scale requires infrastructure that isolates campaign risk. coldBirds' per-workspace isolation ensures one bad campaign doesn't burn your full domain pool.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "sarah", "priya", "jessica"],
     tableOfContents: [
       { id: "lead-gen-infrastructure-math", label: "Lead Generation Infrastructure Math", level: 2 },
@@ -1095,7 +1095,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "The delivery service is the foundation — but isolation and monitoring determine long-term performance. coldBirds pairs Google Workspace and Microsoft 365 with 1:1:1:3 isolation for maximum deliverability.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "lena", "jessica", "carlos"],
     tableOfContents: [
       { id: "transactional-vs-cold", label: "Transactional ESPs vs. Cold Email Delivery", level: 2 },
@@ -1130,7 +1130,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "coldBirds surfaces infrastructure health data automatically — domain reputation, blacklist status, and warmup progress — so you can act on signals before they become problems.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["priya", "mike", "marcus", "sofia", "sarah"],
     tableOfContents: [
       { id: "two-analytics-layers", label: "Two Analytics Layers", level: 2 },
@@ -1165,7 +1165,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "The infrastructure decisions that drive deliverability are isolation depth, warmup network quality, and monitoring frequency. coldBirds optimizes all three.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "lena", "emma", "carlos", "sarah"],
     tableOfContents: [
       { id: "inbox-vs-delivery", label: "Inbox Placement vs. Delivery Rate: The Difference", level: 2 },
@@ -1200,7 +1200,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Start small, scale predictably. coldBirds offers a free trial with 20 isolated mailboxes — no commitment required to validate that the infrastructure works for your use case.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["raj", "jessica"],
     tableOfContents: [
       { id: "mvi-setup", label: "Minimum Viable Infrastructure: $130/Month Setup", level: 2 },
@@ -1235,7 +1235,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "For small businesses without dedicated IT, managed infrastructure makes more sense than DIY. coldBirds handles setup, monitoring, and maintenance so your team focuses on selling.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["raj", "jessica", "sarah"],
     tableOfContents: [
       { id: "option-1-diy", label: "Option 1: DIY Cold Email Infrastructure", level: 2 },
@@ -1270,7 +1270,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Infrastructure isolation is the single biggest driver of inbox placement at scale. coldBirds' 1:1:1:3 model ensures one reputation problem never spreads to your full mailbox pool.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "lena", "emma"],
     tableOfContents: [
       { id: "delivery-vs-inbox", label: "Delivery Rate vs. Inbox Placement Rate", level: 2 },
@@ -1305,7 +1305,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Every component in this stack can be automated. coldBirds handles domain provisioning, mailbox setup, DNS configuration, warmup, and monitoring as one integrated system.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sofia", "priya", "marcus", "carlos"],
     tableOfContents: [
       { id: "component-1-domains", label: "Component 1: Sending Domains", level: 2 },
@@ -1343,7 +1343,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "CRM integration starts with reliable infrastructure data. coldBirds' sequencer integrations (Instantly, Smartlead, PlusVibe, Email Bison) pass campaign data to your CRM automatically.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["priya", "sarah", "jessica", "mike"],
     tableOfContents: [
       { id: "integration-architecture", label: "3-Level Integration Architecture", level: 2 },
@@ -1380,7 +1380,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Compliance infrastructure (suppression lists, opt-out automation, audit trails) is as important as deliverability infrastructure. coldBirds includes both.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["emma", "lena", "marcus", "mike"],
     tableOfContents: [
       { id: "can-spam-requirements", label: "CAN-SPAM: 7 Requirements That Apply to Cold Email", level: 2 },
@@ -1416,7 +1416,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "SMTP configuration is the foundation of your sending setup. coldBirds handles Google Workspace and Microsoft 365 SMTP configuration automatically — no manual setup required.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["sofia", "mike", "raj", "priya"],
     tableOfContents: [
       { id: "smtp-cold-email-context", label: "SMTP in Cold Email Context", level: 2 },
@@ -1452,7 +1452,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "Manual infrastructure monitoring can't keep pace with 500+ mailboxes. coldBirds scans every mailbox every 6 hours and auto-suspends degraded accounts before they impact your delivery.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "priya", "emma", "marcus", "carlos"],
     tableOfContents: [
       { id: "two-monitoring-layers", label: "Two Distinct Monitoring Layers", level: 2 },
@@ -1494,7 +1494,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "coldBirds analytics flag Apple-proxied opens and report per sequence and per mailbox, so you can see replies and engagement side by side.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
     tableOfContents: [
       { id: "what-is-mpp", label: "What Is Apple Mail Privacy Protection?", level: 2 },
@@ -1534,7 +1534,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "coldBirds sequences include business-day-aware delays and timezone-correct sending, so a 3-day wait means 3 working days and each prospect gets your email at their local hour.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
     tableOfContents: [
       { id: "calendar-days-vs-business-days", label: "Calendar Days vs Business Days", level: 2 },
@@ -1574,7 +1574,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "coldBirds' Unibox scans connected mailboxes every 15 minutes, matches replies by thread and pauses the sequence the moment a prospect replies.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
     tableOfContents: [
       { id: "what-is-a-unified-inbox", label: "What Is a Unified Inbox?", level: 2 },
@@ -1613,7 +1613,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     conversionHook:
       "coldBirds tracks inbox rate, spam rate and replies per mailbox, lets you set your own inbox-rate threshold, and can auto-suspend degraded mailboxes once you switch that on.",
     ctaText: "Start Free with 20 Isolated Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
     tableOfContents: [
       { id: "why-rules-beat-judgment", label: "Why You Need a Rule Before the Problem", level: 2 },

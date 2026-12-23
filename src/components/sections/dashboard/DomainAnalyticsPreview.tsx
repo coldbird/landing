@@ -10,7 +10,7 @@ export function DomainAnalyticsPreview(): React.JSX.Element {
           <span className="h-3 w-3 rounded-full bg-green-400" />
         </div>
         <div className="mx-4 flex-1 rounded-full bg-surface px-4 py-1.5 text-xs text-text-muted">
-          app.coldbirds.com/analytics
+          sequencer.coldbirds.com/analytics
         </div>
       </div>
 

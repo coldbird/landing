@@ -83,7 +83,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "Google Workspace limits you to 2,000 emails/day per user. With coldBirds' 1:1:1:3 isolation and automatic send scheduling, you stay safely within limits while maximizing delivery.",
     ctaText: "Let coldBirds Manage Your Sending Limits →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["mailbox-calculator", "warmup-schedule-planner", "dns-record-generator"],
   },
   {
@@ -108,7 +108,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "Great subject line — but even perfect subject lines go to spam if your email infrastructure has reputation issues. coldBirds monitors your deliverability every 6 hours and auto-suspends degraded mailboxes before your domain tanks.",
     ctaText: "Protect Your Sending Reputation →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["compliance-checker", "domain-health-checker", "email-sending-limits"],
   },
   {
@@ -133,7 +133,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "Tired of setting up DNS for every new domain? coldBirds provisions mailboxes with DNS auto-configured — SPF, DKIM, DMARC, and MX records handled automatically via Cloudflare. Zero DNS. Zero anxiety.",
     ctaText: "Zero DNS. Zero Anxiety. Start Free →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["domain-health-checker", "email-sending-limits", "blacklist-checker"],
   },
   {
@@ -158,7 +158,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "On coldBirds' Growth plan — DNS auto-configured, warmup included, and health monitoring every 6 hours.",
     ctaText: "Claim 20 Free Mailboxes to Start →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [
       "cold-email-roi-calculator",
       "warmup-schedule-planner",
@@ -187,7 +187,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "With coldBirds' 95%+ inbox placement, your ROI goes even higher. Calculate your savings with coldBirds pricing.",
     ctaText: "Calculate Your ROI with coldBirds →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [
       "icp-finder",
       "mailbox-calculator",
@@ -216,7 +216,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds auto-configures SPF/DKIM/DMARC and monitors health every 6 hours — so you never score low again.",
     ctaText: "Start with 20 Free Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["blacklist-checker", "dns-record-generator", "sender-reputation-checker"],
   },
   {
@@ -291,7 +291,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds' 3-tier warmup cascade warms mailboxes automatically with proven settings. No schedule needed. No manual tracking.",
     ctaText: "Start Warmup on Autopilot →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["mailbox-calculator", "email-sending-limits", "domain-health-checker"],
   },
   {
@@ -316,7 +316,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds includes DNS automation, health monitoring, and warmup — competitors charge extra for each. See the real cost difference.",
     ctaText: "Switch and Save →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [
       "cold-email-roi-calculator",
       "mailbox-calculator",
@@ -345,7 +345,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "At $2.75/mailbox with coldBirds, your per-client margin jumps significantly. The included VA saves you 15+ hrs/week of ops work.",
     ctaText: "See How Agencies Pocket More →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [
       "cold-email-roi-calculator",
       "infrastructure-cost-calculator",
@@ -374,7 +374,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "Even compliant emails fail if they land in spam. coldBirds' infrastructure keeps your emails in the inbox — so your compliance work actually reaches prospects.",
     ctaText: "Get Started with coldBirds →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["vendor-security-comparison", "subject-line-analyzer", "domain-health-checker"],
   },
   {
@@ -452,7 +452,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds monitors inbox placement across providers every 6 hours for every mailbox — and auto-suspends mailboxes that start hitting spam.",
     ctaText: "Get 20 Free Mailboxes with 6-Hour Monitoring →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["domain-health-checker", "email-header-analyzer", "blacklist-checker"],
   },
   {
@@ -477,7 +477,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "Even a perfectly written email fails if it lands in spam. coldBirds' infrastructure ensures your emails reach the primary inbox — so your copy actually gets read.",
     ctaText: "Get 20 Free Mailboxes →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["subject-line-analyzer", "compliance-checker", "inbox-placement-test"],
   },
   {
@@ -502,7 +502,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds auto-configures DMARC for every domain and monitors alignment continuously — so you never have to manually parse reports again.",
     ctaText: "Auto-Configure DMARC with coldBirds →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["domain-health-checker", "dns-record-generator", "email-header-analyzer"],
   },
   {
@@ -527,7 +527,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "coldBirds runs this exact check every 6 hours on every mailbox — and auto-suspends mailboxes that drop below safe thresholds before they damage your sender reputation.",
     ctaText: "Get 6-Hour Auto-Monitoring →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["domain-health-checker", "blacklist-checker", "sender-reputation-checker"],
   },
   {
@@ -552,7 +552,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "Now you know the numbers. coldBirds provisions the exact infrastructure — mailboxes, domains, IPs, DNS, warmup — so you can focus on closing deals.",
     ctaText: "Provision Your Infrastructure →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["icp-finder", "mailbox-calculator", "cold-email-roi-calculator"],
   },
   {
@@ -603,7 +603,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     conversionHook:
       "Now you know exactly who to target. coldBirds gives you the cold email infrastructure — isolated mailboxes, automatic warmup, and 95%+ inbox placement — to actually reach every decision-maker in your ICP at scale.",
     ctaText: "Reach Your ICP with coldBirds →",
-    ctaHref: "https://app.coldbirds.com/auth/signup?trial=20",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [
       "lead-volume-capacity-planner",
       "cold-email-roi-calculator",
