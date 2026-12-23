@@ -1,0 +1,103 @@
+# Cold Email Send Timing: Business-Day Delays and Recipient Timezones
+
+You set step 2 of your sequence to "wait 3 days". Step 1 went out on a Wednesday. Step 2 lands on a Saturday morning, in a prospect's inbox, at 3 a.m. their time. That is not a deliverability problem. It is a timing problem, and it is fixable with two settings: how you count delay days, and which clock you send by.
+
+This guide covers how to set follow-up delays, how to handle prospects in different timezones, and a simple way to test timing without fooling yourself.
+
+---
+
+<h2 id="calendar-days-vs-business-days">Calendar Days vs Business Days</h2>
+
+Most sequencers count delays in **calendar days** by default. A 3-day wait after a Thursday send means Sunday. A **business-day** delay skips weekends (and, if your tool supports it, public holidays), so a 3-day wait after Thursday means the following Tuesday.
+
+<ComparisonTable
+  headers={["Step 1 sent", "Wait", "Calendar-day result", "Business-day result"]}
+  rows={[
+    ["Wednesday", "3 days", "Saturday", "Monday"],
+    ["Thursday", "3 days", "Sunday", "Tuesday"],
+    ["Friday", "1 day", "Saturday", "Monday"],
+    ["Monday", "2 days", "Wednesday", "Wednesday"],
+  ]}
+/>
+
+Why it matters for cold email: B2B recipients mostly read work email on working days, and a follow-up that arrives on a weekend is likely to sit under Monday's pile. Counting business days also keeps your spacing between touches consistent from the recipient's side.
+
+<Callout type="info">
+Business-day counting does not change whether an email is accepted by the inbox provider. It changes when a person is likely to see it.
+</Callout>
+
+---
+
+<h2 id="recipient-timezone">Send by the Recipient's Timezone</h2>
+
+If you set a sending window of 9:00 to 11:00 in your own timezone, a prospect eight hours behind you receives the email at 1:00 a.m. Two ways to avoid that:
+
+1. **Send in the recipient's local time.** Your tool needs a timezone for each contact. Sources, in rough order of reliability: a timezone or location field in your lead data, the city or country of the company, then the country of the email domain. Guess only when you have to.
+2. **Split your list by region.** If your tool cannot send per contact timezone, create one campaign per region, each with its own sending window and timezone.
+
+Check your data first. A contact list with a missing location will fall back to a default, and you may not notice.
+
+---
+
+<h2 id="windows-and-volume">Sending Windows and Daily Volume</h2>
+
+A tight sending window and a per-mailbox daily limit pull in opposite directions. If you must send 40 emails per mailbox in a 2-hour window, the emails go out in a burst. If you widen the window, they spread out and look more like normal human sending.
+
+- Use a window wide enough that your volume is spread out, such as a full morning or a full working day in the recipient's timezone, rather than a single hour.
+- Keep sends within your per-mailbox limits. See [Email Warmup for Cold Email](/blog/email-warmup-cold-email-guide) for how to ramp volume on new mailboxes.
+- Do not change both the window and the volume at once. You will not know which one caused a change in results.
+
+---
+
+<h2 id="follow-up-spacing">How Long to Wait Between Steps</h2>
+
+There is no proven universal gap. Treat these as starting points to test, not facts:
+
+- **Step 1 to step 2:** two to four business days.
+- **Later steps:** widen the gaps (for example four to seven business days).
+- **After a reply or an out-of-office:** pause the sequence. An automatic follow-up after a real reply is one of the quickest ways to annoy a prospect.
+
+<ProTip>
+If a prospect has replied, stop the sequence for that contact. Reply-based pausing matters more than any timing choice.
+</ProTip>
+
+---
+
+<h2 id="testing-timing">How to Test Timing Without Fooling Yourself</h2>
+
+Small lists produce noisy results. A difference of two or three replies between two send times is usually chance.
+
+1. **Change one thing at a time**: send day, send hour or delay length, not all three.
+2. **Split a single list randomly** into two groups of equal size and send them on the same days with different settings.
+3. **Judge by replies, not opens.** Opens are distorted by Apple's preloading; see [Apple Mail Privacy Protection and Cold Email](/blog/apple-mail-privacy-protection-cold-email).
+4. **Wait for enough volume** before you decide. If each group has only a few dozen contacts, you can learn very little. Treat the result as a hint and rerun it.
+5. **Write down what you changed and when**, so a later dip can be traced to a cause.
+
+---
+
+<h2 id="checklist">Timing Checklist</h2>
+
+- Delays counted in business days, not calendar days
+- Sending window in each recipient's local time, or one campaign per region
+- Window wide enough to spread sends out
+- Every contact has a timezone or a region; defaults are known
+- Sequence pauses on reply
+- One timing variable tested at a time, judged on replies
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- A "3-day wait" counted in calendar days can land on a weekend. Business-day delays avoid that.
+- Send by the recipient's timezone, or split campaigns by region when your tool cannot.
+- Spread sends across a wide window within safe per-mailbox limits.
+- Pause the sequence when a contact replies.
+- Test one change at a time, judge by replies, and treat small differences as noise.
+
+For the wider monitoring picture, see [Monitor and Optimize Cold Email Infrastructure](/blog/monitor-optimize-cold-email-infrastructure) and [Cold Email Infrastructure Analytics & Tracking](/blog/cold-email-infrastructure-analytics-tracking).
+
+<ConversionCta
+  hook="coldBirds sequences include business-day-aware delays and timezone-correct sending, so a 3-day wait means 3 working days and each prospect gets your email at their local hour."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://app.coldbirds.com/auth/signup?trial=20"
+/>
