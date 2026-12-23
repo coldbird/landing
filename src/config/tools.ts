@@ -385,9 +385,9 @@ export const TOOLS: readonly ToolDefinition[] = [
     seoDescription:
       "Check your domain or IP reputation: see a demo score preview and open Google Postmaster, Microsoft SNDS, Talos, SenderScore and Barracuda for live data.",
     description:
-      "Enter a domain or IP to check reputation across Google Postmaster, Microsoft SNDS, Talos Intelligence, SenderScore, and Barracuda. See reputation score, spam rate, and authentication rate.",
+      "Enter a domain or IP to see a demo reputation score preview, then open Google Postmaster, Microsoft SNDS, Talos Intelligence, SenderScore, and Barracuda for your real, live data.",
     shortDescription:
-      "Check your domain and IP reputation across Google Postmaster, Microsoft SNDS, SenderScore, and more.",
+      "Demo score preview, plus links to check your real domain and IP reputation on Google Postmaster, Microsoft SNDS, SenderScore, and more.",
     icon: Mail,
     category: "deliverability",
     priority: 13,
