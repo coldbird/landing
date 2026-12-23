@@ -1,6 +1,7 @@
 "use server";
 
 import { ATTRIBUTION_KEYS, sanitizeAttribution, type Attribution } from "@/lib/attribution";
+import { notifyLead } from "@/lib/slackLeadAlert";
 
 interface FormData {
   fullName: string;
@@ -190,6 +191,7 @@ export async function savePartialLeadToHubSpot(
     Object.assign(properties, sanitizeAttribution(attribution));
 
     let contactId = existingContactId;
+    let createdNew = false;
 
     // Try to find existing contact if we don't have an id yet
     if (!contactId) {
@@ -225,6 +227,7 @@ export async function savePartialLeadToHubSpot(
       if (res.ok) {
         const created = await res.json();
         contactId = created.id;
+        createdNew = true;
       } else {
         const err = await res.json();
         // If conflict (already exists), try to resolve by email or phone
@@ -243,6 +246,16 @@ export async function savePartialLeadToHubSpot(
           return { success: false, error: parseHubSpotError(err, "Failed to create contact") };
         }
       }
+    }
+
+    // Alert once, when the contact is first created (even with partial data).
+    if (createdNew) {
+      await notifyLead({
+        stage: "new",
+        contactId,
+        details: data,
+        attribution: sanitizeAttribution(attribution),
+      });
     }
 
     return { success: true, contactId };
@@ -536,6 +549,13 @@ export async function submitLeadToHubSpot(
         associations: taskAssociations,
       });
     }
+
+    await notifyLead({
+      stage: "submitted",
+      contactId,
+      details: { ...data, preferredDate },
+      attribution: sanitizeAttribution(attribution),
+    });
 
     return { success: true, contactId, companyId };
   } catch (error) {

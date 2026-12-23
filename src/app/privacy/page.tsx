@@ -317,6 +317,15 @@ export default function PrivacyPage(): React.JSX.Element {
             <td>Lead form submissions, demo bookings, sales communications</td>
           </tr>
           <tr>
+            <td>Slack</td>
+            <td>Internal alerts to our sales team</td>
+            <td>
+              Lead form details (name, contact details, answers to the form
+              questions, traffic source) when you start or complete the demo
+              form
+            </td>
+          </tr>
+          <tr>
             <td>PostHog</td>
             <td>Product analytics</td>
             <td>Anonymised usage events, device type, session data</td>
@@ -477,7 +486,7 @@ export default function PrivacyPage(): React.JSX.Element {
       <h2>10. Cross-Border Data Transfers</h2>
       <p>
         Primary customer data is stored within India. Certain sub-processors
-        (PostHog, Sentry, Google Analytics, Meta, LinkedIn, HubSpot, Stripe)
+        (PostHog, Sentry, Google Analytics, Meta, LinkedIn, HubSpot, Slack, Stripe)
         may process limited operational data on servers located outside India,
         including in the European Economic Area, the United Kingdom, and the
         United States. Such transfers are made subject to appropriate
