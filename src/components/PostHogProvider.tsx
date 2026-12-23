@@ -2,7 +2,7 @@
 
 import { NEXT_PUBLIC_POSTHOG_HOST, NEXT_PUBLIC_POSTHOG_KEY } from "@/config/constant";
 import posthog from "posthog-js";
-import { PostHogProvider as PHProvider, usePostHog } from "posthog-js/react";
+import { PostHogProvider as PHProvider } from "posthog-js/react";
 import { useEffect, type ReactNode } from "react";
 
 /** Initialise PostHog once on the client. */
@@ -13,27 +13,13 @@ function usePostHogInit(): void {
     posthog.init(NEXT_PUBLIC_POSTHOG_KEY, {
       api_host: NEXT_PUBLIC_POSTHOG_HOST,
       person_profiles: "identified_only",
-      capture_pageview: false, // we fire manually for SPA route changes
+      // PostHog captures the first load and every client-side route change itself.
+      // A manual child-component capture ran before this init and was dropped.
+      capture_pageview: "history_change",
       capture_pageleave: true,
       autocapture: true,
     });
   }, []);
-}
-
-/** Track SPA page views on route change. */
-function PostHogPageView(): null {
-  const ph = usePostHog();
-
-  useEffect(() => {
-    if (!ph) return;
-
-    const url = window.location.href;
-    ph.capture("$pageview", {
-      $current_url: url,
-    });
-  }, [ph]);
-
-  return null;
 }
 
 interface PostHogProviderProps {
@@ -48,10 +34,5 @@ export function PostHogProvider({ children }: PostHogProviderProps): React.JSX.E
     return <>{children}</>;
   }
 
-  return (
-    <PHProvider client={posthog}>
-      <PostHogPageView />
-      {children}
-    </PHProvider>
-  );
+  return <PHProvider client={posthog}>{children}</PHProvider>;
 }
