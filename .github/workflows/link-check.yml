@@ -1,0 +1,30 @@
+name: Link check
+
+# Crawls the live site and fails when a link does not end at HTTP 200.
+# Modeled on the DuckDB site's linkchecker workflow, but uses scripts/link-audit.py
+# (standard library only) so the job needs no extra install and no secrets.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 0 * * *" # every day, 06:00 IST
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    name: Link check (live site)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check every link on www.coldbirds.com
+        run: python3 scripts/link-audit.py https://www.coldbirds.com
