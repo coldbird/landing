@@ -5,8 +5,8 @@ export function generateToolMetadata(tool: ToolDefinition): Metadata {
   const url = `https://www.coldbirds.com/tools/${tool.slug}`;
   const ogImageUrl = `https://www.coldbirds.com/tools/og?slug=${tool.slug}`;
   return {
-    title: `${tool.name} — Tool`,
-    description: tool.description,
+    title: tool.seoTitle ?? `${tool.name} — Tool`,
+    description: tool.seoDescription ?? tool.description,
     alternates: { canonical: `/tools/${tool.slug}` },
     openGraph: {
       title: `${tool.shortName} | Cold Email Tool | coldBirds`,
