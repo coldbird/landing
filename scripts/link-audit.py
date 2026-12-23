@@ -14,14 +14,16 @@ import concurrent.futures as cf
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://www.coldbirds.com").rstrip("/")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; coldbirds-link-audit)"}
-OWN_HOSTS = {"coldbirds.com", "www.coldbirds.com", "sequencer.coldbirds.com", "cal.com"}
+OWN_HOSTS = {"coldbirds.com", "www.coldbirds.com", "sequencer.coldbirds.com"}
 BOT_BLOCK = {401, 403, 405, 429, 999}
+SAFE_URL = re.compile(r"https?://[\x21-\x7e]+")  # printable ASCII only: no spaces, newlines or control characters
 SKIP_SUFFIXES = (".css", ".js", ".ico", ".png", ".webp", ".svg", ".jpg", ".jpeg", ".woff2", ".xml")
 
 
@@ -41,22 +43,35 @@ def page_links(page):
     status, html = fetch(page)
     links = []
     if status == 200:
-        for href in re.findall(r'href=["\']([^"\'#]+)', html):
+        for href in re.findall(r'href=["\']([^"\'#\s]+)["\']', html):
             href = href.replace("&amp;", "&").strip()
             if href.startswith("//"):
                 href = "https:" + href
             elif href.startswith("/"):
                 href = BASE + href
-            if href.startswith("http") and "/_next/" not in href and not href.split("?")[0].endswith(SKIP_SUFFIXES):
+            if SAFE_URL.fullmatch(href) and "/_next/" not in href and not href.split("?")[0].endswith(SKIP_SUFFIXES):
                 links.append(href)
     return page, status, links
 
 
-def check(url):
+def check_once(url):
     status, _ = fetch(url, "HEAD")
     if status == 0 or status in BOT_BLOCK or status in (400, 404):
         status, _ = fetch(url, "GET")
+    return status
+
+
+def check(url):
+    status = check_once(url)
+    if status == 0 or status >= 500:  # DNS blip, timeout or server hiccup: try once more
+        time.sleep(3)
+        status = check_once(url)
     return url, status
+
+
+def show(url):
+    """Safe to print in a log or a markdown summary: inline code, no backticks, no angle brackets."""
+    return "`" + re.sub(r"[`<>|]", "", url) + "`"
 
 
 def main():
@@ -87,11 +102,11 @@ def main():
         f"Dead: {len(dead) + len(bad_pages)}. Blocked for bots (warning): {len(blocked)}.",
     ]
     for status, page in bad_pages:
-        lines.append(f"- PAGE {status or 'no response'}: {page}")
+        lines.append(f"- PAGE {status or 'no response'}: {show(page)}")
     for status, url, on in dead:
-        lines.append(f"- DEAD {status or 'no response'}: {url} (on {len(on)} pages, e.g. {on[0]})")
+        lines.append(f"- DEAD {status or 'no response'}: {show(url)} (on {len(on)} pages, e.g. {show(on[0])})")
     for status, url, on in blocked:
-        lines.append(f"- warning {status}: {url} (outside site blocks bots; open it by hand)")
+        lines.append(f"- warning {status}: {show(url)} (outside site blocks bots; open it by hand)")
     report = "\n".join(lines)
     print(report)
 
