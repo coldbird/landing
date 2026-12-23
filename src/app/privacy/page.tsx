@@ -183,6 +183,16 @@ export default function PrivacyPage(): React.JSX.Element {
             <td>Product improvement, analytics, personalisation</td>
           </tr>
           <tr>
+            <td>First-visit source</td>
+            <td>
+              UTM campaign tags, the website you came from (domain and path,
+              without query strings) and the first page you landed on. Kept in
+              your browser&apos;s local storage and added to your contact record
+              if you submit our demo form
+            </td>
+            <td>Understanding which channels bring enquiries</td>
+          </tr>
+          <tr>
             <td>Crash &amp; performance</td>
             <td>Error logs, stack traces, app performance metrics</td>
             <td>Debugging and reliability improvements</td>

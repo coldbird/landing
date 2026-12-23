@@ -14,8 +14,15 @@ describe("savePartialLeadToHubSpot attribution", () => {
     global.fetch = originalFetch;
   });
 
-  const json = (status: number, body: unknown) =>
-    ({ ok: status < 400, status, json: async () => body }) as Response;
+  const json = (status: number, body: unknown) => {
+    const res = {
+      ok: status < 400,
+      status,
+      json: async () => body,
+      text: async () => JSON.stringify(body),
+    } as unknown as Response;
+    return { ...res, clone: () => res } as Response;
+  };
 
   it("sends only sanitised allowlisted attribution on create", async () => {
     fetchMock.mockResolvedValueOnce(json(201, { id: "1" }));
@@ -34,7 +41,9 @@ describe("savePartialLeadToHubSpot attribution", () => {
 
   it("retries without attribution if HubSpot rejects with 400", async () => {
     fetchMock
-      .mockResolvedValueOnce(json(400, { category: "VALIDATION_ERROR" }))
+      .mockResolvedValueOnce(
+        json(400, { category: "VALIDATION_ERROR", message: 'Property "utm_source" does not exist' }),
+      )
       .mockResolvedValueOnce(json(201, { id: "2" }));
     const { savePartialLeadToHubSpot } = await import("./hubspot");
     const res = await savePartialLeadToHubSpot({}, undefined, { utm_source: "google" });
@@ -42,5 +51,25 @@ describe("savePartialLeadToHubSpot attribution", () => {
     const retried = JSON.parse(fetchMock.mock.calls[1][1].body).properties;
     expect(retried.utm_source).toBeUndefined();
     expect(retried.lifecyclestage).toBe("lead");
+  });
+
+  it("does not retry on a 400 that does not name an attribution property", async () => {
+    fetchMock.mockResolvedValueOnce(
+      json(400, { category: "VALIDATION_ERROR", message: "Email address is invalid" }),
+    );
+    const { savePartialLeadToHubSpot } = await import("./hubspot");
+    const res = await savePartialLeadToHubSpot({}, undefined, { utm_source: "google" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(res.success).toBe(false);
+  });
+
+  it("returns the failure when the retry also fails (no loop)", async () => {
+    fetchMock
+      .mockResolvedValueOnce(json(400, { message: 'Property "utm_source" does not exist' }))
+      .mockResolvedValueOnce(json(400, { message: "still bad" }));
+    const { savePartialLeadToHubSpot } = await import("./hubspot");
+    const res = await savePartialLeadToHubSpot({}, undefined, { utm_source: "google" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(res.success).toBe(false);
   });
 });

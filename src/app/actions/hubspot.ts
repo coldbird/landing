@@ -58,13 +58,23 @@ async function hubspotFetch(
     });
 
   const res = await send(body);
-  // If HubSpot rejects the request (e.g. an attribution property is missing),
-  // retry once without attribution so the lead is never lost.
-  if (res.status === 400 && hasAttributionProps(body)) {
+  // Retry once without attribution only when HubSpot's 400 names an attribution
+  // property (e.g. it is missing), so the lead is never lost. Any other 400
+  // (bad email, etc.) is returned unchanged.
+  if (res.status === 400 && hasAttributionProps(body) && (await namesAttributionKey(res))) {
     console.error("HubSpot rejected attribution properties; retrying without them");
     return send(withoutAttribution(body));
   }
   return res;
+}
+
+async function namesAttributionKey(res: Response): Promise<boolean> {
+  try {
+    const text = await res.clone().text();
+    return ATTRIBUTION_KEYS.some((key) => text.includes(key));
+  } catch {
+    return false;
+  }
 }
 
 function hasAttributionProps(body: unknown): body is { properties: Record<string, string> } {
