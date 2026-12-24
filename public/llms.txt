@@ -1,50 +1,42 @@
-# coldBirds — Cold Email Infrastructure Provider
+# coldBirds — AI-native Cold Email Sequencer
 # https://www.coldbirds.com
-# Last updated: 2026-02-23
+# Last updated: 2026-12-25
 
 ## What is coldBirds?
 
-coldBirds is a cold email infrastructure provider. We provision isolated mailboxes from Azure, Google Workspace, and Microsoft Outlook — with dedicated IPs, auto-configured DNS, health monitoring, and a free dedicated virtual assistant per account.
+coldBirds is an AI-native cold email sequencer for agencies and operators. Bird, the built-in AI assistant, researches a website and drafts a full multi-step sequence. coldBirds then sends it safely and brings every reply into one inbox.
 
-coldBirds is NOT a sequencer, lead finder, or email marketing tool. We provide the underlying infrastructure that powers cold email at scale.
+You can connect mailboxes you already own (Google, Microsoft 365, Zoho, Proton, iCloud, Yahoo, Azure or any SMTP) or buy mailboxes from any provider inside coldBirds. For mailboxes bought through coldBirds, SPF, DKIM and DMARC are configured automatically. Mailboxes you bring keep their existing DNS setup.
+
+coldBirds also offers free tools for cold email professionals (see Tools below).
 
 ## How coldBirds Works
 
-1. Customer specifies how many mailboxes they need
-2. coldBirds provisions mailboxes from Azure, Google Workspace, and Outlook
-3. Each setup uses 1:1:1:3 isolation — 1 workspace, 1 domain, 1 dedicated IP per 3 mailboxes
-4. DNS is auto-configured (SPF, DKIM, DMARC, domain redirections)
-5. Bulk warmup is applied across all mailboxes
-6. 6-hour health monitoring detects deliverability issues
-7. Auto-suspend removes degraded mailboxes before they damage your sender reputation
-8. A dedicated VA (virtual assistant) is assigned to every account — included free
+1. Connect mailboxes you own, or buy them from any provider inside coldBirds.
+2. Import contacts by CSV or API. Invalid, duplicate, role-based and catch-all addresses are filtered on the way in.
+3. Build a multi-step sequence yourself, or let Bird research a website and draft it.
+4. coldBirds paces every send (per-mailbox daily and hourly caps, sending windows) and never double-sends.
+5. Replies are detected every 15 minutes, matched by thread, shown in one inbox (Unibox), and the sequence pauses when a prospect replies.
 
 ## Key Features
 
-- **1:1:1:3 Isolation Model**: 1 workspace, 1 domain, 1 dedicated IP per 3 mailboxes. If something goes wrong, only 3 mailboxes are affected — not your entire setup.
-- **Dedicated VA (Free)**: A real, qualified person who manages your dashboard, handles support, onboarding, and troubleshooting. Included at no extra cost.
-- **Auto-Healing Deliverability**: 6-hour health monitoring cycle with automatic suspension of degraded mailboxes.
-- **Auto DNS Configuration**: SPF, DKIM, DMARC, and domain redirections configured automatically via Cloudflare.
-- **Bulk Warmup**: 3-tier cascade warmup with 11 configurable parameters per mailbox.
-- **Unified Reply Management**: See every mailbox reply from one screen.
-- **Domain Analytics**: Heatmaps, warmup performance, lagging areas, 90-day historical data.
-- **Meeting Booking Calendar**: ICS invites built in — no extra tool needed.
-- **4+ Sequencer Integrations**: Instantly, Smartlead, PlusVibe, Email Bison, Woodpecker, Lemlist, Reply.io, Mailshake, QuickMail, Saleshandy.
+- **Sequences**: Multi-step sequences with per-step copy, A/B variants and business-day-aware delays (a 3-day wait means 3 working days). Timezone-correct sending.
+- **Bird, the AI assistant**: Researches a website, drafts the whole sequence, rewrites copy and helps triage replies.
+- **Safe sending**: Per-mailbox caps and sending windows, contact distribution across mailboxes, resilient send jobs that never email a prospect twice.
+- **Deliverability**: Warmup with real inbox-vs-spam placement analytics per mailbox, and mailbox SMTP, IMAP and DNS health checks.
+- **Unibox**: One inbox for every reply, with 15-minute reply detection, thread-based matching and auto-pause on reply.
+- **List hygiene**: Pre-import validation, global dedupe across sequences, permanent suppression of unsubscribes and bounces.
+- **Analytics**: Apple Mail Privacy Protection-aware open rates, per-sequence and per-mailbox reports, custom tracking domains.
+- **Agent-ready**: Public REST API, webhooks, public OpenAPI docs and an MCP server (40 tools) so your own AI agents can run coldBirds.
 
 ## Who Is coldBirds For?
 
-- **Cold email agencies** managing 50–1,000+ mailboxes across multiple clients
-- **In-house SDR teams** at B2B companies running outbound campaigns
-- **Solo operators** scaling cold email from 5–50 mailboxes
+- Cold email agencies and operators who run outbound campaigns
+- Anyone moving from another sequencer: import sequences, contacts and suppression lists by CSV or API, and run coldBirds in parallel until you cut over
 
 ## Pricing
 
-All plans are $3.50/mailbox/month. Plans differ by included features:
-- **Starter**: 20–100 mailboxes, 1 sequencer integration, email support
-- **Growth**: 100–500 mailboxes, 4 sequencer integrations, dedicated VA, priority support
-- **Enterprise**: 500+ mailboxes, custom onboarding, SLA, invoicing, API access
-
-Free trial available: 20 mailboxes for 14 days, no credit card required.
+One plan: $20 per month, every feature included. There are no per-inbox fees and no feature gates. A 15-day free trial needs no credit card. Cancel anytime; your mailboxes, domains and data stay yours. Founding price-lock: start now and keep $20/month for life. Fair use applies: per-mailbox sending caps are tuned for deliverability.
 
 ## Contact
 
