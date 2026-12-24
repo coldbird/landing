@@ -125,6 +125,7 @@ coldBirds provides 21 tools for cold email professionals:
 - **Unified Inbox for Cold Email: How to Manage Replies Across Many Mailboxes** (https://www.coldbirds.com/blog/unified-inbox-cold-email-reply-management): A unified inbox puts replies from every mailbox in one view. Learn what to look for, how to stop follow-ups after a reply and a workflow that keeps leads from going cold.
 - **When to Pause a Cold Email Mailbox: Health Signals and Thresholds** (https://www.coldbirds.com/blog/when-to-pause-cold-email-mailbox-health-thresholds): Write the pause rule before the problem. Learn which signals to watch per mailbox, how to set an inbox-rate threshold, and how to tell a mailbox problem from a domain problem.
 - **Instantly vs Smartlead vs coldBirds: Pricing and Features Compared (2026)** (https://www.coldbirds.com/blog/instantly-vs-smartlead-vs-coldbirds): A side-by-side look at Instantly, Smartlead and coldBirds: listed prices, monthly email volume, what each plan includes and who each one fits. Sources are the public pricing pages, checked 24 December 2026.
+- **Automatic DNS Setup for Cold Email Domains: What Gets Created and What to Check** (https://www.coldbirds.com/blog/automatic-dns-setup-cold-email-domains): The steps in an automated DNS setup for a cold email domain, what MX, SPF, DKIM and DMARC records it creates, what it cannot do for you, and how to verify the result yourself.
 
 All tools are available with no sign-up required. Browse all 21 tools at https://www.coldbirds.com/tools
 
