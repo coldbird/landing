@@ -23,4 +23,17 @@ describe("generateToolMetadata", () => {
     expect(description.toLowerCase()).toContain("check");
     expect(description.toLowerCase()).toContain("domain");
   });
+
+  it("dns-record-generator title and description fit search-result limits and name the records people search for", () => {
+    const tool = TOOLS.find((t) => t.slug === "dns-record-generator")!;
+    const meta = generateToolMetadata(tool);
+    const title = String(meta.title);
+    const description = String(meta.description);
+    expect((title + BRAND_SUFFIX).length).toBeLessThanOrEqual(60);
+    expect(title).toMatch(/DMARC/);
+    expect(title).toMatch(/DKIM/);
+    expect(description.length).toBeGreaterThanOrEqual(120);
+    expect(description.length).toBeLessThanOrEqual(160);
+    expect(description).toMatch(/DMARC/);
+  });
 });
