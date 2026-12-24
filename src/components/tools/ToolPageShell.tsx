@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import { getRelatedTools, type ToolDefinition } from "@/config/tools";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -52,9 +53,19 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps): React.JSX
             <p className="mb-6 text-lg leading-relaxed text-white/90">
               {tool.conversionHook}
             </p>
-            <Button href={tool.ctaHref} variant="secondary" size="lg" external>
-              {tool.ctaText}
-            </Button>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button href={tool.ctaHref} variant="secondary" size="lg" external>
+                {tool.ctaText}
+              </Button>
+              <SalesButton
+                variant="outline"
+                size="lg"
+                className="border-white !text-white"
+                source="tool-page-cta"
+              >
+                Book a 1-1 strategy call
+              </SalesButton>
+            </div>
           </div>
         </Container>
       </section>
