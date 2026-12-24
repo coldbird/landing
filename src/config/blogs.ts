@@ -1665,6 +1665,45 @@ export const BLOGS: readonly BlogDefinition[] = [
       { id: "key-takeaways", label: "Key Takeaways", level: 2 },
     ],
   },
+  {
+    slug: "automatic-dns-setup-cold-email-domains",
+    title: "Automatic DNS Setup for Cold Email Domains: What Gets Created and What to Check",
+    excerpt:
+      "What an automated DNS setup should create for a cold email domain (MX, SPF, DKIM, DMARC), the steps in order, what it cannot do for you, and a five-minute check you can run yourself.",
+    category: "deliverability",
+    author: "soni",
+    publishDate: "2026-12-24",
+    updatedDate: "2026-12-24",
+    readingTime: 5,
+    wordCount: 1000,
+    seoKeywords: [
+      "automatic dns setup cold email",
+      "cold email domain dns setup",
+      "spf dkim dmarc setup for many domains",
+      "cloudflare nameservers cold email domain",
+      "verify dkim record",
+    ],
+    featuredImage: "/blog/automatic-dns-setup-cold-email-domains.jpg",
+    relatedBlogs: [
+      "configure-spf-dkim-cold-email",
+      "email-warmup-cold-email-guide",
+      "when-to-pause-cold-email-mailbox-health-thresholds",
+    ],
+    conversionHook:
+      "coldBirds sets up DNS for your sending domains on Cloudflare: nameservers, SPF and DMARC, plus a redirect to your main site, and a free dedicated VA helps with onboarding and DNS setup.",
+    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
+    icpRelevance: ["mike", "raj", "sarah"],
+    tableOfContents: [
+      { id: "what-needs-dns", label: "What a Sending Domain Needs in DNS", level: 2 },
+      { id: "the-steps", label: "The Steps in an Automated Setup", level: 2 },
+      { id: "what-it-writes", label: "What the Records Look Like", level: 2 },
+      { id: "what-it-cannot-do", label: "What Automation Cannot Do for You", level: 2 },
+      { id: "verify", label: "How to Verify the Result Yourself", level: 2 },
+      { id: "many-domains", label: "Why This Matters More at Ten Domains", level: 2 },
+      { id: "key-takeaways", label: "Key Takeaways", level: 2 },
+    ],
+  },
 ];
 
 // ── Helpers ──

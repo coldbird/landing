@@ -1,0 +1,99 @@
+# Automatic DNS Setup for Cold Email Domains: What Gets Created and What to Check
+
+Every sending domain needs DNS records before the first email goes out. Done by hand, that means opening your registrar, finding the right zone, pasting long TXT values and waiting to see if they took. Do it for ten domains and one typo costs you a week of bad placement.
+
+Automatic DNS setup moves that work into a tool. This guide explains what an automated setup should create, what it cannot do for you, and how to check the result yourself in a few minutes. It also describes how coldBirds handles each step, so you can compare it with your own process.
+
+---
+
+<h2 id="what-needs-dns">What a Sending Domain Needs in DNS</h2>
+
+At minimum, a domain you send cold email from needs four kinds of DNS record:
+
+- **MX records** so the domain can receive replies and bounces.
+- **SPF** (a TXT record) listing which servers may send for the domain.
+- **DKIM** (a TXT record at a selector name) holding the public key that checks your signatures.
+- **DMARC** (a TXT record at `_dmarc`) telling receivers what to do when SPF and DKIM checks fail.
+
+If you want the details of each record, read [How to Configure SPF, DKIM & DMARC for Cold Email](/blog/configure-spf-dkim-cold-email). To build a record for a single domain, use the free [DNS Record Generator](/tools/dns-record-generator).
+
+---
+
+<h2 id="the-steps">The Steps in an Automated Setup</h2>
+
+The order matters, because the records can only be written once the domain's DNS is under the tool's control. In coldBirds the flow is:
+
+1. **Check the domain.** The domain must exist and must not already be registered in the account.
+2. **Get nameservers.** coldBirds uses Cloudflare for DNS and obtains the two nameservers assigned to the domain.
+3. **Point the domain at those nameservers.** This is the one step that happens at your registrar. If you have connected a supported registrar account, coldBirds can try to update the nameservers for you. Otherwise you paste the two values into your registrar yourself.
+4. **Wait for propagation.** The tool checks the live nameservers until they match. This depends on your registrar and on DNS caches, so it is not instant.
+5. **Write the records.** Once the nameservers are live, coldBirds adds an SPF record and a DMARC record, and sets up a redirect from the sending domain to your main website if you have given one.
+6. **Add DKIM.** For mailboxes that coldBirds provisions on its own mail servers, the DKIM keys are generated at provisioning and the matching records are pushed to the same zone on a best-effort basis. Best-effort means a failed push does not stop the rest of the setup, so confirm the record exists (see below).
+
+If your domain is already on Cloudflare, steps 2 to 4 are skipped, and the tool checks for existing DKIM and MX records instead.
+
+---
+
+<h2 id="what-it-writes">What the Records Look Like</h2>
+
+The two records coldBirds writes itself in step 5 follow a fixed pattern. The domain name is replaced with yours:
+
+<ComparisonTable
+  headers={["Record", "Name", "Value pattern"]}
+  rows={[
+    ["SPF", "yourdomain.com", "v=spf1 include:_spf.google.com ~all"],
+    ["DMARC", "_dmarc.yourdomain.com", "v=DMARC1; p=reject; pct=100; rua=mailto:dmarc@yourdomain.com; ruf=mailto:dmarc@yourdomain.com"],
+  ]}
+/>
+
+Two points worth knowing:
+
+- **The SPF record names Google's servers.** That fits a Google Workspace mailbox. If you add a different sending provider to the same domain, check that the SPF record includes it.
+- **The DMARC policy is `p=reject`.** That is the strict setting. The more cautious route in the [SPF, DKIM and DMARC guide](/blog/configure-spf-dkim-cold-email) starts at `p=none` and reads reports first. With a strict policy, a misconfigured sender is rejected rather than just reported, so verify before you launch a campaign.
+
+---
+
+<h2 id="what-it-cannot-do">What Automation Cannot Do for You</h2>
+
+- **Change a registrar you have not connected.** Nameservers live at the registrar. Without a connection, you make that one change by hand.
+- **Make DNS propagate faster.** Waiting is part of the process.
+- **Fix a domain with a bad history.** Records prove who you are. They do not erase a past blacklisting. Check with the [Blacklist Checker](/tools/blacklist-checker).
+- **Replace a check.** A tool can report a record as written while the world still sees something else. Always look at the live result.
+
+---
+
+<h2 id="verify">How to Verify the Result Yourself</h2>
+
+After any DNS setup, manual or automatic, run these checks before you send:
+
+1. **Look up SPF.** Query the TXT records for the domain and confirm there is exactly one `v=spf1` record. Two SPF records break SPF.
+2. **Look up DMARC.** Query the TXT record at `_dmarc.yourdomain.com` and confirm it starts with `v=DMARC1`.
+3. **Look up DKIM.** Query the TXT record at your selector, which looks like `selector._domainkey.yourdomain.com`. If it returns nothing, the key was not published.
+4. **Check MX.** Confirm the MX records point where you expect.
+5. **Send a test.** Send one message to a mailbox you own and open the full headers. You want to see SPF, DKIM and DMARC all pass. The [Email Header Analyzer](/tools/email-header-analyzer) reads them for you.
+
+DKIM deserves the most attention. The keys are generated in one step and the DNS record is published in another, so a failure between the two leaves a domain that signs mail with a key nobody can look up. Treat a missing DKIM record as a stop sign, not a warning.
+
+---
+
+<h2 id="many-domains">Why This Matters More at Ten Domains</h2>
+
+With one domain, doing DNS by hand is a chore. With ten or twenty, it is a source of mistakes: a record pasted on the wrong domain, a duplicate SPF record, a selector that was never published. Automation gives every domain the same records, and a re-check step can find a missing SPF or DMARC record and add it again. What you still own is the verification list above, run on a sample of domains each time you add a batch.
+
+---
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+- A sending domain needs MX, SPF, DKIM and DMARC before the first email.
+- Automatic setup works in order: get nameservers, point the domain at them, wait, then write the records.
+- The one step you may still do by hand is changing nameservers at your registrar, unless you have connected a supported registrar account.
+- Check the live DNS result yourself. SPF (one record only), DMARC and DKIM must all resolve before you send.
+- A strict DMARC policy rejects failing mail, so verify first.
+
+For what to do once the domains are live, see [Cold Email Warmup](/blog/email-warmup-cold-email-guide) and [When to Pause a Cold Email Mailbox](/blog/when-to-pause-cold-email-mailbox-health-thresholds).
+
+<ConversionCta
+  hook="coldBirds sets up DNS for your sending domains on Cloudflare: nameservers, SPF and DMARC, plus a redirect to your main site, and a free dedicated VA helps with onboarding and DNS setup."
+  text="Start Free with 20 Isolated Mailboxes →"
+  href="https://sequencer.coldbirds.com/signup?trial=20"
+/>
