@@ -124,6 +124,7 @@ coldBirds provides 21 tools for cold email professionals:
 - **Cold Email Send Timing: Business-Day Delays and Recipient Timezones** (https://www.coldbirds.com/blog/cold-email-send-timing-business-days-timezones): Stop follow-ups landing on weekends at 3 a.m. Learn how to count delays in business days, send by the recipient's timezone and test timing without fooling yourself.
 - **Unified Inbox for Cold Email: How to Manage Replies Across Many Mailboxes** (https://www.coldbirds.com/blog/unified-inbox-cold-email-reply-management): A unified inbox puts replies from every mailbox in one view. Learn what to look for, how to stop follow-ups after a reply and a workflow that keeps leads from going cold.
 - **When to Pause a Cold Email Mailbox: Health Signals and Thresholds** (https://www.coldbirds.com/blog/when-to-pause-cold-email-mailbox-health-thresholds): Write the pause rule before the problem. Learn which signals to watch per mailbox, how to set an inbox-rate threshold, and how to tell a mailbox problem from a domain problem.
+- **Instantly vs Smartlead vs coldBirds: Pricing and Features Compared (2026)** (https://www.coldbirds.com/blog/instantly-vs-smartlead-vs-coldbirds): A side-by-side look at Instantly, Smartlead and coldBirds: listed prices, monthly email volume, what each plan includes and who each one fits. Sources are the public pricing pages, checked 24 December 2026.
 
 All tools are available with no sign-up required. Browse all 21 tools at https://www.coldbirds.com/tools
 

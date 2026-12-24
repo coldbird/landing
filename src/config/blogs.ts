@@ -1625,6 +1625,46 @@ export const BLOGS: readonly BlogDefinition[] = [
       { id: "key-takeaways", label: "Key Takeaways", level: 2 },
     ],
   },
+
+  {
+    slug: "instantly-vs-smartlead-vs-coldbirds",
+    title: "Instantly vs Smartlead vs coldBirds: Pricing and Features Compared (2026)",
+    excerpt:
+      "A side-by-side look at Instantly, Smartlead and coldBirds: listed prices, monthly email volume, what each plan includes and who each one fits. Sources are the public pricing pages, checked 24 December 2026.",
+    category: "comparisons",
+    author: "soni",
+    publishDate: "2026-12-24",
+    updatedDate: "2026-12-24",
+    readingTime: 5,
+    wordCount: 950,
+    seoKeywords: [
+      "instantly vs smartlead",
+      "instantly vs smartlead vs coldbirds",
+      "instantly alternative",
+      "smartlead alternative",
+      "cold email sequencer comparison",
+    ],
+    featuredImage: "/blog/instantly-vs-smartlead-vs-coldbirds.jpg",
+    relatedBlogs: [
+      "best-cold-email-infrastructure",
+      "cold-email-infrastructure-pricing",
+      "unified-inbox-cold-email-reply-management",
+    ],
+    conversionHook:
+      "coldBirds is one $20/month plan with every feature included, no per-inbox fees and a 15-day free trial with no credit card.",
+    ctaText: "Start 15-day free trial →",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
+    icpRelevance: ["mike", "raj", "sarah"],
+    tableOfContents: [
+      { id: "quick-answer", label: "The Short Answer", level: 2 },
+      { id: "pricing", label: "What Each One Charges", level: 2 },
+      { id: "features", label: "What the Plan Includes", level: 2 },
+      { id: "who-fits", label: "Who Each One Fits", level: 2 },
+      { id: "switching", label: "Switching From Instantly or Smartlead", level: 2 },
+      { id: "how-to-choose", label: "How to Choose in Ten Minutes", level: 2 },
+      { id: "key-takeaways", label: "Key Takeaways", level: 2 },
+    ],
+  },
 ];
 
 // ── Helpers ──
