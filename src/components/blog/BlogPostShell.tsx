@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { SalesButton } from "@/components/ui/SalesButton";
 import {
   getRelatedBlogs,
   getAuthorBySlug,
@@ -137,9 +138,19 @@ export function BlogPostShell({ blog, children }: BlogPostShellProps): React.JSX
             <p className="mb-6 text-lg leading-relaxed text-white/90">
               {blog.conversionHook}
             </p>
-            <Button href={blog.ctaHref} variant="secondary" size="lg" external>
-              {blog.ctaText}
-            </Button>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button href={blog.ctaHref} variant="secondary" size="lg" external>
+                {blog.ctaText}
+              </Button>
+              <SalesButton
+                variant="outline"
+                size="lg"
+                className="border-white !text-white"
+                source="blog-post-cta"
+              >
+                Book a 1-1 strategy call
+              </SalesButton>
+            </div>
           </div>
         </Container>
       </section>
