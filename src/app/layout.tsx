@@ -14,11 +14,11 @@ const siteUrl = "https://www.coldbirds.com";
 
 export const metadata: Metadata = {
   title: {
-    default: "coldBirds — Cold Email Infrastructure That Protects Your Deliverability",
+    default: "coldBirds — AI-native cold email sequencer",
     template: "%s | coldBirds",
   },
   description:
-    "coldBirds provisions isolated mailboxes from Azure, Google Workspace & Outlook with dedicated IPs (1 per 3 mailboxes), auto DNS, 6-hour health monitoring, auto-suspend, and a free dedicated VA per account.",
+    "Build multi-step cold email sequences, send safely, and catch every reply in one inbox. Buy or connect mailboxes from any provider, AI-assisted and API-first. One plan, $20/mo, 15-day free trial.",
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
@@ -28,23 +28,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "coldBirds",
-    title: "coldBirds — Cold Email Infrastructure That Protects Your Deliverability",
+    title: "coldBirds — AI-native cold email sequencer",
     description:
-      "Isolated mailboxes with dedicated IPs. Auto DNS. 6-hour health monitoring. Free dedicated VA. The operating system for cold email agencies.",
+      "Multi-step sequences, safe sending, real-time reply detection and a unified inbox — buy or connect mailboxes from any provider. $20/mo, 15-day free trial.",
     images: [
       {
         url: "/dashboard-preview.jpg",
         width: 1200,
         height: 630,
-        alt: "coldBirds Dashboard — Cold Email Infrastructure",
+        alt: "coldBirds dashboard",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "coldBirds — Cold Email Infrastructure That Protects Your Deliverability",
+    title: "coldBirds — AI-native cold email sequencer",
     description:
-      "Isolated mailboxes with dedicated IPs. Auto DNS. 6-hour health monitoring. Free dedicated VA. The operating system for cold email agencies.",
+      "Multi-step sequences, safe sending, real-time reply detection and a unified inbox — buy or connect mailboxes from any provider. $20/mo, 15-day free trial.",
     images: ["/dashboard-preview.jpg"],
   },
   robots: {
@@ -82,7 +82,7 @@ export default function RootLayout({
               url: siteUrl,
               logo: `${siteUrl}/assets/logo-coldbirds.svg`,
               description:
-                "Cold email infrastructure provider — provisions isolated mailboxes with dedicated IPs, auto DNS, health monitoring, and dedicated VA per account.",
+                "AI-native cold email sequencer for agencies and operators: multi-step sequences, safe sending and one inbox for every reply.",
               contactPoint: {
                 "@type": "ContactPoint",
                 email: "contact@coldbirds.com",
@@ -97,53 +97,19 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Product",
-              name: "coldBirds Cold Email Infrastructure",
+              "@type": "SoftwareApplication",
+              name: "coldBirds",
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web",
               description:
-                "Isolated mailboxes from Azure, Google Workspace & Outlook with 1:1:1:3 isolation (1 dedicated IP per 3 mailboxes), auto DNS, 6-hour health monitoring, bulk warmup, and free dedicated VA.",
+                "AI-native cold email sequencer. Multi-step sequences, safe sending, reply detection in one inbox, and a public API. Connect mailboxes you own or buy them from any provider.",
               brand: { "@type": "Brand", name: "coldBirds" },
               offers: {
-                "@type": "AggregateOffer",
+                "@type": "Offer",
+                price: "20",
                 priceCurrency: "USD",
-                lowPrice: "3.50",
-                highPrice: "3.50",
-                offerCount: "3",
+                description: "One plan, $20 per month, 15-day free trial.",
               },
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: [
-                {
-                  "@type": "Question",
-                  name: "What is coldBirds?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "coldBirds is a cold email infrastructure provider that provisions isolated mailboxes from Azure, Google Workspace, and Microsoft Outlook with dedicated IPs (1 per 3 mailboxes), auto-configured DNS, 6-hour health monitoring, and a free dedicated virtual assistant per account.",
-                  },
-                },
-                {
-                  "@type": "Question",
-                  name: "How does coldBirds isolation model work?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "coldBirds uses a 1:1:1:3 isolation model — 1 workspace, 1 domain, 1 dedicated IP per 3 mailboxes. If something goes wrong, it affects only 3 mailboxes instead of your entire infrastructure.",
-                  },
-                },
-                {
-                  "@type": "Question",
-                  name: "Does coldBirds include a dedicated account manager?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Yes. Every coldBirds account gets a free dedicated VA (virtual assistant) who handles onboarding, DNS setup, troubleshooting, and ongoing support — included at no extra cost.",
-                  },
-                },
-              ],
             }),
           }}
         />
