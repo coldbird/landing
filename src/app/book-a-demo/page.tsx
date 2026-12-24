@@ -9,16 +9,16 @@ import { DemoTestimonials } from "@/components/sections/book-demo/DemoTestimonia
 const PAGE_URL = "https://www.coldbirds.com/book-a-demo";
 
 export const metadata: Metadata = {
-  title: "Book a Demo — See coldBirds Cold Email Infrastructure Live",
+  title: "Book a Demo — See the coldBirds Cold Email Sequencer",
   description:
-    "Book a free 15-minute private demo of coldBirds. See how isolated mailboxes with dedicated IPs, 6-hour health monitoring, auto DNS, and a free dedicated VA protect your cold email deliverability at scale.",
+    "Book a free 15-minute private demo of coldBirds, the AI-native cold email sequencer. We'll show you your use case, not a generic walkthrough.",
   alternates: {
     canonical: "/book-a-demo",
   },
   openGraph: {
-    title: "Book a Demo | coldBirds — Cold Email Infrastructure",
+    title: "Book a Demo | coldBirds Cold Email Sequencer",
     description:
-      "Get a private walkthrough of the infrastructure that 50+ cold email agencies trust to send 500K+ emails/month without hitting spam. Isolated IPs, auto DNS, health monitoring & dedicated VA.",
+      "A free 15-minute private walkthrough of coldBirds. We'll show you your use case, not a generic demo.",
     url: PAGE_URL,
     type: "website",
     images: [
@@ -26,15 +26,15 @@ export const metadata: Metadata = {
         url: "/dashboard-preview.jpg",
         width: 1200,
         height: 630,
-        alt: "coldBirds Dashboard — Book a Demo",
+        alt: "coldBirds dashboard",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Book a Demo | coldBirds — Cold Email Infrastructure",
+    title: "Book a Demo | coldBirds Cold Email Sequencer",
     description:
-      "See how isolated mailboxes with dedicated IPs, 6-hour health monitoring, and a free dedicated VA protect your cold email deliverability. Book a free 15-min demo.",
+      "Book a free 15-minute private demo of the coldBirds cold email sequencer.",
     images: ["/dashboard-preview.jpg"],
   },
 };
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Book a Demo — coldBirds Cold Email Infrastructure",
+  name: "Book a Demo — coldBirds Cold Email Sequencer",
   description:
-    "Book a free 15-minute private demo to see how coldBirds protects cold email deliverability with isolated mailboxes, dedicated IPs, auto DNS, 6-hour health monitoring, and a free dedicated VA.",
+    "Book a free 15-minute private demo of coldBirds, the AI-native cold email sequencer. We'll show you your use case, not a generic walkthrough.",
   url: PAGE_URL,
   isPartOf: {
     "@type": "WebSite",
@@ -55,7 +55,7 @@ const jsonLd = {
     "@type": "Service",
     name: "coldBirds Private Demo",
     description:
-      "A free 15-minute walkthrough of coldBirds cold email infrastructure — isolated mailboxes, dedicated IPs, health monitoring, auto DNS, and dedicated VA.",
+      "A free 15-minute private walkthrough of coldBirds, the AI-native cold email sequencer, built around your use case.",
     provider: {
       "@type": "Organization",
       name: "coldBirds",
