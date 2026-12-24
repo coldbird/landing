@@ -115,6 +115,9 @@ export const TOOLS: readonly ToolDefinition[] = [
     slug: "dns-record-generator",
     name: "SPF / DKIM / DMARC Record Generator",
     shortName: "DNS Record Generator",
+    seoTitle: "DMARC, SPF & DKIM Record Generator (Free)",
+    seoDescription:
+      "Create a DMARC or SPF record and get DKIM setup steps for Google Workspace or Microsoft 365, with copy-paste steps for Cloudflare, GoDaddy and Namecheap.",
     description:
       "Select your email provider and enter your domain to generate copy-paste-ready SPF, DKIM, and DMARC records with step-by-step setup instructions for Cloudflare, GoDaddy, Namecheap, and Route53.",
     shortDescription:
