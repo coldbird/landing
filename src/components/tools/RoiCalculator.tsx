@@ -86,21 +86,14 @@ export function RoiCalculator(): React.JSX.Element {
             </div>
           </div>
 
-          {/* ROI comparison */}
+          {/* coldBirds plan note */}
           <div className="rounded-xl bg-brand-navy p-6 text-white">
-            <h4 className="mb-3 font-bold">coldBirds Advantage</h4>
+            <h4 className="mb-3 font-bold">Your sequencer cost</h4>
             <p className="text-sm text-white/80">
-              With coldBirds at <strong className="text-white">$3.50/mailbox</strong>, your{" "}
-              {mailboxes} mailboxes cost <strong className="text-white">${(mailboxes * 3.5).toLocaleString()}/mo</strong>{" "}
-              — including DNS automation, 6-hour health monitoring, bulk warmup, and a dedicated VA.
-              Most competitors charge $4–6/mailbox PLUS separate tools for warmup and monitoring.
+              coldBirds is one plan at <strong className="text-white">$20/month</strong> with every
+              feature and no per-inbox fees, plus a 15-day free trial with no credit card. Mailbox
+              costs depend on whether you connect your own or buy them through coldBirds.
             </p>
-            {costPerMailbox > 3.5 && (
-              <p className="mt-3 text-sm font-semibold text-brand-accent">
-                Switching to coldBirds saves you ${((costPerMailbox - 3.5) * mailboxes).toFixed(0)}/month
-                (${((costPerMailbox - 3.5) * mailboxes * 12).toFixed(0)}/year).
-              </p>
-            )}
           </div>
 
           <p className="text-xs text-text-muted">

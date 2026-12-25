@@ -37,3 +37,16 @@ describe("generateToolMetadata", () => {
     expect(description).toMatch(/DMARC/);
   });
 });
+
+describe("cold-email-roi-calculator metadata", () => {
+  it("title and description fit search-result limits and name the query", () => {
+    const tool = TOOLS.find((t) => t.slug === "cold-email-roi-calculator")!;
+    const meta = generateToolMetadata(tool);
+    const title = String(meta.title);
+    const description = String(meta.description);
+    expect((title + BRAND_SUFFIX).length).toBeLessThanOrEqual(60);
+    expect(title.toLowerCase()).toContain("cold email roi calculator");
+    expect(description.length).toBeGreaterThanOrEqual(120);
+    expect(description.length).toBeLessThanOrEqual(155);
+  });
+});

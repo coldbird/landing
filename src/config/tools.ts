@@ -172,6 +172,9 @@ export const TOOLS: readonly ToolDefinition[] = [
     slug: "cold-email-roi-calculator",
     name: "Cold Email ROI Calculator",
     shortName: "ROI Calculator",
+    seoTitle: "Cold Email ROI Calculator — Cost per Meeting",
+    seoDescription:
+      "Free cold email ROI calculator: enter mailboxes, volume, reply and meeting rates and deal size to see cost per meeting, cost per reply, ROI and payback.",
     description:
       "Input your mailbox count, emails/day, open rate, reply rate, meeting rate, and average deal size. Get cost per meeting, cost per reply, monthly ROI, annual ROI, and payback period.",
     shortDescription:
