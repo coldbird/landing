@@ -188,7 +188,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       "email marketing ROI calculator",
     ],
     conversionHook:
-      "With coldBirds' 95%+ inbox placement, your ROI goes even higher. Calculate your savings with coldBirds pricing.",
+      "Cold email reaches more people when your mailboxes stay healthy. See what coldBirds costs for your volume.",
     ctaText: "Calculate Your ROI with coldBirds →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [
@@ -428,8 +428,8 @@ export const TOOLS: readonly ToolDefinition[] = [
       "email infrastructure security",
     ],
     conversionHook:
-      "Need the full vendor risk assessment for coldBirds? Download our SOC2 Type II report, DPA, and security whitepaper from our Trust Center.",
-    ctaText: "Access coldBirds Trust Center →",
+      "Have security questions about coldBirds? Book a call and ask us directly.",
+    ctaText: "Book a Call About Security →",
     ctaHref: "https://www.coldbirds.com/book-a-demo",
     relatedTools: ["compliance-checker", "domain-health-checker", "blacklist-checker"],
   },
@@ -604,7 +604,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       "ICP builder",
     ],
     conversionHook:
-      "Now you know exactly who to target. coldBirds gives you the cold email infrastructure — isolated mailboxes, automatic warmup, and 95%+ inbox placement — to actually reach every decision-maker in your ICP at scale.",
+      "Now you know exactly who to target. coldBirds gives you the cold email infrastructure — isolated mailboxes and automatic warmup — to actually reach every decision-maker in your ICP at scale.",
     ctaText: "Reach Your ICP with coldBirds →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [

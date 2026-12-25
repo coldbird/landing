@@ -377,11 +377,11 @@ export const DREAM_STATE_CONTENT = {
   title: "Imagine Opening Your Dashboard to",
   titleHighlight: "This.",
   subtitle:
-    "85%+ inbox placement. Zero blacklisted domains. Pipeline compounding month after month. Your infrastructure running silently in the background while you focus on what you started your business to do — close deals.",
+    "Mailboxes provisioned, DNS records set up, warmup running. Your infrastructure in the background while you focus on what you started your business to do — close deals.",
   snapshots: [
-    { value: "95%+", label: "Inbox placement rate", detail: "Across all mailboxes, sustained" },
-    { value: "0", label: "Domains lost to blacklists", detail: "Auto-suspend catches issues before damage" },
-    { value: "58:1", label: "ROI on infrastructure", detail: "$550/mo in → $32K/mo pipeline out" },
+    { value: "Day 1", label: "Mailboxes provisioned", detail: "Warmup starts right after setup" },
+    { value: "Auto", label: "DNS records", detail: "SPF and DMARC set up for you" },
+    { value: "1 view", label: "Dashboard", detail: "Mailbox and domain health in one place" },
   ],
   encouragement:
     "You built your agency to scale outreach and book meetings — not to debug DNS records at midnight. coldBirds gives you back the freedom to do what you're great at.",
