@@ -29,8 +29,23 @@ interface AnalysisResult {
   readonly totalDelay: string;
 }
 
-function parseHeaders(raw: string): AnalysisResult {
-  const lines = raw.split("\n");
+/** Seconds between two timestamps, formatted; "n/a" when either is missing. */
+function formatDelay(newer: number | null, older: number | null): string {
+  if (newer === null || older === null) return "n/a";
+  const seconds = Math.max(0, Math.round((newer - older) / 1000));
+  return `${seconds}s`;
+}
+
+/** Reads the timestamp after the last ";" of a Received header. */
+function receivedTime(line: string): number | null {
+  const stamp = line.slice(line.lastIndexOf(";") + 1).trim();
+  const time = Date.parse(stamp);
+  return Number.isNaN(time) ? null : time;
+}
+
+export function parseHeaders(raw: string): AnalysisResult {
+  // Unfold continuation lines (RFC 5322): a line starting with space or tab continues the previous one.
+  const lines = raw.replace(/\r?\n[ \t]+/g, " ").split(/\r?\n/);
 
   // Extract basic headers
   const getHeader = (name: string): string => {
@@ -46,6 +61,7 @@ function parseHeaders(raw: string): AnalysisResult {
 
   // Parse Received headers for hops
   const receivedLines = lines.filter((l) => l.toLowerCase().startsWith("received:"));
+  const times = receivedLines.map(receivedTime);
   const hops: HeaderHop[] = receivedLines.slice(0, 6).map((line, i) => {
     const fromMatch = line.match(/from\s+([^\s(]+)/i);
     const byMatch = line.match(/by\s+([^\s(]+)/i);
@@ -53,7 +69,8 @@ function parseHeaders(raw: string): AnalysisResult {
     return {
       from: fromMatch?.[1] ?? "Unknown",
       to: byMatch?.[1] ?? "Unknown",
-      delay: `${(i + 1) * 0.3}s`,
+      // Received headers are listed newest first; a hop's delay is the gap to the next older one.
+      delay: formatDelay(times[i], times[i + 1] ?? null),
       protocol: withMatch?.[1] ?? "SMTP",
     };
   });
@@ -74,7 +91,9 @@ function parseHeaders(raw: string): AnalysisResult {
   const spamScoreLine = lines.find((l) => l.toLowerCase().includes("x-spam-score") || l.toLowerCase().includes("x-spam-status"));
   const spamScore = spamScoreLine ? spamScoreLine.split(":").slice(1).join(":").trim() : "Not available";
 
-  const totalDelay = `${(hops.length * 0.3).toFixed(1)}s`;
+  const validTimes = times.filter((t): t is number => t !== null);
+  const totalDelay =
+    validTimes.length >= 2 ? formatDelay(Math.max(...validTimes), Math.min(...validTimes)) : "n/a";
 
   return { hops, auth, sender, recipient, subject, date, messageId, tls, spamScore, totalDelay };
 }
