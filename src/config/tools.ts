@@ -349,7 +349,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       "lead gen agency margins",
     ],
     conversionHook:
-      "At $2.75/mailbox with coldBirds, your per-client margin jumps significantly. The included VA saves you 15+ hrs/week of ops work.",
+      "coldBirds is one $20/month plan with no per-inbox fees, so adding clients does not add sequencer cost. Run every client's sequences from one place.",
     ctaText: "See How Agencies Pocket More →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [

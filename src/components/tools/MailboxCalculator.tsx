@@ -12,6 +12,8 @@ interface CalcResults {
   readonly emailsPerMailboxPerDay: number;
 }
 
+const SEQUENCER_PLAN_PRICE = 20;
+
 export function MailboxCalculator(): React.JSX.Element {
   const [sdrCount, setSdrCount] = useState(5);
   const [emailsPerSdr, setEmailsPerSdr] = useState(50);
@@ -23,10 +25,10 @@ export function MailboxCalculator(): React.JSX.Element {
     // Conservative: 30 emails/day per mailbox after warmup
     const emailsPerMailboxPerDay = 30;
     const totalMailboxes = Math.ceil(dailyEmails / emailsPerMailboxPerDay);
-    // 1 domain per 3 mailboxes (coldBirds 1:1:1:3 model)
+    // Rule of thumb: 1 domain per 3 mailboxes
     const totalDomains = Math.ceil(totalMailboxes / 3);
-    // $3.50/mailbox/month
-    const monthlyCost = totalMailboxes * 3.5;
+    // coldBirds is a single $20/month plan; mailbox costs depend on provider and are not included here
+    const monthlyCost = SEQUENCER_PLAN_PRICE;
     // 14–21 day warmup
     const warmupDays = totalMailboxes > 100 ? 21 : totalMailboxes > 50 ? 18 : 14;
 
@@ -102,8 +104,8 @@ export function MailboxCalculator(): React.JSX.Element {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <ResultCard icon={Mail} label="Mailboxes Needed" value={`${results.totalMailboxes}`} detail={`At ${results.emailsPerMailboxPerDay} emails/mailbox/day`} accent />
-            <ResultCard icon={Globe} label="Domains Needed" value={`${results.totalDomains}`} detail="1 domain per 3 mailboxes (1:1:1:3)" />
-            <ResultCard icon={DollarSign} label="Monthly Cost" value={`$${results.monthlyCost.toLocaleString()}`} detail="At $3.50/mailbox on coldBirds" accent />
+            <ResultCard icon={Globe} label="Domains Needed" value={`${results.totalDomains}`} detail="Rule of thumb: 1 domain per 3 mailboxes" />
+            <ResultCard icon={DollarSign} label="coldBirds Plan" value={`$${results.monthlyCost.toLocaleString()}/mo`} detail="One plan, no per-inbox fees. Mailbox costs vary by provider" accent />
             <ResultCard icon={CalendarIcon} label="Warmup Period" value={`${results.warmupDays} days`} detail="Before reaching full send volume" />
           </div>
 
@@ -115,8 +117,8 @@ export function MailboxCalculator(): React.JSX.Element {
               <Row label="Monthly email volume" value={`${(results.dailyEmails * 22).toLocaleString()} emails/month`} />
               <Row label="Estimated monthly replies" value={`~${estimatedReplies} replies`} />
               <Row label="Estimated monthly meetings" value={`~${estimatedMeetings} meetings`} />
-              <Row label="Cost per email" value={`$${(results.monthlyCost / (results.dailyEmails * 22)).toFixed(4)}`} />
-              <Row label="Cost per meeting" value={estimatedMeetings > 0 ? `$${(results.monthlyCost / estimatedMeetings).toFixed(2)}` : "N/A"} />
+              <Row label="Sequencer cost per email" value={`$${(results.monthlyCost / (results.dailyEmails * 22)).toFixed(4)}`} />
+              <Row label="Sequencer cost per meeting" value={estimatedMeetings > 0 ? `$${(results.monthlyCost / estimatedMeetings).toFixed(2)}` : "N/A"} />
             </div>
           </div>
 
