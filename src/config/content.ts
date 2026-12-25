@@ -437,52 +437,46 @@ export const DREAM_STATE_CONTENT = {
 // ── Book a Demo Page ──
 export const BOOK_DEMO_CONTENT = {
   hero: {
-    titleLine1: "See How coldBirds Keeps Your Emails",
-    titleHighlight: "Out of Spam",
-    titleLine2: "— On Autopilot",
+    titleLine1: "See How coldBirds Helps Your Cold Email",
+    titleHighlight: "Land in the Inbox",
+    titleLine2: "— and Get Replies You See",
     subtitle:
-      "Get a private walkthrough of the infrastructure that 50+ cold email agencies trust to protect deliverability at scale.",
-    socialProof: "Trusted by 50+ cold email agencies sending 500K+ emails/month",
+      "Get a private walkthrough of the AI-native cold email sequencer: Bird writes the sequence, sending stays safe, and every reply lands in one inbox.",
+    microcopy: "15-day free trial · No credit card · $20/month, everything included",
     ctaText: "Book Your 1-1 Strategy Call",
+    trialCtaText: "Start 15-day free trial",
   },
   valueProps: {
     title: "Your Private Demo Will Show You",
     titleHighlight: "How We...",
     items: [
       {
-        title: "Isolate Infrastructure to Protect Deliverability",
+        title: "Write Whole Sequences With Bird, Our AI Assistant",
         description:
-          "1 workspace, 1 domain, 1 dedicated IP per 3 mailboxes — so if one sender burns, only 3 go down. Not your entire fleet.",
+          "Point Bird at a website and get a full, on-brand multi-step sequence with A/B variants to refine.",
+        iconName: "users" as const,
+      },
+      {
+        title: "Send Safely With Per-Mailbox Caps",
+        description:
+          "Per-mailbox sending caps, smart throttling and always-on health checks, so your mailboxes keep landing in the inbox.",
         iconName: "shield" as const,
       },
       {
-        title: "Monitor Health Every 6 Hours Automatically",
+        title: "Catch Every Reply in One Inbox",
         description:
-          "Auto-suspend degraded mailboxes before domain reputation damage hits your campaigns. No manual checking. No surprises.",
+          "We scan connected mailboxes every 15 minutes, match replies by thread and auto-pause the sequence when a prospect replies.",
         iconName: "activity" as const,
       },
-      {
-        title: "Set Up Everything With a Dedicated VA",
-        description:
-          "DNS, warmup, provisioning, and monitoring — fully managed. Your account goes live in under 4 hours with zero effort from your team.",
-        iconName: "users" as const,
-      },
     ],
-    ratingText: "Rated 5 out of 5 by cold email agencies",
-  },
-  testimonials: {
-    title: "Why Cold Email Teams Love",
-    titleHighlight: "Partnering With Us",
-    subtitle:
-      "Here's what operators running cold email at scale say about coldBirds.",
-    credibilityFooter:
-      "60+ businesses trust coldBirds infrastructure",
   },
   finalCta: {
     title: "Ready to See It in Action?",
     description:
       "Book a 15-minute private demo. We'll show you YOUR use case — not a generic walkthrough.",
     ctaText: "Book Your 1-1 Strategy Call",
+    trialCtaText: "Start 15-day free trial",
+    microcopy: "15-day free trial · No credit card required",
   },
 } as const;
 

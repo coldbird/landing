@@ -2,7 +2,7 @@ import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BOOK_DEMO_CONTENT } from "@/config/content";
-import { Shield, Activity, Users, Star } from "lucide-react";
+import { Shield, Activity, Users } from "lucide-react";
 import type { ReactNode } from "react";
 
 const ICON_MAP: Record<string, ReactNode> = {
@@ -44,23 +44,6 @@ export function DemoValueProps(): React.JSX.Element {
               </p>
             </div>
           ))}
-        </div>
-
-        {/* 5-star rating strip */}
-        <div className="reveal-scale mx-auto mt-14 flex w-fit items-center gap-3 rounded-full border border-brand/10 bg-white px-6 py-3 shadow-sm">
-          <div className="flex gap-0.5">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star
-                key={i}
-                size={18}
-                className="text-yellow-400"
-                fill="currentColor"
-              />
-            ))}
-          </div>
-          <span className="text-sm font-medium text-gray-700">
-            {valueProps.ratingText}
-          </span>
         </div>
       </Container>
     </Section>
