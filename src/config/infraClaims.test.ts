@@ -30,3 +30,14 @@ describe("/infra dream-state and tool CTA copy", () => {
     expect(text).not.toMatch(/95%\+ inbox/i);
   });
 });
+
+import { PRICING_CONTENT } from "@/config/content";
+
+describe("/infra pricing copy", () => {
+  it("has no invented pipeline or return-on-spend figures", () => {
+    const text = JSON.stringify(PRICING_CONTENT);
+    expect(text).not.toMatch(/\d+:1 return/i);
+    expect(text).not.toMatch(/pipeline/i);
+    expect(text).not.toMatch(/across coldBirds customers/i);
+  });
+});
