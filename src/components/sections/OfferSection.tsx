@@ -6,7 +6,7 @@ import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { CTA_LINKS } from "@/config/site";
 import { OFFER_CONTENT, OFFER_BULLETS } from "@/config/content";
-import { Check, MessageSquareText, Clock, Sparkles } from "lucide-react";
+import { Check, MessageSquareText } from "lucide-react";
 import Image from "next/image";
 import happyProfessionalImg from "@/assets/happy-professional.jpg";
 
@@ -29,12 +29,6 @@ export function OfferSection(): React.JSX.Element {
               <p className="mt-6 max-w-md text-sm leading-relaxed text-gray-600">
                 {OFFER_CONTENT.description}
               </p>
-
-              {/* Value Stack Badge */}
-              <div className="reveal-bounce mt-4 inline-flex items-center gap-2 rounded-full bg-green-50 px-4 py-2 text-sm font-semibold text-green-700">
-                <Sparkles size={16} className="text-green-500" />
-                {OFFER_CONTENT.valueStack}
-              </div>
 
               {/* Bullets */}
               <ul className="mt-6 space-y-3">
@@ -64,14 +58,6 @@ export function OfferSection(): React.JSX.Element {
                   <MessageSquareText size={18} />
                   Talk to Sales
                 </SalesButton>
-              </div>
-
-              {/* Urgency line */}
-              <div className="mt-4 flex items-center gap-2">
-                <Clock size={14} className="text-amber-500" />
-                <p className="text-xs font-medium text-amber-600">
-                  {OFFER_CONTENT.urgency}
-                </p>
               </div>
 
               {/* Reverse psychology qualifier */}
