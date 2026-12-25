@@ -75,7 +75,7 @@ export const PAIN_POINTS_ITEMS: readonly PainPointData[] = [
     title: "20 mailboxes hit spam on Tuesday. You found out Thursday.",
     description:
       "No health monitoring means silent deliverability death. By the time you notice, your domain reputation is already torched.",
-    costImpact: "Cost: ~$2,400/mo in wasted mailbox spend + lost pipeline",
+    costImpact: "Cost: wasted mailbox spend + lost pipeline",
   },
   {
     title: "One bad mailbox took down your entire infrastructure.",
