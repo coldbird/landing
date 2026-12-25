@@ -4,7 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollRevealProvider } from "@/components/ScrollRevealProvider";
 import { BookDemoHero } from "@/components/sections/book-demo/BookDemoHero";
 import { DemoValueProps } from "@/components/sections/book-demo/DemoValueProps";
-import { DemoTestimonials } from "@/components/sections/book-demo/DemoTestimonials";
+import { DemoFinalCta } from "@/components/sections/book-demo/DemoFinalCta";
 
 const PAGE_URL = "https://www.coldbirds.com/book-a-demo";
 
@@ -105,8 +105,8 @@ export default function BookADemoPage(): React.JSX.Element {
           {/* 2. Value props — what the demo will show */}
           <DemoValueProps />
 
-          {/* 3. Testimonials + final CTA */}
-          <DemoTestimonials />
+          {/* 3. Final CTA */}
+          <DemoFinalCta />
         </main>
       </ScrollRevealProvider>
       <Footer />

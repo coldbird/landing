@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { SalesButton } from "@/components/ui/SalesButton";
 import { BOOK_DEMO_CONTENT } from "@/config/content";
 import { CTA_LINKS } from "@/config/site";
-import { Gift, MessageSquareText, Users } from "lucide-react";
+import { Gift, MessageSquareText } from "lucide-react";
 import Image from "next/image";
 import dashboardHealth from "@/assets/dashboard/runnig-health-checks.png";
 
@@ -43,22 +43,14 @@ export function BookDemoHero(): React.JSX.Element {
                 <MessageSquareText size={22} />
                 {hero.ctaText}
               </SalesButton>
-              <Button href={CTA_LINKS.claimFree} variant="outline" size="lg">
+              <Button href={CTA_LINKS.startTrial} external variant="outline" size="lg">
                 <Gift size={18} />
-                20 Free Mailboxes
+                {hero.trialCtaText}
               </Button>
             </div>
             <p className="mt-2 text-xs text-text-muted">
-              No credit card · No call needed · Live in under 4 hours
+              {hero.microcopy}
             </p>
-
-            {/* Social proof strip */}
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand/10 bg-brand/5 px-5 py-2.5">
-              <Users size={16} className="text-brand" />
-              <span className="text-sm font-medium text-gray-700">
-                {hero.socialProof}
-              </span>
-            </div>
           </div>
 
           {/* Right — Dashboard visual */}
@@ -72,12 +64,6 @@ export function BookDemoHero(): React.JSX.Element {
                 priority
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-            </div>
-
-            {/* Floating badge */}
-            <div className="absolute -bottom-4 -left-4 rounded-xl border border-gray-100 bg-white px-4 py-3 shadow-lg sm:-bottom-6 sm:-left-6">
-              <p className="text-xs font-medium text-gray-500">Avg spam reduction</p>
-              <p className="text-xl font-bold text-brand">83%</p>
             </div>
           </div>
         </div>

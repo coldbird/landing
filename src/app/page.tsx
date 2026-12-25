@@ -12,6 +12,7 @@ import { TrustSection } from "@/components/home/TrustSection";
 import { PricingSection } from "@/components/home/PricingSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { FAQ_ITEMS } from "@/config/home-content";
 
 export const metadata: Metadata = {
   title: {
@@ -36,9 +37,26 @@ export const metadata: Metadata = {
   },
 };
 
+/** FAQPage schema built from the same FAQ_ITEMS the visitor reads, so the two cannot drift. */
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
 export default function Home(): React.JSX.Element {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar theme="dark" />
       <ScrollRevealProvider>
         <main className="bg-surface-deep">
