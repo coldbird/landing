@@ -30,9 +30,6 @@ import seqQuickmail from "@/assets/sequencers/quickmail.png";
 import seqSaleshandy from "@/assets/sequencers/saleshandy.png";
 
 // Testimonial avatars
-import avatarJake from "@/assets/testimonials/jake.jpg";
-import avatarPriya from "@/assets/testimonials/priya.jpg";
-import avatarMarcus from "@/assets/testimonials/marcus.jpg";
 
 // ── Hero Section ──
 export const HERO_CONTENT = {
@@ -340,56 +337,14 @@ export const PRICING_TIERS = [
   },
 ] as const;
 
-// ── Social Proof / Testimonials ──
-export const TESTIMONIALS_CONTENT = {
-  title: "Trusted by",
-  titleHighlight: "Agency Operators",
-  subtitle: "Here's what people running cold email at scale say about coldBirds.",
-  resultsSummary: {
-    avgSpamDrop: "83%",
-    avgSetupTime: "<4 hrs",
-    avgTimeSaved: "15 hrs/week",
-  },
-} as const;
-
-export const TESTIMONIALS = [
-  {
-    quote: "We migrated 200+ mailboxes to coldBirds. Our spam rate dropped from 18% to under 3% in the first month. The isolation model is the real deal.",
-    name: "Jake R.",
-    role: "Founder, Outbound Agency",
-    companyDetail: "200+ mailboxes · 12 clients · $3.2M pipeline generated",
-    metric: "18% → 3%",
-    metricLabel: "Spam rate drop",
-    avatar: avatarJake,
-  },
-  {
-    quote: "The dedicated VA alone saved us 15 hours a week. DNS, onboarding, troubleshooting — all handled. I just focus on selling now.",
-    name: "Priya M.",
-    role: "CEO, 8-person Lead Gen Agency",
-    companyDetail: "350 mailboxes · 20+ clients · Scaled from 50 to 350 in 2 months",
-    metric: "15 hrs/wk",
-    metricLabel: "Time saved",
-    avatar: avatarPriya,
-  },
-  {
-    quote: "I used to lose 2–3 domains a month to blacklists because of shared IPs. Since switching to coldBirds, zero domain losses in 6 months.",
-    name: "Marcus D.",
-    role: "Director of Sales Dev, B2B SaaS",
-    companyDetail: "120 mailboxes · 8 SDRs · $1.8M influenced pipeline",
-    metric: "0 domains",
-    metricLabel: "Lost in 6 months",
-    avatar: avatarMarcus,
-  },
-] as const;
-
 // ── Risk Reduction ──
 export const RISK_CONTENT = {
-  title: "Zero Risk.",
+  title: "Low Risk.",
   titleHighlight: "Full Control.",
   subtitle: "We designed coldBirds so you never feel locked in.",
-  guarantee: "If you're not seeing better deliverability within 30 days, we'll extend your trial — free — until you do. No questions asked.",
+  banner: "Try it free first. No credit card required, and you can cancel anytime.",
   bullets: [
-    { title: "30-day deliverability guarantee", description: "See measurable inbox improvement in 30 days or we extend your trial free. No fine print." },
+    { title: "Free trial first", description: "Try it before you pay anything. No credit card required." },
     { title: "Your domains stay yours", description: "We provision them, but you own them. Export and transfer anytime — we'll even help you migrate." },
     { title: "No annual contracts", description: "Month-to-month billing only. Cancel anytime — no penalties, no hoops, no retention calls." },
     { title: "Start small, scale when ready", description: "Begin with 5 mailboxes for one client. Add 500 more when you're confident." },
@@ -404,8 +359,6 @@ export const OFFER_CONTENT = {
   subtitle: "No Credit Card. No Commitment. Full Infrastructure.",
   description:
     "Get 20 Azure mailboxes with dedicated IPs, auto DNS, health monitoring, and a dedicated VA — free for your first month. See the deliverability difference before you pay a cent.",
-  urgency: "We onboard 10 new teams per month to maintain quality. Spots fill up.",
-  valueStack: "$490+/mo value — yours free for 30 days",
   reverseQualifier: "If you're sending fewer than 100 emails/day and happy with your current setup — you probably don't need this. But if deliverability keeps you up at night, this trial was built for you.",
 } as const;
 
@@ -413,7 +366,7 @@ export const OFFER_BULLETS: readonly OfferBullet[] = [
   { text: "20 mailboxes, fully provisioned and warmed" },
   { text: "Dedicated IP isolation (1 IP per 3 mailboxes)" },
   { text: "Auto DNS: SPF, DKIM, DMARC configured" },
-  { text: "6-hour health monitoring active from day 1" },
+  { text: "Health monitoring active from day 1" },
   { text: "Dedicated VA assigned to your account" },
   { text: "No credit card required — ever" },
 ];
@@ -486,8 +439,6 @@ export const FINAL_CTA_CONTENT = {
   titleHighlight: "Better Infrastructure.",
   description:
     "The agencies booking the most meetings aren't writing better subject lines — they're running isolated, monitored infrastructure that never lets an email hit spam unnoticed. That's what coldBirds gives you.",
-  aspirationLine: "Day 1: mailboxes provisioned, DNS configured, warmup started. Day 14: first mailboxes clear warmup threshold. Day 30: 95%+ inbox placement rates across your fleet. Day 90: zero domains lost. Day 365: the infrastructure you stopped thinking about.",
-  socialProof: "50+ agencies already made the switch this quarter",
-  urgency: "We accept 10 new teams per month. Don't wait until next month's cohort.",
+  aspirationLine: "Day 1: mailboxes provisioned, DNS configured, warmup started.",
   reverseQualifier: "If you're happy with shared IPs and unmonitored mailboxes, this isn't for you.",
 } as const;

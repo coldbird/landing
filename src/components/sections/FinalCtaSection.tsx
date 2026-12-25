@@ -3,7 +3,7 @@ import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { CTA_LINKS } from "@/config/site";
 import { FINAL_CTA_CONTENT } from "@/config/content";
-import { Clock, MessageSquare, TrendingUp, Users } from "lucide-react";
+import { MessageSquare, TrendingUp } from "lucide-react";
 import Image from "next/image";
 import emailgroupImg from "@/assets/emailgroup.svg";
 
@@ -36,14 +36,6 @@ export function FinalCtaSection(): React.JSX.Element {
               {FINAL_CTA_CONTENT.reverseQualifier}
             </p>
 
-            {/* Social Proof */}
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2">
-              <Users size={16} className="text-white/80" />
-              <span className="text-sm font-medium text-white/90">
-                {FINAL_CTA_CONTENT.socialProof}
-              </span>
-            </div>
-
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
               <Button
                 href={CTA_LINKS.claimFree}
@@ -69,13 +61,6 @@ export function FinalCtaSection(): React.JSX.Element {
               No credit card required. Your domains stay yours. Cancel anytime.
             </p>
 
-            {/* Urgency */}
-            <div className="mt-3 flex items-center gap-2 sm:justify-center lg:justify-start">
-              <Clock size={14} className="text-amber-300" />
-              <p className="text-xs font-medium text-amber-200">
-                {FINAL_CTA_CONTENT.urgency}
-              </p>
-            </div>
           </div>
 
           {/* RIGHT ILLUSTRATION */}

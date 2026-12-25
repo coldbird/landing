@@ -9,7 +9,6 @@ import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { DashboardSection } from "@/components/sections/DashboardSection";
 import { DreamStateSection } from "@/components/sections/DreamStateSection";
 import { PricingSection } from "@/components/sections/PricingSection";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { OfferSection } from "@/components/sections/OfferSection";
 import { RiskReductionSection } from "@/components/sections/RiskReductionSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
@@ -45,9 +44,6 @@ export default function Home(): React.JSX.Element {
 
         {/* 8. Dream state — emotional pivot: fear→hope→aspiration */}
         <DreamStateSection />
-
-        {/* 9. Social proof / testimonials */}
-        <TestimonialsSection />
 
         {/* 10. Pricing — ROI-framed, transparent tiers */}
         <PricingSection />

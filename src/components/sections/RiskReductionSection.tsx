@@ -28,7 +28,7 @@ export function RiskReductionSection(): React.JSX.Element {
         <div className="reveal-bounce mx-auto mt-10 max-w-2xl rounded-2xl border-2 border-green-200 bg-green-50 p-6 text-center">
           <ShieldCheck size={32} className="mx-auto text-green-600" />
           <p className="mt-3 text-sm font-semibold leading-relaxed text-green-800">
-            {RISK_CONTENT.guarantee}
+            {RISK_CONTENT.banner}
           </p>
         </div>
 
