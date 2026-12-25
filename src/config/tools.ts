@@ -413,9 +413,9 @@ export const TOOLS: readonly ToolDefinition[] = [
     name: "Vendor Security & Compliance Comparison",
     shortName: "Security Comparison",
     description:
-      "Interactive comparison matrix of cold email infrastructure vendors across 25 security and compliance criteria: SOC2, GDPR, DPA, SSO, RBAC, audit logs, encryption, uptime SLA, and more.",
+      "Interactive checklist for evaluating a cold email vendor on 25 security and compliance criteria: SOC2, GDPR, DPA, SSO, RBAC, audit logs, encryption, uptime SLA, and more. Answer each row and get a score for your shortlist.",
     shortDescription:
-      "Compare cold email vendors on security and compliance — SOC2, GDPR, DPA, encryption, SLA, and more.",
+      "Score a cold email vendor on security and compliance — SOC2, GDPR, DPA, encryption, SLA, and more.",
     icon: Lock,
     category: "compliance",
     priority: 14,
@@ -578,7 +578,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       "GDPR B2B email",
     ],
     conversionHook:
-      "coldBirds provides EU data residency, DPA agreements, and GDPR-compliant infrastructure out of the box — so your outreach stays on the right side of the law.",
+      "Check your outreach against GDPR, then run it from one place: coldBirds sets up SPF, DKIM and DMARC for the mailboxes you buy through it.",
     ctaText: "Get GDPR-Ready Infrastructure →",
     ctaHref: "https://www.coldbirds.com/book-a-demo",
     relatedTools: ["compliance-checker", "vendor-security-comparison", "sender-reputation-checker"],
