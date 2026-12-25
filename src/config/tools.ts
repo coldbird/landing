@@ -254,8 +254,11 @@ export const TOOLS: readonly ToolDefinition[] = [
     slug: "email-header-analyzer",
     name: "Email Header Analyzer",
     shortName: "Header Analyzer",
+    seoTitle: "Analyze Email Headers: SPF, DKIM, DMARC, Delays",
+    seoDescription:
+      "Paste raw email headers to analyze them: see SPF, DKIM and DMARC results, each server hop and its delay, TLS status and any spam score line. Free, in your browser.",
     description:
-      "Paste raw email headers for a decoded, human-readable analysis: sending server, authentication results (SPF/DKIM/DMARC), hop-by-hop delays, spam score indicators, IP reputation, and TLS status.",
+      "Paste raw email headers for a decoded, human-readable analysis: sending server, authentication results (SPF/DKIM/DMARC), hop-by-hop delays from the Received timestamps, TLS status, and the spam score line if your provider added one.",
     shortDescription:
       "Decode email headers into a human-readable analysis — authentication, routing, delays, and spam indicators.",
     icon: FileSearch,

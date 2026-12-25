@@ -50,3 +50,17 @@ describe("cold-email-roi-calculator metadata", () => {
     expect(description.length).toBeLessThanOrEqual(155);
   });
 });
+
+describe("email-header-analyzer metadata", () => {
+  it("title and description fit search-result limits and name the query", () => {
+    const tool = TOOLS.find((t) => t.slug === "email-header-analyzer")!;
+    const meta = generateToolMetadata(tool);
+    const title = String(meta.title);
+    const description = String(meta.description);
+    expect((title + BRAND_SUFFIX).length).toBeLessThanOrEqual(60);
+    expect(title.toLowerCase()).toContain("analyze email headers");
+    expect(description.length).toBeGreaterThanOrEqual(120);
+    expect(description.length).toBeLessThanOrEqual(165);
+    expect(description.toLowerCase()).not.toContain("reputation");
+  });
+});
