@@ -189,7 +189,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     slug: "cold-email-infrastructure-tools",
     title: "Best Cold Email Infrastructure Tools in 2026 (Every Layer Covered)",
     excerpt:
-      "The complete toolkit for cold email infrastructure: domain registrars, mailbox providers, DNS verification tools, IP monitoring, warmup services, sequencers, and health monitoring.",
+      "Cold email infrastructure tools for all 7 layers: domain registration, mailboxes, DNS authentication (SPF, DKIM, DMARC), warmup, health monitoring, sequencers and reply management, with a cost overview.",
     category: "infrastructure",
     author: "soni",
     publishDate: "2026-04-15",
@@ -487,9 +487,9 @@ export const BLOGS: readonly BlogDefinition[] = [
 
   {
     slug: "tools-to-build-cold-email-infrastructure",
-    title: "Best Tools to Build Cold Email Infrastructure for B2B Outreach (2026)",
+    title: "B2B Cold Email Setup: Google Workspace + Microsoft 365 Tool Stack (2026)",
     excerpt:
-      "The exact tool stack B2B outreach teams use for cold email infrastructure — domain registrars, mailbox providers, DNS tools, warmup networks, sequencers, and monitoring platforms.",
+      "How to set up cold email infrastructure for B2B outreach: when to use Google Workspace vs Microsoft 365, DMARC policy, warmup networks, Postmaster Tools and SNDS monitoring, and a DIY vs managed cost comparison.",
     category: "infrastructure",
     author: "soni",
     publishDate: "2026-04-15",
