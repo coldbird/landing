@@ -6,8 +6,8 @@ import { ArrowRight, Sparkles, TrendingUp } from "lucide-react";
 const TIMELINE = [
   { day: "Day 1", text: "Mailboxes provisioned, DNS configured, warmup started", color: "text-brand" },
   { day: "Day 14", text: "First mailboxes clear warmup threshold, health monitoring active", color: "text-brand" },
-  { day: "Day 30", text: "95%+ inbox placement rates across your fleet — spam is a memory", color: "text-green-600" },
-  { day: "Day 90", text: "Zero domains lost. Reply rates climbing, clients renewing", color: "text-green-600" },
+  { day: "Day 30", text: "Warmup has run for weeks on your mailboxes. You check health in one dashboard", color: "text-green-600" },
+  { day: "Day 90", text: "Add mailboxes and clients from the same dashboard as you grow", color: "text-green-600" },
   { day: "Day 365", text: "The infrastructure you stopped thinking about. It just works.", color: "text-green-700" },
 ];
 

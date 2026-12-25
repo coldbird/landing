@@ -11,3 +11,22 @@ describe("/infra page copy", () => {
     expect(text).not.toMatch(/zero domains lost/i);
   });
 });
+
+import { DREAM_STATE_CONTENT } from "@/config/content";
+import { TOOLS } from "@/config/tools";
+import { readFileSync } from "node:fs";
+
+describe("/infra dream-state and tool CTA copy", () => {
+  it("has no unproven placement, ROI or blacklist outcome claims", () => {
+    const section = readFileSync("src/components/sections/DreamStateSection.tsx", "utf8");
+    const text = JSON.stringify(DREAM_STATE_CONTENT) + section;
+    expect(text).not.toMatch(/\d+%\+?\s*inbox/i);
+    expect(text).not.toMatch(/zero (domains|blacklisted)/i);
+    expect(text).not.toMatch(/\d+:1/);
+  });
+  it("tool pages do not claim a SOC 2 report or a fixed inbox placement rate", () => {
+    const text = JSON.stringify(TOOLS);
+    expect(text).not.toMatch(/SOC2 Type II report/i);
+    expect(text).not.toMatch(/95%\+ inbox/i);
+  });
+});
