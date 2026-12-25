@@ -253,15 +253,6 @@ export const PRICING_CONTENT = {
   title: "Simple, Transparent",
   titleHighlight: "Pricing",
   subtitle: "No hidden fees. No annual contracts. Scale up or down anytime.",
-  roiReframe: {
-    headline: "Think of it as an investment, not a cost",
-    examples: [
-      { label: "Google Workspace", cost: "$4/inbox", pipeline: "~$8,000/mo pipeline", roi: "46:1 return" },
-      { label: "Microsoft 365", cost: "$4.50/inbox", pipeline: "~$32,000/mo pipeline", roi: "58:1 return" },
-      { label: "Microsoft Azure", cost: "$3.90/inbox", pipeline: "~$80,000/mo pipeline", roi: "Scale unlocked" },
-    ],
-    footnote: "Based on average cold email reply rates and meeting-to-pipeline conversion across coldBirds customers.",
-  },
   competitorComparison: {
     title: "What others charge extra for, we include free",
     items: [

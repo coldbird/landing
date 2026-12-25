@@ -3,11 +3,11 @@ import { SalesButton } from "@/components/ui/SalesButton";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PRICING_CONTENT, PRICING_TIERS } from "@/config/content";
-import { Check, TrendingUp, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import Image from "next/image";
 
 export function PricingSection(): React.JSX.Element {
-  const { competitorComparison, roiReframe } = PRICING_CONTENT;
+  const { competitorComparison } = PRICING_CONTENT;
 
   return (
     <Section id="pricing" className="bg-white py-24">
@@ -18,31 +18,6 @@ export function PricingSection(): React.JSX.Element {
           subtitle={PRICING_CONTENT.subtitle}
           centered
         />
-
-        {/* ROI Reframe — price as investment, not cost */}
-        <div className="reveal-scale mx-auto mt-12 max-w-3xl rounded-2xl border border-brand/10 bg-brand/5 p-8">
-          <h3 className="text-center text-lg font-bold text-black">
-            {roiReframe.headline}
-          </h3>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            {roiReframe.examples.map((ex) => (
-              <div key={ex.label} className="rounded-xl bg-white p-5 text-center shadow-sm">
-                <p className="text-xs font-medium text-gray-500">{ex.label}</p>
-                <p className="mt-2 text-sm text-gray-600">
-                  <span className="font-semibold text-black">{ex.cost}</span> spent
-                </p>
-                <div className="mx-auto my-2 flex h-6 w-6 items-center justify-center rounded-full bg-green-100">
-                  <TrendingUp size={12} className="text-green-600" />
-                </div>
-                <p className="text-sm font-semibold text-green-700">{ex.pipeline}</p>
-                <p className="mt-1 text-xs font-bold text-brand">{ex.roi}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-center text-xs text-gray-400">
-            {roiReframe.footnote}
-          </p>
-        </div>
 
         {/* Pricing Cards */}
         <div className="stagger-children mt-16 grid gap-8 lg:grid-cols-3">
