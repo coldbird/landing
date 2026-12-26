@@ -69,7 +69,7 @@ coldBirds provides 21 tools for cold email professionals:
 - **DMARC Report Analyzer** (https://www.coldbirds.com/tools/dmarc-report-analyzer): Upload a DMARC aggregate XML report and get a visual breakdown of pass/fail sources, unauthorized senders, and policy enforcement status.
 - **Email Deliverability Score** (https://www.coldbirds.com/tools/email-deliverability-score): Enter your sending domain and get a 0-100 deliverability score based on live DNS checks for SPF, DKIM, DMARC, MX, MTA-STS, BIMI, and A records.
 - **Lead Volume Capacity Planner** (https://www.coldbirds.com/tools/lead-volume-capacity-planner): Reverse-engineer from your revenue target to the exact number of emails, mailboxes, domains, and SDRs needed per month.
-- **GDPR Cold Email Checker** (https://www.coldbirds.com/tools/gdpr-cold-email-checker): Answer 12 questions about your cold email practices and get a GDPR compliance verdict with per-article citations and fix recommendations.
+- **GDPR Cold Email Checker** (https://www.coldbirds.com/tools/gdpr-cold-email-checker): Answer 12 questions about your cold email practices and get a score and verdict, with the GDPR article behind each answer. General guidance, not legal advice; no fix recommendations.
 - **ICP Finder** (https://www.coldbirds.com/tools/icp-finder): Guided 7-step framework to define the problem you solve, score candidate customer segments across 10 criteria, and build a downloadable Ideal Customer Profile with buyer personas, GTM plan, and a 90-day action plan.
 
 ## Blog
