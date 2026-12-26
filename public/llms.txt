@@ -55,8 +55,8 @@ coldBirds provides 21 tools for cold email professionals:
 - **DNS Record Generator** (https://www.coldbirds.com/tools/dns-record-generator): Generate SPF, DKIM, DMARC, and MX records for Google Workspace, Microsoft 365, and Azure with copy-paste instructions for Cloudflare, GoDaddy, Namecheap, and Route53.
 - **Mailbox Calculator** (https://www.coldbirds.com/tools/mailbox-calculator): Calculate how many mailboxes and domains you need based on SDR count, daily email volume, and target meetings.
 - **Cold Email ROI Calculator** (https://www.coldbirds.com/tools/cold-email-roi-calculator): Calculate ROI, cost per meeting, payback period, and pipeline value from your cold email infrastructure spend.
-- **Domain Health Checker** (https://www.coldbirds.com/tools/domain-health-checker): Check SPF, DKIM, DMARC, MX, PTR, blacklist, MTA-STS, and BIMI configuration for any domain with fix recommendations.
-- **Blacklist Checker** (https://www.coldbirds.com/tools/blacklist-checker): Check if your domain or IP is listed on 25+ email blacklists including Spamhaus, Barracuda, SpamCop, and SORBS.
+- **Domain Health Checker** (https://www.coldbirds.com/tools/domain-health-checker): Demo preview of a domain health score (SPF, DKIM, DMARC, MX, PTR, blacklist). Results are simulated, not a live DNS lookup.
+- **Blacklist Checker** (https://www.coldbirds.com/tools/blacklist-checker): Demo preview of a blacklist check across 25 lists including Spamhaus, Barracuda, SpamCop, and SORBS. Results are simulated, not a live lookup.
 - **Email Header Analyzer** (https://www.coldbirds.com/tools/email-header-analyzer): Parse raw email headers to extract routing hops, authentication results (SPF/DKIM/DMARC), TLS status, and spam scores.
 - **Warmup Schedule Planner** (https://www.coldbirds.com/tools/warmup-schedule-planner): Generate a 28-day mailbox warmup schedule with daily volume targets, phase tracking, and risk indicators.
 - **Infrastructure Cost Comparison** (https://www.coldbirds.com/tools/infrastructure-cost-calculator): Compare monthly costs across coldBirds, Maildoso, Mailforge, Instantly, ScaledMail, and DIY Google Workspace including hidden costs.

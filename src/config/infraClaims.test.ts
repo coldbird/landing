@@ -41,3 +41,14 @@ describe("/infra pricing copy", () => {
     expect(text).not.toMatch(/across coldBirds customers/i);
   });
 });
+
+describe("demo tool pages say their results are simulated", () => {
+  it("domain health and blacklist tools do not claim live checks or 100+ lists", () => {
+    for (const slug of ["domain-health-checker", "blacklist-checker"]) {
+      const tool = TOOLS.find((t) => t.slug === slug)!;
+      const text = `${tool.seoTitle} ${tool.seoDescription} ${tool.description} ${tool.shortDescription}`;
+      expect(text).toMatch(/simulated|demo/i);
+      expect(text).not.toMatch(/100\+|instant|actionable/i);
+    }
+  });
+});
