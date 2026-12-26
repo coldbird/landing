@@ -468,7 +468,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/configure-spf-dkim-cold-email.jpg",
     relatedBlogs: ["cold-email-infrastructure-stack-components", "smtp-servers-cold-email-guide", "what-is-cold-email-infrastructure"],
     conversionHook:
-      "Manual DNS configuration is error-prone and time-consuming — especially at scale. coldBirds auto-configures SPF, DKIM, and DMARC the moment you register a domain.",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
     ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sofia", "raj", "emma", "lena"],
@@ -1611,7 +1611,7 @@ export const BLOGS: readonly BlogDefinition[] = [
       "email-warmup-cold-email-guide",
     ],
     conversionHook:
-      "coldBirds tracks inbox rate, spam rate and replies per mailbox, lets you set your own inbox-rate threshold, and can auto-suspend degraded mailboxes once you switch that on.",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
     ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
@@ -1690,7 +1690,7 @@ export const BLOGS: readonly BlogDefinition[] = [
       "when-to-pause-cold-email-mailbox-health-thresholds",
     ],
     conversionHook:
-      "coldBirds sets up DNS for your sending domains on Cloudflare: nameservers, SPF and DMARC, plus a redirect to your main site.",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
     ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],

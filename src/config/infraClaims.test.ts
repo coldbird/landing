@@ -77,7 +77,7 @@ describe("blog call-to-action boxes match the current offer", () => {
   });
   it("no hook uses the old isolation, VA or stack-consolidation claims", () => {
     for (const hook of hooks) {
-      expect(hook).not.toMatch(/1:1:1:3|dedicated VA|VA support|20 isolated|bot networks|\$2,100|unifies|per-client isolation/i);
+      expect(hook).not.toMatch(/1:1:1:3|dedicated VA|VA support|20 isolated|bot networks|\$2,100|unifies|per-client isolation|auto-configures|the moment you register|auto-suspend|inbox-rate threshold|on Cloudflare|bulk warmup|real Google Workspace/i);
     }
   });
   it("the button says the 15-day free trial, not the old 20 isolated mailboxes", () => {
