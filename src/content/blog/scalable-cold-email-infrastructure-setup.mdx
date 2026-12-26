@@ -4,7 +4,7 @@ Most cold email infrastructure setups are built for today. The domain you regist
 
 Scalable infrastructure is built differently from the start. This guide shows you the architecture decisions that support 10 mailboxes as cleanly as they support 1,000.
 
-![Scalable mailbox fleet view in coldBirds — showing 300+ isolated mailboxes across clients with health indicators, warmup status, and provider breakdown in a single management screen](/assets/dashboard/see-mailboxes.png)
+![Scalable mailbox fleet view in coldBirds — showing mailboxes with health indicators, warmup status, and provider breakdown in a single management screen](/assets/dashboard/see-mailboxes.png)
 
 ---
 
@@ -140,7 +140,7 @@ Scalable monitoring infrastructure:
 
 **Weekly fleet reports**: Automated email/dashboard report showing fleet health summary, warmup progress per new client, and any incidents from the past week.
 
-![Fleet health monitoring at scale — automated 6-hour scan results showing inbox placement rates, blacklist checks, and auto-suspend events across a 300+ mailbox fleet with zero manual intervention](/assets/dashboard/runnig-health-checks.png)
+![Fleet health monitoring at scale — automated 6-hour scan results showing inbox placement rates, blacklist checks, and auto-suspend events across your mailboxes](/assets/dashboard/runnig-health-checks.png)
 
 <Callout type="warning">
 Do not build your monitoring on "I check Postmaster Tools every morning." At 10 clients, this breaks the moment you take a vacation. At 30 clients, it's the bottleneck on your growth.
@@ -234,7 +234,7 @@ At 100+ mailboxes, infrastructure management needs clear ownership:
 |---|---|
 | 0 → 10 mailboxes | Set up any managed platform; auto DNS; bulk warmup |
 | 10 → 50 mailboxes | Confirm per-mailbox IP isolation; add monitoring dashboard |
-| 50 → 200 mailboxes | Fleet dashboard; automated monitoring alerts; dedicated VA |
+| 50 → 200 mailboxes | Fleet dashboard; automated monitoring alerts; an ops person |
 | 200 → 500 mailboxes | API-driven provisioning; role-based access; white-labeling |
 | 500+ mailboxes | Enterprise SLA; dedicated account manager; custom integrations |
 

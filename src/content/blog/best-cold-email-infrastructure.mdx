@@ -37,14 +37,11 @@ The best cold email infrastructure in 2026 combines dedicated per-mailbox IP iso
 - 3+ sequencer integrations
 - Sub-24-hour client onboarding
 
-**coldBirds** is the only provider in the market that ships all of these simultaneously:
-- 1:1:1:3 isolation (1 workspace + 1 domain + 1 IP per 3 mailboxes)
-- Auto DNS on every provisioned domain
-- 6-hour health scanning with automatic suspension
-- Dedicated VA included with every account (human concierge + platform management)
-- 4 sequencer integrations: Instantly, Smartlead, PlusVibe, Email Bison
-- Bulk warmup applied simultaneously to all mailboxes
-- Unified dashboard for domains, warmup, analytics, replies, and meeting bookings
+**coldBirds** is a cold email sequencer. It covers these parts of the list:
+- SPF, DKIM and DMARC configured for you, no DNS work
+- Adaptive warmup with inbox-versus-spam placement analytics
+- Always-on mailbox SMTP, IMAP and DNS health checks, auto-flagged when something degrades
+- One inbox (Unibox) that catches every reply
 
 **Best for**: Agencies (any size), enterprise SDR teams, solo operators who need production-grade reliability without technical overhead.
 
@@ -97,13 +94,12 @@ Buy Google Workspace direct, configure DNS manually, use a third-party warmup to
 <ComparisonTable
   headers={["Feature", "DIY Manual", "Shared IP Providers", "Dedicated Server", "Full-Stack Platform"]}
   rows={[
-    ["IP isolation model", "You control (dedicated if configured right)", "Shared pools ❌", "Per-customer (not per-mailbox)", "Per-mailbox 1:1:1:3 ✅"],
+    ["IP isolation model", "You control (dedicated if configured right)", "Shared pools ❌", "Per-customer (not per-mailbox)", "Varies by provider"],
     ["DNS auto-config", "❌ Manual", "❌ Manual", "❌ Manual", "✅ Automatic"],
     ["Warmup included", "❌ Separate tool needed", "⚠️ Add-on", "⚠️ Add-on", "✅ Bulk warmup included"],
     ["Health monitoring freq.", "Manual (when you remember)", "Daily at best", "Daily, server level", "Every 6 hours, mailbox level ✅"],
     ["Auto-suspend on degradation", "❌", "❌", "❌", "✅"],
     ["Multi-client dashboard", "❌ Spreadsheets", "❌", "⚠️ Limited", "✅ Full"],
-    ["Dedicated VA", "❌", "❌", "❌", "✅ Included free"],
     ["Onboarding new client", "3–5 days (manual)", "1–2 days", "1–3 days", "Hours ✅"],
     ["Sequencer integrations", "Manual SMTP", "1–2", "1–2", "4 ✅"],
     ["Monthly cost (100 mailboxes)", "$6,500–$8,000 all-in", "$400–$700", "$600–$1,200", "$500–$1,000 ✅"],
@@ -161,7 +157,7 @@ Developer teams need to provision mailboxes, configure DNS, and trigger warmup v
 <h2 id="key-takeaways">Key Takeaways</h2>
 
 - In 2026, the quality gap between Tier 1 (full-stack isolated) and Tier 3 (shared IP) infrastructure is a 29-point inbox placement difference
-- The best cold email infrastructure provides 1:1:1:3 IP isolation, auto DNS, 6-hour monitoring, and auto-suspend — all automated
+- The best cold email infrastructure provides tight IP isolation, auto DNS, frequent monitoring, and auto-suspend — all automated
 - DIY manual infrastructure costs more than managed platforms at any scale when time is properly valued
 - Choose infrastructure based on your use case: agencies need client isolation and fleet dashboards; enterprises need team dashboards and CRM integration; solo operators need simplicity
 - Auto-suspend (not just alerts) is the differentiator between providers that prevent deliverability crises and those that notify you after damage is done
