@@ -56,3 +56,15 @@ describe("demo tool pages say their results are simulated", () => {
     expect(src).not.toMatch(/100\+/);
   });
 });
+
+describe("inbox placement and ICP tool pages", () => {
+  it("use real-query titles and the current 15-day trial CTA, not old mailbox offers", () => {
+    for (const slug of ["inbox-placement-test", "icp-finder"]) {
+      const tool = TOOLS.find((t) => t.slug === slug)!;
+      expect(tool.seoTitle).toBeTruthy();
+      expect(tool.seoDescription).toBeTruthy();
+      expect(tool.ctaText).toMatch(/15-day free trial/);
+      expect(tool.conversionHook).not.toMatch(/infrastructure|auto-suspends|20 free/i);
+    }
+  });
+});

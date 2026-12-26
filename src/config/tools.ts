@@ -449,8 +449,11 @@ export const TOOLS: readonly ToolDefinition[] = [
     slug: "inbox-placement-test",
     name: "Inbox Placement Tester",
     shortName: "Inbox Placement",
+    seoTitle: "Inbox Placement Test Tool: Gmail, Outlook, Yahoo, iCloud",
+    seoDescription:
+      "Send a test email to our seed mailboxes at Gmail, Outlook, Yahoo and iCloud, then see whether it landed in Primary, Promotions or Spam.",
     description:
-      "Send a test email to our seed addresses across Gmail, Outlook, Yahoo, and iCloud — then see exactly where it lands: Primary inbox, Promotions, Spam, or Not delivered. Actionable tips per provider.",
+      "Send a test email to our seed addresses across Gmail, Outlook, Yahoo, and iCloud — then see exactly where it lands: Primary inbox, Promotions, Spam, or Not delivered.",
     shortDescription:
       "Test where your emails actually land — Primary inbox, Promotions, Spam, or Not delivered — across major providers.",
     icon: Inbox,
@@ -465,8 +468,8 @@ export const TOOLS: readonly ToolDefinition[] = [
       "Gmail inbox test",
     ],
     conversionHook:
-      "coldBirds monitors inbox placement across providers every 6 hours for every mailbox — and auto-suspends mailboxes that start hitting spam.",
-    ctaText: "Get 20 Free Mailboxes with 6-Hour Monitoring →",
+      "A test shows one send. coldBirds checks the health of your connected mailboxes every 6 hours, so a drop shows up before your next campaign.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["domain-health-checker", "email-header-analyzer", "blacklist-checker"],
   },
@@ -602,6 +605,9 @@ export const TOOLS: readonly ToolDefinition[] = [
     slug: "icp-finder",
     name: "ICP Finder — Ideal Customer Profile Builder",
     shortName: "ICP Finder",
+    seoTitle: "ICP Finder: Free Ideal Customer Profile Builder",
+    seoDescription:
+      "Score your customer segments on 10 weighted criteria and build an ideal customer profile with buyer personas, a go-to-market plan and a 90-day action plan. Download it as a PDF.",
     description:
       "A guided 7-step consultant framework: define the value you create, list and score candidate segments across 10 weighted criteria, then auto-build a ranked Ideal Customer Profile with buyer personas, a go-to-market plan, key risks, and a 90-day action plan — all downloadable as a PDF report.",
     shortDescription:
@@ -619,8 +625,8 @@ export const TOOLS: readonly ToolDefinition[] = [
       "ICP builder",
     ],
     conversionHook:
-      "Now you know exactly who to target. coldBirds gives you the cold email infrastructure — isolated mailboxes and automatic warmup — to actually reach every decision-maker in your ICP at scale.",
-    ctaText: "Reach Your ICP with coldBirds →",
+      "Now you know who to target. coldBirds is the cold email sequencer to reach them: connect your mailboxes, build the campaign and send.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [
       "lead-volume-capacity-planner",
