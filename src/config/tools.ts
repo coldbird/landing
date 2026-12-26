@@ -568,10 +568,13 @@ export const TOOLS: readonly ToolDefinition[] = [
     slug: "gdpr-cold-email-checker",
     name: "GDPR Cold Email Legality Checker",
     shortName: "GDPR Checker",
+    seoTitle: "Cold Email GDPR Checker: 12 Questions, Free",
+    seoDescription:
+      "Is your cold email GDPR compliant? Answer 12 questions on recipient location, data source, opt-out and legitimate interest. Get a score and the GDPR article behind each answer. General guidance, not legal advice.",
     description:
-      "Answer 12 questions about your outreach (recipient location, data source, opt-out method, data processing basis) and get a pass/fail assessment per GDPR article with citations and remediation steps.",
+      "Answer 12 questions about your outreach (recipient location, data source, opt-out method, data processing basis) and get a score, a verdict and the GDPR article behind each answer. General guidance, not legal advice.",
     shortDescription:
-      "Check if your cold email outreach is GDPR-compliant with a guided questionnaire and per-article assessment.",
+      "Check your cold email outreach against GDPR with a 12-question checklist and a score per question, each tied to a GDPR article.",
     icon: ShieldQuestion,
     category: "compliance",
     priority: 20,
@@ -585,7 +588,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     ],
     conversionHook:
       "Check your outreach against GDPR, then run it from one place: coldBirds sets up SPF, DKIM and DMARC for the mailboxes you buy through it.",
-    ctaText: "Get GDPR-Ready Infrastructure →",
+    ctaText: "Book a Demo →",
     ctaHref: "https://www.coldbirds.com/book-a-demo",
     relatedTools: ["compliance-checker", "vendor-security-comparison", "sender-reputation-checker"],
   },
