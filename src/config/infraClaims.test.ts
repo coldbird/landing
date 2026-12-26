@@ -68,3 +68,19 @@ describe("inbox placement and ICP tool pages", () => {
     }
   });
 });
+
+describe("blog call-to-action boxes match the current offer", () => {
+  const blogs = readFileSync("src/config/blogs.ts", "utf8");
+  const hooks = [...blogs.matchAll(/conversionHook:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+  it("read every blog hook", () => {
+    expect(hooks.length).toBeGreaterThan(40);
+  });
+  it("no hook uses the old isolation, VA or stack-consolidation claims", () => {
+    for (const hook of hooks) {
+      expect(hook).not.toMatch(/1:1:1:3|dedicated VA|VA support|20 isolated|bot networks|\$2,100|unifies|per-client isolation/i);
+    }
+  });
+  it("the button says the 15-day free trial, not the old 20 isolated mailboxes", () => {
+    expect(blogs).not.toMatch(/Start Free with 20 Isolated Mailboxes/);
+  });
+});

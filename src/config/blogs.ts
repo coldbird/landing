@@ -85,8 +85,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-deliverability-guide.jpg",
     relatedBlogs: ["spf-dkim-dmarc-explained", "domain-reputation-management"],
     conversionHook:
-      "You can't fix deliverability with better copy — it starts with infrastructure. coldBirds' 1:1:1:3 isolation model, 6-hour health scanning, and auto-suspend protect your sender reputation before problems compound.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "raj"],
     tableOfContents: [
@@ -128,8 +128,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/what-is-cold-email-infrastructure.jpg",
     relatedBlogs: ["cold-email-infrastructure-stack-components", "configure-spf-dkim-cold-email", "email-warmup-cold-email-guide"],
     conversionHook:
-      "Building cold email infrastructure manually takes weeks and requires ongoing management. coldBirds provisions fully isolated, warmed, and DNS-authenticated mailboxes automatically.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah", "jessica", "priya", "emma", "lena"],
     tableOfContents: [
@@ -168,8 +168,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-providers.jpg",
     relatedBlogs: ["best-cold-email-infrastructure", "cold-email-infrastructure-vendor-evaluation", "cold-email-infrastructure-pricing"],
     conversionHook:
-      "Not all infrastructure providers are equal. coldBirds' 1:1:1:3 isolation model, auto DNS, and 6-hour health scanning set a new standard for what managed cold email infrastructure should look like.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "david", "marcus", "sarah", "jessica"],
     tableOfContents: [
@@ -207,8 +207,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-tools.jpg",
     relatedBlogs: ["tools-to-build-cold-email-infrastructure", "complete-cold-email-infrastructure-stack", "cold-email-infrastructure-stack-components"],
     conversionHook:
-      "Instead of managing 8 separate tools across your cold email infrastructure stack, coldBirds unifies domains, mailboxes, DNS, warmup, and monitoring into a single platform.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sofia", "priya", "sarah"],
     tableOfContents: [
@@ -245,8 +245,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-services.jpg",
     relatedBlogs: ["cold-email-infrastructure-providers", "cold-email-infrastructure-vendor-evaluation", "cold-email-infrastructure-pricing"],
     conversionHook:
-      "A real cold email infrastructure service does more than provision mailboxes. coldBirds includes dedicated VA support, 6-hour health scanning, and auto-DNS configuration — not just account provisioning.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "jessica", "david", "marcus", "emma"],
     tableOfContents: [
@@ -280,8 +280,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-for-agencies.jpg",
     relatedBlogs: ["agency-cold-email-infrastructure-scaling", "cold-email-infrastructure-for-agencies", "scalable-cold-email-infrastructure-setup"],
     conversionHook:
-      "coldBirds was built for agencies — per-client isolation, instant provisioning, bulk warmup, and a unified dashboard across all client accounts. Scale without sacrificing deliverability.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "david", "marcus"],
     tableOfContents: [
@@ -317,8 +317,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/best-cold-email-infrastructure.jpg",
     relatedBlogs: ["cold-email-infrastructure-providers", "cold-email-infrastructure-vendor-evaluation", "cold-email-infrastructure-high-deliverability"],
     conversionHook:
-      "The best cold email infrastructure isolates every client, automates DNS, and monitors mailbox health continuously. coldBirds delivers all three at a price that scales with your growth.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "sarah", "jessica", "lena"],
     tableOfContents: [
@@ -355,8 +355,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/how-to-choose-cold-email-infrastructure-provider.jpg",
     relatedBlogs: ["cold-email-infrastructure-vendor-evaluation", "cold-email-infrastructure-buyers-guide", "cold-email-infrastructure-providers"],
     conversionHook:
-      "Once you know what to evaluate, the right provider stands out clearly. coldBirds offers the isolation depth, automation, and monitoring that meet every criterion on this checklist.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "jessica", "marcus", "emma", "lena"],
     tableOfContents: [
@@ -393,8 +393,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-buyers-guide.jpg",
     relatedBlogs: ["how-to-choose-cold-email-infrastructure-provider", "cold-email-infrastructure-pricing", "cold-email-infrastructure-vendor-evaluation"],
     conversionHook:
-      "Armed with this buyer's guide, you'll recognize the right infrastructure instantly. Start with coldBirds' free trial — 20 mailboxes, fully isolated, no sales call required.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "jessica", "marcus", "sarah", "emma", "lena"],
     tableOfContents: [
@@ -431,8 +431,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/scalable-cold-email-infrastructure-setup.jpg",
     relatedBlogs: ["agency-cold-email-infrastructure-scaling", "cold-email-infrastructure-for-agencies", "cold-email-infrastructure-lead-generation"],
     conversionHook:
-      "Scaling without the right foundation creates exponential problems. coldBirds' isolation model scales cleanly — each new mailbox gets its own IP and domain allocation, protecting the full pool.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "marcus", "sofia", "priya"],
     tableOfContents: [
@@ -469,7 +469,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     relatedBlogs: ["cold-email-infrastructure-stack-components", "smtp-servers-cold-email-guide", "what-is-cold-email-infrastructure"],
     conversionHook:
       "Manual DNS configuration is error-prone and time-consuming — especially at scale. coldBirds auto-configures SPF, DKIM, and DMARC the moment you register a domain.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sofia", "raj", "emma", "lena"],
     tableOfContents: [
@@ -506,8 +506,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/tools-to-build-cold-email-infrastructure.jpg",
     relatedBlogs: ["cold-email-infrastructure-tools", "complete-cold-email-infrastructure-stack", "cold-email-infrastructure-b2b-outreach"],
     conversionHook:
-      "Building a B2B cold email tool stack from scratch takes weeks and costs $2,100+/month. coldBirds consolidates the full infrastructure stack into one managed platform.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "priya", "sofia", "raj"],
     tableOfContents: [
@@ -544,8 +544,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/improve-email-deliverability-cold-email.jpg",
     relatedBlogs: ["cold-email-deliverability-guide", "cold-email-infrastructure-inbox-placement", "monitor-optimize-cold-email-infrastructure"],
     conversionHook:
-      "Infrastructure is the foundation of deliverability. coldBirds' 1:1:1:3 isolation and 6-hour health scanning address the most impactful deliverability factors automatically.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "raj", "emma", "lena"],
     tableOfContents: [
@@ -580,8 +580,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/email-warmup-cold-email-guide.jpg",
     relatedBlogs: ["best-domain-warmup-tools", "cold-email-deliverability-guide", "improve-email-deliverability-cold-email"],
     conversionHook:
-      "Manual warmup takes 28 days per mailbox. coldBirds applies bulk warmup simultaneously across all mailboxes using a real Google Workspace and Microsoft 365 network.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah", "jessica"],
     tableOfContents: [
@@ -619,8 +619,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/best-email-sending-services-cold-email.jpg",
     relatedBlogs: ["email-delivery-services-cold-email-campaigns", "cold-email-infrastructure-providers", "best-cold-email-infrastructure"],
     conversionHook:
-      "The right sending service is only part of the equation. coldBirds provisions Google Workspace and Microsoft 365 mailboxes with 1:1:1:3 isolation so reputation events stay contained.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "sarah", "jessica", "lena"],
     tableOfContents: [
@@ -655,8 +655,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/best-domain-warmup-tools.jpg",
     relatedBlogs: ["email-warmup-cold-email-guide", "cold-email-deliverability-guide", "improve-email-deliverability-cold-email"],
     conversionHook:
-      "Warmup network quality determines warmup outcomes. coldBirds uses only real Google Workspace and Microsoft 365 accounts — never bot networks or seed addresses.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "carlos", "sarah"],
     tableOfContents: [
@@ -691,8 +691,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-planning.jpg",
     relatedBlogs: ["what-is-cold-email-infrastructure", "scalable-cold-email-infrastructure-setup", "cold-email-infrastructure-buyers-guide"],
     conversionHook:
-      "The hardest mistakes to fix are the architectural ones. coldBirds' 1:1:1:3 isolation model was designed from the ground up so every mailbox starts with the right architecture.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sofia", "priya", "marcus"],
     tableOfContents: [
@@ -728,8 +728,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-beginners.jpg",
     relatedBlogs: ["what-is-cold-email-infrastructure", "email-warmup-cold-email-guide", "configure-spf-dkim-cold-email"],
     conversionHook:
-      "You don't need to understand every technical detail to launch with great deliverability. coldBirds handles the infrastructure while you focus on the campaigns.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["raj", "jessica", "sarah"],
     tableOfContents: [
@@ -765,8 +765,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/agency-cold-email-infrastructure-scaling.jpg",
     relatedBlogs: ["cold-email-infrastructure-for-agencies", "scalable-cold-email-infrastructure-setup", "cold-email-infrastructure-planning"],
     conversionHook:
-      "coldBirds was built specifically for agency scaling — per-client isolation, bulk provisioning, and unified dashboard management across all client accounts.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "david", "marcus"],
     tableOfContents: [
@@ -801,8 +801,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-trends-2026.jpg",
     relatedBlogs: ["best-cold-email-infrastructure", "cold-email-infrastructure-compliance-us", "monitor-optimize-cold-email-infrastructure"],
     conversionHook:
-      "The trends favoring isolation, automation, and compliance all point to infrastructure platforms like coldBirds as the foundation for sustainable cold email in 2026.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "marcus", "lena", "emma", "sofia"],
     tableOfContents: [
@@ -839,8 +839,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/complete-cold-email-infrastructure-stack.jpg",
     relatedBlogs: ["cold-email-infrastructure-stack-components", "what-is-cold-email-infrastructure", "cold-email-infrastructure-tools"],
     conversionHook:
-      "Managing 8 infrastructure layers manually across dozens of clients is unsustainable. coldBirds unifies all 8 layers into a single managed platform.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sofia", "priya", "marcus", "carlos"],
     tableOfContents: [
@@ -877,8 +877,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-pricing.jpg",
     relatedBlogs: ["affordable-cold-email-infrastructure-startups", "cold-email-infrastructure-buyers-guide", "cold-email-infrastructure-small-businesses"],
     conversionHook:
-      "Once you account for all hidden costs, managed platforms often cost less than DIY at scale. coldBirds includes VA support, warmup, monitoring, and DNS automation in one predictable price.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "jessica", "carlos"],
     tableOfContents: [
@@ -912,8 +912,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-software.jpg",
     relatedBlogs: ["cold-email-infrastructure-tools", "cold-email-infrastructure-buyers-guide", "complete-cold-email-infrastructure-stack"],
     conversionHook:
-      "Instead of evaluating 5 separate software categories, cold email infrastructure platforms like coldBirds unify them — with better integration and lower total cost.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "priya", "jessica", "sofia"],
     tableOfContents: [
@@ -948,8 +948,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-use-cases.jpg",
     relatedBlogs: ["cold-email-infrastructure-for-agencies", "cold-email-infrastructure-small-businesses", "affordable-cold-email-infrastructure-startups"],
     conversionHook:
-      "Every use case benefits from proper isolation and automated monitoring. coldBirds adjusts to your scale — from 20 mailboxes to 5,000+.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah", "jessica", "sofia", "marcus", "lena"],
     tableOfContents: [
@@ -986,8 +986,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-vendor-evaluation.jpg",
     relatedBlogs: ["how-to-choose-cold-email-infrastructure-provider", "cold-email-infrastructure-buyers-guide", "best-cold-email-infrastructure"],
     conversionHook:
-      "Run these 10 questions against any infrastructure vendor. coldBirds publishes transparent answers to all of them because the infrastructure holds up to scrutiny.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["marcus", "emma", "jessica", "lena", "david"],
     tableOfContents: [
@@ -1022,8 +1022,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-b2b-outreach.jpg",
     relatedBlogs: ["tools-to-build-cold-email-infrastructure", "best-email-sending-services-cold-email", "configure-spf-dkim-cold-email"],
     conversionHook:
-      "B2B deliverability is harder than consumer — but fixable with the right infrastructure. coldBirds' 1:1:1:3 isolation and dedicated IPs address enterprise spam filter challenges directly.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "priya", "marcus", "sofia"],
     tableOfContents: [
@@ -1058,8 +1058,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-lead-generation.jpg",
     relatedBlogs: ["scalable-cold-email-infrastructure-setup", "crm-cold-email-infrastructure-integration", "cold-email-infrastructure-analytics-tracking"],
     conversionHook:
-      "Lead generation at scale requires infrastructure that isolates campaign risk. coldBirds' per-workspace isolation ensures one bad campaign doesn't burn your full domain pool.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "carlos", "sarah", "priya", "jessica"],
     tableOfContents: [
@@ -1093,8 +1093,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/email-delivery-services-cold-email-campaigns.jpg",
     relatedBlogs: ["best-email-sending-services-cold-email", "cold-email-infrastructure-providers", "cold-email-infrastructure-high-deliverability"],
     conversionHook:
-      "The delivery service is the foundation — but isolation and monitoring determine long-term performance. coldBirds pairs Google Workspace and Microsoft 365 with 1:1:1:3 isolation for maximum deliverability.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "lena", "jessica", "carlos"],
     tableOfContents: [
@@ -1128,8 +1128,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-analytics-tracking.jpg",
     relatedBlogs: ["monitor-optimize-cold-email-infrastructure", "cold-email-infrastructure-inbox-placement", "crm-cold-email-infrastructure-integration"],
     conversionHook:
-      "coldBirds surfaces infrastructure health data automatically — domain reputation, blacklist status, and warmup progress — so you can act on signals before they become problems.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["priya", "mike", "marcus", "sofia", "sarah"],
     tableOfContents: [
@@ -1163,8 +1163,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-high-deliverability.jpg",
     relatedBlogs: ["cold-email-deliverability-guide", "improve-email-deliverability-cold-email", "cold-email-infrastructure-inbox-placement"],
     conversionHook:
-      "The infrastructure decisions that drive deliverability are isolation depth, warmup network quality, and monitoring frequency. coldBirds optimizes all three.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "lena", "emma", "carlos", "sarah"],
     tableOfContents: [
@@ -1198,8 +1198,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/affordable-cold-email-infrastructure-startups.jpg",
     relatedBlogs: ["cold-email-infrastructure-pricing", "cold-email-infrastructure-small-businesses", "cold-email-infrastructure-beginners"],
     conversionHook:
-      "Start small, scale predictably. coldBirds offers a free trial with 20 isolated mailboxes — no commitment required to validate that the infrastructure works for your use case.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["raj", "jessica"],
     tableOfContents: [
@@ -1233,8 +1233,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-small-businesses.jpg",
     relatedBlogs: ["affordable-cold-email-infrastructure-startups", "cold-email-infrastructure-beginners", "cold-email-infrastructure-services"],
     conversionHook:
-      "For small businesses without dedicated IT, managed infrastructure makes more sense than DIY. coldBirds handles setup, monitoring, and maintenance so your team focuses on selling.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["raj", "jessica", "sarah"],
     tableOfContents: [
@@ -1268,8 +1268,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-inbox-placement.jpg",
     relatedBlogs: ["cold-email-infrastructure-high-deliverability", "monitor-optimize-cold-email-infrastructure", "improve-email-deliverability-cold-email"],
     conversionHook:
-      "Infrastructure isolation is the single biggest driver of inbox placement at scale. coldBirds' 1:1:1:3 model ensures one reputation problem never spreads to your full mailbox pool.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sarah", "lena", "emma"],
     tableOfContents: [
@@ -1303,8 +1303,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-stack-components.jpg",
     relatedBlogs: ["complete-cold-email-infrastructure-stack", "what-is-cold-email-infrastructure", "cold-email-infrastructure-tools"],
     conversionHook:
-      "Every component in this stack can be automated. coldBirds handles domain provisioning, mailbox setup, DNS configuration, warmup, and monitoring as one integrated system.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "sofia", "priya", "marcus", "carlos"],
     tableOfContents: [
@@ -1341,8 +1341,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/crm-cold-email-infrastructure-integration.jpg",
     relatedBlogs: ["cold-email-infrastructure-analytics-tracking", "cold-email-infrastructure-lead-generation", "cold-email-infrastructure-b2b-outreach"],
     conversionHook:
-      "CRM integration starts with reliable infrastructure data. coldBirds' sequencer integrations (Instantly, Smartlead, PlusVibe, Email Bison) pass campaign data to your CRM automatically.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["priya", "sarah", "jessica", "mike"],
     tableOfContents: [
@@ -1378,8 +1378,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/cold-email-infrastructure-compliance-us.jpg",
     relatedBlogs: ["cold-email-infrastructure-vendor-evaluation", "cold-email-infrastructure-trends-2026", "cold-email-infrastructure-small-businesses"],
     conversionHook:
-      "Compliance infrastructure (suppression lists, opt-out automation, audit trails) is as important as deliverability infrastructure. coldBirds includes both.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["emma", "lena", "marcus", "mike"],
     tableOfContents: [
@@ -1414,8 +1414,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/smtp-servers-cold-email-guide.jpg",
     relatedBlogs: ["configure-spf-dkim-cold-email", "cold-email-infrastructure-stack-components", "cold-email-infrastructure-beginners"],
     conversionHook:
-      "SMTP configuration is the foundation of your sending setup. coldBirds handles Google Workspace and Microsoft 365 SMTP configuration automatically — no manual setup required.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["sofia", "mike", "raj", "priya"],
     tableOfContents: [
@@ -1450,8 +1450,8 @@ export const BLOGS: readonly BlogDefinition[] = [
     featuredImage: "/blog/monitor-optimize-cold-email-infrastructure.jpg",
     relatedBlogs: ["cold-email-infrastructure-analytics-tracking", "cold-email-infrastructure-inbox-placement", "configure-spf-dkim-cold-email"],
     conversionHook:
-      "Manual infrastructure monitoring can't keep pace with 500+ mailboxes. coldBirds scans every mailbox every 6 hours and auto-suspends degraded accounts before they impact your delivery.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "priya", "emma", "marcus", "carlos"],
     tableOfContents: [
@@ -1493,7 +1493,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     ],
     conversionHook:
       "coldBirds analytics flag Apple-proxied opens and report per sequence and per mailbox, so you can see replies and engagement side by side.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
     tableOfContents: [
@@ -1533,7 +1533,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     ],
     conversionHook:
       "coldBirds sequences include business-day-aware delays and timezone-correct sending, so a 3-day wait means 3 working days and each prospect gets your email at their local hour.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
     tableOfContents: [
@@ -1573,7 +1573,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     ],
     conversionHook:
       "coldBirds' Unibox scans connected mailboxes every 15 minutes, matches replies by thread and pauses the sequence the moment a prospect replies.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
     tableOfContents: [
@@ -1612,7 +1612,7 @@ export const BLOGS: readonly BlogDefinition[] = [
     ],
     conversionHook:
       "coldBirds tracks inbox rate, spam rate and replies per mailbox, lets you set your own inbox-rate threshold, and can auto-suspend degraded mailboxes once you switch that on.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
     tableOfContents: [
@@ -1690,8 +1690,8 @@ export const BLOGS: readonly BlogDefinition[] = [
       "when-to-pause-cold-email-mailbox-health-thresholds",
     ],
     conversionHook:
-      "coldBirds sets up DNS for your sending domains on Cloudflare: nameservers, SPF and DMARC, plus a redirect to your main site, and a free dedicated VA helps with onboarding and DNS setup.",
-    ctaText: "Start Free with 20 Isolated Mailboxes →",
+      "coldBirds sets up DNS for your sending domains on Cloudflare: nameservers, SPF and DMARC, plus a redirect to your main site.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     icpRelevance: ["mike", "raj", "sarah"],
     tableOfContents: [
