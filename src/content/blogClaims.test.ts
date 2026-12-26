@@ -19,7 +19,7 @@ describe("blog body text about coldBirds", () => {
   it("never says coldBirds includes a dedicated VA or is the only provider with 1:1:1:3 isolation", () => {
     for (const file of files) {
       const src = readFileSync(join(DIR, file), "utf8");
-      expect({ file, bad: /dedicated VA included|Included \(dedicated VA\)|Free with every account|No competitor offers this level of isolation|coldBirds uses (a )?1:1:1:3/i.test(src) }).toEqual({ file, bad: false });
+      expect({ file, bad: /dedicated VA included|Included \(dedicated VA\)|Free with every account|No competitor offers this level of isolation|coldBirds uses (a )?1:1:1:3|Auto DNS on every provisioned domain|Unified dashboard for domains/i.test(src) }).toEqual({ file, bad: false });
     }
   });
 });
