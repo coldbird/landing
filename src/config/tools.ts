@@ -204,10 +204,13 @@ export const TOOLS: readonly ToolDefinition[] = [
     slug: "domain-health-checker",
     name: "Email Domain Health Checker",
     shortName: "Domain Health",
+    seoTitle: "Email Domain Health Check: SPF, DKIM, DMARC (Demo)",
+    seoDescription:
+      "Preview a 0–100 email domain health score covering SPF, DKIM, DMARC, MX, PTR and blacklist checks. This is a demo with simulated results, not a live DNS lookup.",
     description:
-      "Enter any domain for an instant audit of SPF, DKIM, DMARC, MX records, blacklist status, and overall deliverability health score (0–100). Colour-coded results with actionable fix recommendations.",
+      "Enter a domain to preview a 0–100 health score for SPF, DKIM, DMARC, MX records, PTR and blacklist status. The results are simulated for this demo and are not a live DNS lookup.",
     shortDescription:
-      "Get an instant health score for any email domain — SPF, DKIM, DMARC, MX records, and blacklist status.",
+      "Demo preview of an email domain health score: SPF, DKIM, DMARC, MX records, and blacklist status (simulated results).",
     icon: ShieldCheck,
     category: "deliverability",
     priority: 6,
@@ -229,10 +232,13 @@ export const TOOLS: readonly ToolDefinition[] = [
     slug: "blacklist-checker",
     name: "Email Blacklist Checker",
     shortName: "Blacklist Checker",
+    seoTitle: "Email Blacklist Checker: Domain & IP Lookup (Demo)",
+    seoDescription:
+      "Preview a blacklist check of a domain or IP against 25 lists such as Spamhaus, Barracuda, SpamCop and SORBS. Demo with simulated results, not a live DNSBL lookup.",
     description:
-      "Enter a domain or IP address and check against 100+ email blacklists including Spamhaus, SORBS, Barracuda, and SpamCop. See which lists you're on with delisting instructions for each.",
+      "Enter a domain or IP address to preview a check against 25 email blacklists including Spamhaus, SORBS, Barracuda, and SpamCop. The results are simulated for this demo, not a live DNSBL lookup.",
     shortDescription:
-      "Check your domain or IP against 100+ email blacklists with delisting instructions.",
+      "Demo preview of a domain or IP blacklist check across 25 lists (simulated results).",
     icon: Globe,
     category: "deliverability",
     priority: 7,

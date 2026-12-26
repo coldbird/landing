@@ -80,7 +80,7 @@ export function BlacklistChecker(): React.JSX.Element {
   return (
     <div className="mx-auto max-w-3xl">
       <div className="mb-6 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
-        <strong>Note:</strong> This is a demo version with simulated results. Real DNSBL lookups across 100+ blacklists will be available soon.
+        <strong>Note:</strong> This is a demo with simulated results across 25 lists. It does not run live DNSBL lookups.
       </div>
 
       {/* Input */}
