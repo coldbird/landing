@@ -5,10 +5,11 @@ import type { ToolDefinition } from "@/config/tools";
 import { ArrowRight, Wrench } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { HUB_DESCRIPTION, HUB_TITLE } from "./hub-seo";
 
 export const metadata: Metadata = {
-  title: "Cold Email Tools — Deliverability, DNS, ROI & More",
-  description: `${TOOLS.length} tools for cold email professionals — check domain health, generate DNS records, calculate ROI, analyze subject lines, test inbox placement, and more. No signup required.`,
+  title: HUB_TITLE,
+  description: HUB_DESCRIPTION,
   alternates: { canonical: "/tools" },
   openGraph: {
     title: "Cold Email Tools | coldBirds",
