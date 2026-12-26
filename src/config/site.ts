@@ -4,7 +4,7 @@ export const SITE_CONFIG: SiteConfig = {
   name: "coldBirds",
   tagline: "Cold email infrastructure that protects your deliverability — on autopilot.",
   description:
-    "coldBirds provisions isolated mailboxes from Azure, Google Workspace & Outlook with dedicated IPs, auto DNS, 6-hour health monitoring, and a free dedicated VA per account.",
+    "coldBirds is an AI cold-email sequencer: one $20/month plan with every feature included, a 15-day free trial and no credit card.",
   url: "https://www.coldbirds.com",
 };
 

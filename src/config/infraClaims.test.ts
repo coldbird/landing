@@ -84,3 +84,12 @@ describe("blog call-to-action boxes match the current offer", () => {
     expect(blogs).not.toMatch(/Start Free with 20 Isolated Mailboxes/);
   });
 });
+
+describe("tools and blog index pages and site description match the current offer", () => {
+  const files = ["src/app/tools/page.tsx", "src/app/blog/page.tsx", "src/config/site.ts"];
+  it("no old VA, isolation or 20-free-mailboxes claims", () => {
+    for (const f of files) {
+      expect(readFileSync(f, "utf8")).not.toMatch(/dedicated VA|20 free mailboxes|20 Free Mailboxes|20 Mailboxes|provisions isolated/);
+    }
+  });
+});

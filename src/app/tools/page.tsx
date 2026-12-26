@@ -197,8 +197,8 @@ export default function ToolsIndexPage(): React.JSX.Element {
             These tools diagnose. coldBirds <span className="text-brand-accent">prevents.</span>
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-white/70">
-            Isolated mailboxes, dedicated IPs, auto DNS, 6-hour health monitoring, and a
-            free dedicated VA. Start with 20 free mailboxes — no credit card required.
+            coldBirds is an AI cold-email sequencer: one $20/month plan with every feature
+            included, a 15-day free trial and no credit card.
           </p>
           <Button
             href="https://sequencer.coldbirds.com/signup?trial=20"
@@ -206,7 +206,7 @@ export default function ToolsIndexPage(): React.JSX.Element {
             size="lg"
             external
           >
-            Claim 20 Free Mailboxes →
+            Start 15-day free trial →
           </Button>
         </Container>
       </section>
