@@ -119,12 +119,12 @@ export default function BlogIndexPage(): React.JSX.Element {
             Reading about it? <span className="text-brand-accent">Start using it.</span>
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-white/70">
-            coldBirds provisions isolated mailboxes with dedicated IPs, auto DNS, and
-            6-hour health monitoring — so your cold emails actually land.
+            coldBirds is an AI cold-email sequencer: one $20/month plan with every feature
+            included, a 15-day free trial and no credit card.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button href="https://sequencer.coldbirds.com/signup?trial=20" variant="secondary" size="lg" external>
-              Start Free — 20 Mailboxes
+              Start 15-day free trial
             </Button>
             <Button href="/book-a-demo" variant="outline" size="lg">
               Book a Demo
