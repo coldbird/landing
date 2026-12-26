@@ -51,4 +51,8 @@ describe("demo tool pages say their results are simulated", () => {
       expect(text).not.toMatch(/100\+|instant|actionable/i);
     }
   });
+  it("blacklist tool component does not promise 100+ lists", () => {
+    const src = readFileSync("src/components/tools/BlacklistChecker.tsx", "utf8");
+    expect(src).not.toMatch(/100\+/);
+  });
 });
