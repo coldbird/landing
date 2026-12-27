@@ -106,6 +106,7 @@ v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com
 - [MXToolbox](https://mxtoolbox.com) — Free SPF, DKIM, DMARC checker
 - [dnschecker.org](https://dnschecker.org) — Real-time DNS propagation checker
 - [Google's SPF record checker](https://toolbox.googleapps.com/apps/checkmx/) — Official Google verification
+- [coldBirds DNS Record Generator](/tools/dns-record-generator) — Free tool that builds the SPF, DKIM and DMARC records for one domain
 
 <Callout type="warning">
 40% of cold email senders have at least one DNS misconfiguration. Check all three records before any campaign launch. One broken record can cut inbox placement by 30–50%.
@@ -152,6 +153,7 @@ Deliverability monitoring is the most underinvested layer in most teams' stacks.
 - **[Google Postmaster Tools](https://postmaster.google.com)** — Domain reputation, IP reputation, spam rate, delivery errors. Free, but only covers Gmail (60%+ of inboxes)
 - **[Microsoft SNDS](https://sendersupport.olc.protection.outlook.com/snds/)** — Similar data for Outlook/Microsoft. Free.
 - **[MXToolbox Blacklist Check](https://mxtoolbox.com/blacklists.aspx)** — Checks against 100+ blacklists. Run this weekly.
+- **[coldBirds Sender Reputation Checker](/tools/sender-reputation-checker)** — Free demo score preview for a domain. It is a preview, not a live reputation lookup.
 
 **Platform monitoring (recommended):**
 Dedicated infrastructure platforms check mailbox health every 6 hours and auto-suspend degraded mailboxes before damage compounds. This is fundamentally different from checking Postmaster Tools once a week.
