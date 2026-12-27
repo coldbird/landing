@@ -341,7 +341,7 @@ export function SendingLimitsTable(): React.JSX.Element {
             <span className="shrink-0 text-brand-accent">✓</span>
             <span>
               <strong className="text-white">Use dedicated IPs</strong> — shared IPs pool risk from
-              other senders. coldBirds&apos; 1:1:1:3 isolation gives you a dedicated IP per 3 mailboxes.
+              other senders. Check who else sends from the IP before you commit to a provider.
             </span>
           </li>
         </ul>
