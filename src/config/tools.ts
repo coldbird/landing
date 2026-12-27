@@ -159,8 +159,8 @@ export const TOOLS: readonly ToolDefinition[] = [
       "mailbox to domain ratio cold email",
     ],
     conversionHook:
-      "On coldBirds' Growth plan — DNS auto-configured, warmup included, and health monitoring every 6 hours.",
-    ctaText: "Claim 20 Free Mailboxes to Start →",
+      "coldBirds is $20/month with everything included: 15-day free trial, no credit card.",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: [
       "cold-email-roi-calculator",
@@ -224,7 +224,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     ],
     conversionHook:
       "coldBirds auto-configures SPF/DKIM/DMARC and monitors health every 6 hours — so you never score low again.",
-    ctaText: "Start with 20 Free Mailboxes →",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["blacklist-checker", "dns-record-generator", "sender-reputation-checker"],
   },
@@ -494,7 +494,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     ],
     conversionHook:
       "Even a perfectly written email fails if it lands in spam. coldBirds' infrastructure ensures your emails reach the primary inbox — so your copy actually gets read.",
-    ctaText: "Get 20 Free Mailboxes →",
+    ctaText: "Start 15-day free trial →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["subject-line-analyzer", "compliance-checker", "inbox-placement-test"],
   },

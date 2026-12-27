@@ -101,3 +101,14 @@ describe("tool page conversion hooks and CTAs", () => {
     expect(text).not.toMatch(/#isolation/);
   });
 });
+
+describe("tool page buttons and hooks use the current offer", () => {
+  it("no '20 Free Mailboxes' button and no 'Growth plan' hook", () => {
+    const text = JSON.stringify(TOOLS.map((t) => [t.conversionHook, t.ctaText]));
+    expect(text).not.toMatch(/20 Free Mailboxes|Growth plan/i);
+  });
+  it("sender reputation checker tips do not claim 1 mailbox : 1 domain : 1 IP isolation", () => {
+    const src = readFileSync("src/components/tools/SenderReputationChecker.tsx", "utf8");
+    expect(src).not.toMatch(/1 mailbox : 1 domain : 1 IP/);
+  });
+});

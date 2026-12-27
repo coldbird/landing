@@ -248,7 +248,7 @@ export function SenderReputationChecker(): React.JSX.Element {
               </li>
               <li className="flex gap-2">
                 <ShieldCheck size={16} className="mt-0.5 shrink-0 text-green-500" />
-                <span>Use domain isolation (1 mailbox : 1 domain : 1 IP) to prevent cross-contamination</span>
+                <span>Spread sending across several domains so one problem does not hit all of them</span>
               </li>
             </ul>
           </div>
