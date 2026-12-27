@@ -93,3 +93,11 @@ describe("tools and blog index pages and site description match the current offe
     }
   });
 });
+
+describe("tool page conversion hooks and CTAs", () => {
+  it("do not claim 1:1:1:3 isolation and do not send visitors to the old /infra isolation section", () => {
+    const text = JSON.stringify(TOOLS.map((t) => [t.conversionHook, t.ctaText, t.ctaHref]));
+    expect(text).not.toMatch(/1:1:1:3/);
+    expect(text).not.toMatch(/#isolation/);
+  });
+});

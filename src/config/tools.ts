@@ -81,7 +81,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       "SMTP sending limits",
     ],
     conversionHook:
-      "Google Workspace limits you to 2,000 emails/day per user. With coldBirds' 1:1:1:3 isolation and automatic send scheduling, you stay safely within limits while maximizing delivery.",
+      "Google Workspace limits you to 2,000 emails/day per user. coldBirds enforces daily and hourly limits, sending windows and weekend skipping for you, so your sends stay within the limits above.",
     ctaText: "Let coldBirds Manage Your Sending Limits →",
     ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["mailbox-calculator", "warmup-schedule-planner", "dns-record-generator"],
@@ -251,9 +251,9 @@ export const TOOLS: readonly ToolDefinition[] = [
       "Spamhaus check",
     ],
     conversionHook:
-      "coldBirds' 6-hour health monitoring catches blacklisting within hours — and our 1:1:1:3 isolation means one blacklisted mailbox affects only 3 mailboxes, not your entire fleet.",
-    ctaText: "See How Isolation Protects You →",
-    ctaHref: "https://www.coldbirds.com/#isolation",
+      "coldBirds checks the health of your connected mailboxes every 6 hours and auto-suspends degraded ones, so a listing shows up before your next campaign.",
+    ctaText: "Start 15-day free trial →",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["domain-health-checker", "sender-reputation-checker", "email-header-analyzer"],
   },
   {
@@ -415,9 +415,9 @@ export const TOOLS: readonly ToolDefinition[] = [
       "check email reputation",
     ],
     conversionHook:
-      "coldBirds' 1:1:1:3 isolation prevents one mailbox from tanking your entire domain reputation. Our 6-hour scans catch reputation drops before they compound.",
-    ctaText: "Protect Your Sender Reputation →",
-    ctaHref: "https://www.coldbirds.com/#isolation",
+      "coldBirds checks the health of your connected mailboxes every 6 hours, so a reputation drop shows up before your next campaign.",
+    ctaText: "Start 15-day free trial →",
+    ctaHref: "https://sequencer.coldbirds.com/signup?trial=20",
     relatedTools: ["domain-health-checker", "blacklist-checker", "email-header-analyzer"],
   },
   {
