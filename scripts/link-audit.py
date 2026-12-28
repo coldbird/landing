@@ -6,7 +6,7 @@ Crawls every page in sitemap.xml, collects each http(s) link once, and checks it
 
 - Dead (fails the run): DNS error, timeout, 404, 410, 5xx, on any host.
 - Bot block (warning only): 401, 403, 405, 429, 999 from a site outside our own hosts.
-- A link must end at HTTP 200 after redirects.
+- A link must end at an HTTP 2xx status (200, 204 ...) after redirects.
 
 Usage: python3 scripts/link-audit.py [https://www.coldbirds.com]
 """
@@ -91,7 +91,7 @@ def main():
     dead, blocked = [], []
     with cf.ThreadPoolExecutor(8) as ex:
         for url, status in ex.map(check, sorted(found)):
-            if status == 200:
+            if 200 <= status < 300:
                 continue
             own = urllib.parse.urlparse(url).netloc in OWN_HOSTS
             (blocked if status in BOT_BLOCK and not own else dead).append((status, url, sorted(found[url])))
